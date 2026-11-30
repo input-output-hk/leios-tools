@@ -218,6 +218,49 @@ pub enum Corruption {
     BadType,
 }
 
+/// Which captured votes a `vote-replay` sends, and how (T6/T12 vote replay).
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum VoteReplayMode {
+    /// Votes captured at least `min_age_blocks` before the tip, byte for byte.
+    #[default]
+    Old,
+    /// Votes for the newest few blocks, byte for byte: in-window duplicates.
+    InWindow,
+    /// As `Old`, with a signature that is not a curve point.
+    GarbageOld,
+    /// As `InWindow`, with a signature that is not a curve point.
+    GarbageInWindow,
+    /// An in-window vote carrying another captured vote's signature: a valid
+    /// point that fails verification.
+    WrongSig,
+}
+
+impl VoteReplayMode {
+    /// Parse the wire/`set_param` spelling; `None` for an unknown value.
+    pub fn parse(s: &str) -> Option<Self> {
+        match s {
+            "old" => Some(Self::Old),
+            "in-window" => Some(Self::InWindow),
+            "garbage-old" => Some(Self::GarbageOld),
+            "garbage-in-window" => Some(Self::GarbageInWindow),
+            "wrong-sig" => Some(Self::WrongSig),
+            _ => None,
+        }
+    }
+}
+
+/// What a `vote-replay` asks the node to send each tick.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub struct VoteReplayControl {
+    /// Which captured votes, and whether to corrupt them.
+    pub mode: VoteReplayMode,
+    /// Votes per tick (`>= 1`).
+    pub per_tick: u32,
+    /// For the `old` modes: minimum capture age in blocks behind the tip.
+    pub min_age_blocks: u32,
+}
+
 /// Which net-flood engine runs. An enum (not a free string) so an invalid
 /// `attack` is rejected at config load and on live `set_param`, instead of
 /// silently falling back to `eb` and producing a misleading experiment.
@@ -324,6 +367,9 @@ pub struct LeiosControl {
     /// `seenVotes`/`pointStates` growth on receivers. `0` keeps
     /// `ControlSignal::default()` honest.
     pub vote_flood_count: u32,
+    /// vote-replay (T6/T12): send captured honest votes back each tick, per
+    /// [`VoteReplayControl`]. `None` keeps `ControlSignal::default()` honest.
+    pub vote_replay: Option<VoteReplayControl>,
     /// eb-burst (T23): legacy spec field (accumulation window in slots); unused
     /// by the real-EB actuator, which releases once `eb_burst_count` EBs are
     /// buffered. Default `0`.

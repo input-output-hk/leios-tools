@@ -37,6 +37,7 @@ pub mod withhold_txs;
 pub mod tx_flood;
 pub mod fetch_flood;
 pub mod vote_flood;
+pub mod vote_replay;
 pub mod withhold_eb_announce;
 pub mod eb_burst;
 
@@ -62,5 +63,6 @@ pub use insert_eb_transaction_before::InsertEbTransactionBefore;
 pub use withhold_txs::WithholdTxs;
 pub use tx_flood::TxFlood;
 pub use vote_flood::VoteFlood;
+pub use vote_replay::VoteReplay;
 pub use withhold_eb_announce::WithholdEbAnnounce;
 pub use eb_burst::EbBurst;
