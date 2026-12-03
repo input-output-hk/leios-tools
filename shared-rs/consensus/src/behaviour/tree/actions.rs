@@ -146,6 +146,23 @@ pub fn build_action(
         ActionSpec::WithholdEbAnnounce => Box::new(catalogue::WithholdEbAnnounce),
         ActionSpec::TxFlood { rate } => Box::new(catalogue::TxFlood { rate: *rate }),
         ActionSpec::VoteFlood { count } => Box::new(catalogue::VoteFlood { count: *count }),
+        ActionSpec::VoteReplay {
+            mode,
+            per_tick,
+            min_age_blocks,
+        } => Box::new(catalogue::VoteReplay {
+            mode: *mode,
+            per_tick: *per_tick,
+            min_age_blocks: *min_age_blocks,
+        }),
+        ActionSpec::DoubleVote {
+            targets,
+            delay_slots,
+        } => Box::new(catalogue::DoubleVote {
+            targets: *targets,
+            delay_slots: *delay_slots,
+            seed,
+        }),
         ActionSpec::FetchFlood { rate, window_slots } => Box::new(catalogue::FetchFlood {
             rate: *rate,
             window_slots: *window_slots,

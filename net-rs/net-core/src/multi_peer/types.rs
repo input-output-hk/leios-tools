@@ -249,6 +249,11 @@ pub enum NetworkCommand {
     /// inline via `MsgLeiosVotes`).
     InjectLeiosVotes { votes: Vec<Vote> },
 
+    /// Queue votes for every peer again, including votes the Leios store
+    /// already holds: an adversarial replay of old honest votes byte for byte
+    /// (see `LeiosStore::replay_votes`). Honest code uses `InjectLeiosVotes`.
+    ReplayLeiosVotes { votes: Vec<Vote> },
+
     /// Provide transactions to a specific peer via TxSubmission.
     ProvideTxs {
         peer_id: PeerId,

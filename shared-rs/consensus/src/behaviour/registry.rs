@@ -4,7 +4,9 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::behaviour::tree::control::{Corruption, NetFloodKind};
+use crate::behaviour::tree::control::{
+    Corruption, DoubleVoteTargets, NetFloodKind, VoteReplayMode,
+};
 use crate::leios::NoVoteReason;
 
 /// Serialisable description of a behaviour-tree **leaf action** — the
@@ -187,6 +189,27 @@ pub enum ActionSpec {
         #[serde(default = "default_flood_count")]
         count: u32,
     },
+    /// vote-replay (T6/T12) — send captured honest votes back each tick: old
+    /// or in-window votes byte for byte, or with a corrupted signature.
+    #[serde(rename = "vote-replay")]
+    VoteReplay {
+        #[serde(default)]
+        mode: VoteReplayMode,
+        #[serde(default = "default_vote_replay_per_tick")]
+        per_tick: u32,
+        #[serde(default = "default_vote_replay_min_age_blocks")]
+        min_age_blocks: u32,
+    },
+    /// double-vote (T7) — equivocate each won slot into two valid variants
+    /// announcing the same EB, one per peer bucket, and vote for `targets` of
+    /// them (`all`: a double vote; `tip`: the control) `delay_slots` later.
+    #[serde(rename = "double-vote")]
+    DoubleVote {
+        #[serde(default)]
+        targets: DoubleVoteTargets,
+        #[serde(default = "default_double_vote_delay_slots")]
+        delay_slots: u32,
+    },
     /// fetch-flood (T22) — re-request every announced EB over LeiosFetch
     /// (`MsgLeiosBlockRequest`) `rate` times per second for `window_slots`
     /// slots after its announcement, EVEN AFTER the body is held. Each in-window
@@ -304,6 +327,21 @@ fn default_net_flood_tip_offset() -> u32 {
     3
 }
 
+fn default_vote_replay_per_tick() -> u32 {
+    100
+}
+
+/// Twice the rc-2026w47 vote window (8 blocks), so an `old` vote is outside it.
+fn default_vote_replay_min_age_blocks() -> u32 {
+    16
+}
+
+/// The honest vote opens three announcement periods (3 s on the devnet) after
+/// the announcing slot; vote then, once receivers have adopted a variant.
+fn default_double_vote_delay_slots() -> u32 {
+    3
+}
+
 fn default_flood_count() -> u32 {
     100
 }
@@ -391,6 +429,82 @@ window_slots = 80"#)
         // Defaults apply when the params are omitted (rate 2, window 80).
         let bare: ActionSpec = toml::from_str(r#"kind = "fetch-flood""#).unwrap();
         assert_eq!(bare, ActionSpec::FetchFlood { rate: 2, window_slots: 80 });
+    }
+
+    #[test]
+    fn double_vote_parses_from_generated_spec() {
+        let spec: ActionSpec = toml::from_str(
+            r#"kind = "double-vote"
+targets = "tip"
+delay_slots = 5"#,
+        )
+        .unwrap();
+        assert_eq!(
+            spec,
+            ActionSpec::DoubleVote {
+                targets: DoubleVoteTargets::Tip,
+                delay_slots: 5,
+            }
+        );
+        // Defaults: vote for every variant, 3 slots after the announcing slot.
+        let bare: ActionSpec = toml::from_str(r#"kind = "double-vote""#).unwrap();
+        assert_eq!(
+            bare,
+            ActionSpec::DoubleVote {
+                targets: DoubleVoteTargets::All,
+                delay_slots: 3,
+            }
+        );
+        assert!(toml::from_str::<ActionSpec>(
+            r#"kind = "double-vote"
+targets = "both""#
+        )
+        .is_err());
+    }
+
+    #[test]
+    fn vote_replay_parses_from_generated_spec() {
+        use crate::behaviour::tree::control::VoteReplayMode;
+        let spec: ActionSpec = toml::from_str(
+            r#"kind = "vote-replay"
+mode = "old"
+per_tick = 100
+min_age_blocks = 16"#,
+        )
+        .unwrap();
+        assert_eq!(
+            spec,
+            ActionSpec::VoteReplay {
+                mode: VoteReplayMode::Old,
+                per_tick: 100,
+                min_age_blocks: 16,
+            }
+        );
+        for (name, mode) in [
+            ("old", VoteReplayMode::Old),
+            ("in-window", VoteReplayMode::InWindow),
+            ("garbage-old", VoteReplayMode::GarbageOld),
+            ("garbage-in-window", VoteReplayMode::GarbageInWindow),
+            ("wrong-sig", VoteReplayMode::WrongSig),
+        ] {
+            let spec: ActionSpec =
+                toml::from_str(&format!("kind = \"vote-replay\"\nmode = \"{name}\"")).unwrap();
+            assert_eq!(
+                spec,
+                ActionSpec::VoteReplay {
+                    mode,
+                    per_tick: 100,
+                    min_age_blocks: 16,
+                },
+                "{name}"
+            );
+            assert_eq!(VoteReplayMode::parse(name), Some(mode));
+        }
+        assert!(toml::from_str::<ActionSpec>(
+            r#"kind = "vote-replay"
+mode = "nope""#
+        )
+        .is_err());
     }
 
     #[test]

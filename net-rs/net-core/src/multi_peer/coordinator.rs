@@ -1233,6 +1233,12 @@ impl Coordinator {
                 }
             }
 
+            NetworkCommand::ReplayLeiosVotes { votes } => {
+                if let Some(ref store) = self.leios_store {
+                    store.replay_votes(votes);
+                }
+            }
+
             NetworkCommand::ProvideTxs { peer_id, txs } => {
                 self.send_peer_command(peer_id, PeerCommand::ProvideTxs { txs });
             }
@@ -2021,6 +2027,44 @@ mod tests {
             "best-effort extraction misses this defect"
         );
         malformed
+    }
+
+    #[tokio::test]
+    async fn replay_votes_command_requeues_votes_the_store_holds() {
+        let (peer_tx, peer_rx) = mpsc::channel(16);
+        let (event_tx, _event_rx) = mpsc::channel(16);
+        let (_cmd_tx, cmd_rx) = mpsc::channel(16);
+        let (chain, _) = ChainStore::new(10);
+        let (store, _) = LeiosStore::new(10);
+        let mut coordinator = Coordinator::new(
+            CoordinatorConfig::default(),
+            peer_tx,
+            peer_rx,
+            event_tx,
+            cmd_rx,
+            chain,
+            Some(store.clone()),
+        );
+        let vote = Vote {
+            announcing_rb_hash: [7; 32],
+            voter_id: 2,
+            vote_signature: vec![0xAB; 48],
+        };
+        coordinator
+            .handle_network_command(NetworkCommand::InjectLeiosVotes {
+                votes: vec![vote.clone()],
+            })
+            .await;
+        coordinator
+            .handle_network_command(NetworkCommand::InjectLeiosVotes {
+                votes: vec![vote.clone()],
+            })
+            .await;
+        assert_eq!(store.notification_count(), 1, "inject dedups");
+        coordinator
+            .handle_network_command(NetworkCommand::ReplayLeiosVotes { votes: vec![vote] })
+            .await;
+        assert_eq!(store.notification_count(), 2, "replay bypasses the dedup");
     }
 
     #[tokio::test]

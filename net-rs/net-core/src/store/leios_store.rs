@@ -510,6 +510,39 @@ impl LeiosStore {
         self.bump_version(&mut inner);
     }
 
+    /// Most votes one replayed `Votes` notification carries. A vote is about
+    /// 90 bytes on the wire, so 500 stay well inside the LeiosNotify message
+    /// size limit (65,535 bytes).
+    pub const REPLAY_VOTES_PER_NOTIFICATION: usize = 500;
+
+    /// Queue `votes` for every peer again, even those the store already holds.
+    ///
+    /// Adversarial counterpart of [`Self::inject_votes`], for replaying old
+    /// honest votes byte for byte (leios-adversarial-tools T6/T12 vote
+    /// replay). It skips the `(rbHash, voterId)` filter that suppresses
+    /// re-advertising, and does not touch the vote map, so honest dedup is
+    /// unchanged. Votes go out in notifications of at most
+    /// [`Self::REPLAY_VOTES_PER_NOTIFICATION`] votes, with no source peer.
+    pub fn replay_votes(&self, votes: Vec<Vote>) {
+        if votes.is_empty() {
+            return;
+        }
+        let mut inner = self.inner.lock().unwrap();
+        let retention_slot = inner.max_slot;
+        for chunk in votes.chunks(Self::REPLAY_VOTES_PER_NOTIFICATION) {
+            Self::push_notification(
+                &mut inner,
+                None,
+                LeiosNotification::Votes {
+                    retention_slot,
+                    votes: chunk.to_vec(),
+                },
+                true,
+            );
+        }
+        self.bump_version(&mut inner);
+    }
+
     /// Look up an endorser block by (slot, hash).
     pub fn get_block(&self, slot: u64, hash: &[u8; 32]) -> Option<Vec<u8>> {
         let mut inner = self.inner.lock().unwrap();
@@ -1687,6 +1720,83 @@ mod tests {
         let after_all = store.notifications_after(&mut 2);
         assert!(after_all.is_empty());
     }
+    // -- replay_votes (T6/T12 vote replay, leios-adversarial-tools specs/009) --
+
+    fn vote_batches(entries: &[NotificationEntry]) -> Vec<usize> {
+        entries
+            .iter()
+            .filter_map(|e| match &e.notification {
+                LeiosNotification::Votes { votes, .. } => Some(votes.len()),
+                _ => None,
+            })
+            .collect()
+    }
+
+    #[test]
+    fn replay_votes_resends_a_vote_the_store_already_holds() {
+        let (store, _rx) = LeiosStore::new(100);
+        store.inject_votes(vec![vote(10, 1)], Some(PeerId(1)));
+        assert_eq!(store.notification_count(), 1);
+        let mut cursor = store.notification_count();
+
+        store.replay_votes(vec![vote(10, 1)]);
+
+        let replayed = store.notifications_after(&mut cursor);
+        assert_eq!(replayed.len(), 1, "a held vote must still be replayed");
+        match &replayed[0].notification {
+            LeiosNotification::Votes { votes, .. } => assert_eq!(votes, &vec![vote(10, 1)]),
+            other => panic!("expected Votes, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn replay_votes_leaves_the_vote_map_unchanged() {
+        let (store, _rx) = LeiosStore::new(100);
+        store.inject_votes(vec![vote(10, 1)], None);
+        store.replay_votes(vec![vote(10, 1), vote(11, 2)]);
+        assert_eq!(
+            store.stats().votes,
+            1,
+            "replay must not store or re-key votes"
+        );
+        // A vote first seen through replay is still new to inject_votes.
+        store.inject_votes(vec![vote(11, 2)], None);
+        assert_eq!(store.stats().votes, 2);
+    }
+
+    #[test]
+    fn replay_votes_chunks_into_wire_sized_notifications() {
+        let (store, _rx) = LeiosStore::new(100);
+        let votes: Vec<Vote> = (0..1200u64).map(|i| vote(i, 1)).collect();
+        store.replay_votes(votes);
+        let entries = store.notifications_after(&mut 0);
+        assert_eq!(vote_batches(&entries), vec![500, 500, 200]);
+    }
+
+    #[test]
+    fn replay_votes_of_nothing_queues_nothing() {
+        let (store, _rx) = LeiosStore::new(100);
+        store.replay_votes(Vec::new());
+        assert!(store.notifications_after(&mut 0).is_empty());
+    }
+
+    #[test]
+    fn replayed_votes_have_no_source_so_every_peer_is_served() {
+        let (store, _rx) = LeiosStore::new(100);
+        store.replay_votes(vec![vote(10, 1)]);
+        let entries = store.notifications_after(&mut 0);
+        assert_eq!(entries.len(), 1);
+        assert!(entries[0].sources.is_empty());
+    }
+
+    #[test]
+    fn replaying_the_same_votes_twice_queues_two_notifications() {
+        let (store, _rx) = LeiosStore::new(100);
+        store.replay_votes(vec![vote(10, 1)]);
+        store.replay_votes(vec![vote(10, 1)]);
+        assert_eq!(vote_batches(&store.notifications_after(&mut 0)), vec![1, 1]);
+    }
+
 
     #[test]
     fn slot_retention_prunes_old_data() {
