@@ -282,7 +282,7 @@ mod tests {
                 assert_eq!(version_number, n2n::VERSION_V16);
                 let data = n2n::VersionData::decode(&params).unwrap();
                 assert_eq!(data.network_magic, magic);
-                assert_eq!(data.v16_flag, Some(false));
+                assert_eq!(data.v16_flag, None);
             }
             other => panic!("expected Accepted, got {other:?}"),
         }

@@ -57,6 +57,10 @@ impl Connection {
         let (client_send, client_recv) = client.register(&protocol);
         let mut server = Mux::new(config, PriorityWfq::default(), MODE_RESPONDER);
         let (server_send, server_recv) = server.register(&protocol);
+        // These tests use the responder's empty-votes idle reply as a
+        // synchronisation point. That keepalive is the Leios prototype's
+        // convention (rc-2026w49+ rejects it), so opt in for this test binary.
+        net_codec::set_leios_prototype_compat(true);
         let client_mux = client.run(client_bearer);
         let server_mux = server.run(server_bearer);
         let server = tokio::spawn(async move {

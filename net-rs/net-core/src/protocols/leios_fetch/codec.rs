@@ -35,8 +35,15 @@ impl minicbor::Encode<()> for Message {
             Message::MsgLeiosBlock { block } => {
                 e.array(2)?;
                 e.u32(2)?;
-                // `block` is the raw CBOR `endorser_block` map — splice verbatim.
-                encode_raw(e, block)?;
+                // `block` is the raw CBOR `endorser_block` map. rc-2026w49+
+                // carries it CBOR-in-CBOR (`#6.24(bytes)`), so neither side
+                // has to decode it; the prototype spliced it in verbatim.
+                if net_codec::leios_prototype_compat() {
+                    encode_raw(e, block)?;
+                } else {
+                    e.tag(minicbor::data::Tag::new(24))?;
+                    e.bytes(block)?;
+                }
             }
             Message::MsgLeiosBlockTxsRequest { point, bitmap } => {
                 e.array(3)?;
@@ -78,9 +85,22 @@ impl<'a> minicbor::Decode<'a, ()> for Message {
                 Ok(Message::MsgLeiosBlockRequest { point })
             }
             2 => {
-                // endorser_block is a CBOR map { tx_hash => tx_size };
-                // captured as raw bytes for opaque pass-through.
-                let block = decode_raw_bounded(d, MAX_BLOCK_SIZE, "endorser block")?;
+                // endorser_block is a CBOR map { tx_hash => tx_size }, kept as
+                // raw bytes for opaque pass-through. rc-2026w49+ wraps it as
+                // `#6.24(bytes)`; the prototype sent the bare map. Accept both
+                // and keep the unwrapped map, whose hash is the EB hash.
+                let block = if d.datatype()? == minicbor::data::Type::Tag {
+                    if d.tag()?.as_u64() != 24 {
+                        return Err(DecodeError::message(
+                            "expected tag 24 for a wrapped endorser block",
+                        ));
+                    }
+                    let raw = d.bytes()?;
+                    check_max_size(raw, MAX_BLOCK_SIZE, "endorser block")?;
+                    raw.to_vec()
+                } else {
+                    decode_raw_bounded(d, MAX_BLOCK_SIZE, "endorser block")?
+                };
                 Ok(Message::MsgLeiosBlock { block })
             }
             3 => {
@@ -106,14 +126,24 @@ fn encode_bitmap<W: minicbor::encode::Write>(
     e: &mut Encoder<W>,
     bitmap: &BTreeMap<u16, u64>,
 ) -> Result<(), EncodeError<W::Error>> {
-    // Indefinite-length map per the leios-prototype CDDL:
+    // Indefinite-length map from a 16-bit chunk index to that chunk's 64
+    // transaction bits, MSB-first.
+    //
+    // rc-2026w49+ (ouroboros-consensus `SparseBitmap.encodeCbor`): each chunk
+    // is a CBOR BYTE STRING of its 8 bytes, and a chunk with no bit set must
+    // be left out. The prototype encoded the same 64 bits as a CBOR uint:
     //   bitmaps = { * base.word16 => base.word64 }  ; indefinite-length
-    // The prototype relay's parser rejects the definite-length form
-    // and immediately RSTs the bearer on receipt.
+    // Both reject the definite-length form.
+    let prototype = net_codec::leios_prototype_compat();
     e.begin_map()?;
     for (index, bits) in bitmap {
-        e.u16(*index)?;
-        e.u64(*bits)?;
+        if prototype {
+            e.u16(*index)?;
+            e.u64(*bits)?;
+        } else if *bits != 0 {
+            e.u16(*index)?;
+            e.bytes(&bits.to_be_bytes())?;
+        }
     }
     e.end()?;
     Ok(())
@@ -214,7 +244,20 @@ fn decode_tx_list(d: &mut Decoder<'_>) -> Result<Vec<TxBody>, DecodeError> {
     }
 }
 
-/// Decode the bitmap map { u16 => u64 } with bounds checking.
+/// One bitmap chunk: 8 bytes as a byte string (rc-2026w49+) or a uint (the
+/// prototype). Either way bit 63 is the chunk's first transaction.
+fn decode_bitmap_chunk(d: &mut Decoder<'_>) -> Result<u64, DecodeError> {
+    if d.datatype()? != minicbor::data::Type::Bytes {
+        return d.u64();
+    }
+    let raw = d.bytes()?;
+    let bytes: [u8; 8] = raw.try_into().map_err(|_| {
+        DecodeError::message(format!("bitmap chunk is {} bytes, expected 8", raw.len()))
+    })?;
+    Ok(u64::from_be_bytes(bytes))
+}
+
+/// Decode the bitmap map { u16 => chunk } with bounds checking.
 fn decode_bitmap(d: &mut Decoder<'_>) -> Result<BTreeMap<u16, u64>, DecodeError> {
     let len = d.map()?;
     match len {
@@ -228,7 +271,7 @@ fn decode_bitmap(d: &mut Decoder<'_>) -> Result<BTreeMap<u16, u64>, DecodeError>
             let mut bitmap = BTreeMap::new();
             for _ in 0..n {
                 let index = d.u16()?;
-                let bits = d.u64()?;
+                let bits = decode_bitmap_chunk(d)?;
                 bitmap.insert(index, bits);
             }
             Ok(bitmap)
@@ -246,7 +289,7 @@ fn decode_bitmap(d: &mut Decoder<'_>) -> Result<BTreeMap<u16, u64>, DecodeError>
                     )));
                 }
                 let index = d.u16()?;
-                let bits = d.u64()?;
+                let bits = decode_bitmap_chunk(d)?;
                 bitmap.insert(index, bits);
             }
             Ok(bitmap)
@@ -510,8 +553,9 @@ mod tests {
         let vectors = [
             (Message::MsgDone, vec![0x81, 0x00]),
             (
+                // rc-2026w49+: the endorser block travels as #6.24(bytes).
                 Message::MsgLeiosBlock { block: vec![0xa0] },
-                vec![0x82, 0x02, 0xa0],
+                vec![0x82, 0x02, 0xd8, 0x18, 0x41, 0xa0],
             ),
             (
                 Message::MsgLeiosBlockTxsRequest {
@@ -551,7 +595,22 @@ mod w43_vectors {
             panic!("expected transaction request");
         };
         assert_eq!(bitmap, &BTreeMap::from([(0, 1_u64 << 63)]));
-        assert_eq!(minicbor::to_vec(message).unwrap(), raw);
+        // Re-encoding uses the rc-2026w49+ chunk form: the same 8 bytes as a
+        // byte string (0x48) where w43 sent a uint (0x1b).
+        let mut w49 = raw.to_vec();
+        let chunk = w49.len() - 10;
+        assert_eq!(w49[chunk], 0x1b);
+        w49[chunk] = 0x48;
+        let encoded = minicbor::to_vec(&message).unwrap();
+        assert_eq!(encoded, w49);
+        let again: Message = minicbor::decode(&encoded).unwrap();
+        assert!(matches!(&again, Message::MsgLeiosBlockTxsRequest { bitmap: b, .. } if b == bitmap));
+    }
+
+    #[test]
+    fn bare_prototype_endorser_block_still_decodes() {
+        let message: Message = minicbor::decode(&[0x82, 0x02, 0xa0]).unwrap();
+        assert!(matches!(message, Message::MsgLeiosBlock { block } if block == [0xa0]));
     }
 
     #[test]

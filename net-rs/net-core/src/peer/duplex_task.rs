@@ -703,16 +703,11 @@ mod tests {
         let mut remote = NotifyPeer::open(store.clone());
         remote.ping(1).await;
         remote.request().await;
-        // Wait for the initial idle response to prove the responder snapped
-        // its cursor before populating history. Other protocols remain active.
-        let first = tokio::time::timeout(
-            Duration::from_secs(60),
-            remote.notify.1.recv::<LnMsg>(leios_notify::SIZE_LIMIT),
-        )
-        .await
-        .unwrap()
-        .unwrap();
-        assert!(matches!(first, LnMsg::MsgLeiosVotes { votes } if votes.is_empty()));
+        // Give the responder time to read the request and snap its cursor
+        // before history is populated. It sends nothing while idle (no
+        // empty-votes keepalive), so this first request stays outstanding and
+        // is answered by the first announcement below.
+        tokio::time::sleep(Duration::from_secs(1)).await;
         tokio::time::timeout(Duration::from_secs(5), async {
             for id in 0..MAX_NOTIFICATIONS {
                 let mut hash = [0; 32];

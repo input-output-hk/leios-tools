@@ -262,21 +262,85 @@ fn parse_optional_hash(d: &mut Decoder<'_>) -> Result<Option<[u8; 32]>, DecodeEr
 
 // --- Header hash ---
 
-/// Compute Blake2b-256 hash of header CBOR bytes.
+/// Process-wide switch for the wire conventions of the Leios PROTOTYPE nodes
+/// (up to rc-2026w48). Off by default, which selects the rc-2026w49+
+/// (`leios-main`) conventions. See [`set_leios_prototype_compat`].
+static LEIOS_PROTOTYPE_COMPAT: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(false);
+
+/// Talk to Leios prototype nodes (up to rc-2026w48) instead of rc-2026w49+.
+/// The two families cannot be told apart from the bytes on the wire, so a node
+/// has to pick one for the whole process. With the switch on:
+///
+/// - 12-field (Leios) headers are hashed over the whole `[header_body,
+///   body_signature]` CBOR (see [`header_hash`]);
+/// - the node-to-node handshake proposes v16 with the trailing `perasSupport`
+///   boolean;
+/// - the LeiosNotify responder sends an empty `MsgLeiosVotes` as a keepalive.
+///
+/// Best effort: formats that changed in w49 and are not listed here follow the
+/// w49 rules regardless.
+pub fn set_leios_prototype_compat(on: bool) {
+    LEIOS_PROTOTYPE_COMPAT.store(on, std::sync::atomic::Ordering::Relaxed);
+}
+
+/// Whether [`set_leios_prototype_compat`] is on.
+pub fn leios_prototype_compat() -> bool {
+    LEIOS_PROTOTYPE_COMPAT.load(std::sync::atomic::Ordering::Relaxed)
+}
+
 /// Compute the block header hash (Blake2b-256).
 ///
 /// The input is an era-tagged header in ChainSync wire format:
-/// `[era_tag, #6.24(header_cbor)]`. The hash is `Blake2b-256(header_cbor)` —
-/// over the bytes inside the `#6.24` bstr, which is the CBOR encoding of
-/// `[header_body, body_signature]`. This matches the Cardano convention
-/// where neither the era tag nor the `#6.24` wrapping are part of the
-/// header identity.
+/// `[era_tag, #6.24(header_cbor)]`, where `header_cbor` is the CBOR encoding
+/// of `[header_body, body_signature]`. Neither the era tag nor the `#6.24`
+/// wrapping are part of the header identity.
+///
+/// - Praos headers (10-field `header_body`): `Blake2b-256(header_cbor)`.
+/// - Leios headers (12-field `header_body`, rc-2026w49+): `Blake2b-256` of the
+///   original `header_body` bytes followed by the RAW KES signature bytes —
+///   without the enclosing `array(2)` and without the signature's bytestring
+///   header (cardano-ledger `Cardano.Protocol.Leios.BlockHeader`, `SafeToHash
+///   (Header crypto)`), so the enclosing array's encoding cannot change the
+///   hash.
 pub(crate) fn header_hash(header_bytes: &[u8]) -> [u8; 32] {
     let hash_input = extract_header_cbor(header_bytes).unwrap_or(header_bytes);
-    let result = blake2b_simd::Params::new().hash_length(32).hash(hash_input);
+    let mut state = blake2b_simd::Params::new().hash_length(32).to_state();
+    let legacy = leios_prototype_compat();
+    match leios_header_hash_parts(hash_input) {
+        Some((body, signature)) if !legacy => {
+            state.update(body);
+            state.update(signature);
+        }
+        _ => {
+            state.update(hash_input);
+        }
+    }
     let mut hash = [0u8; 32];
-    hash.copy_from_slice(result.as_bytes());
+    hash.copy_from_slice(state.finalize().as_bytes());
     hash
+}
+
+/// For a Leios header `[header_body, body_signature]` whose `header_body` is a
+/// definite 12-element array, return the `header_body` bytes and the raw
+/// signature bytes. `None` for any other shape (Praos headers, test fixtures).
+fn leios_header_hash_parts(header_cbor: &[u8]) -> Option<(&[u8], &[u8])> {
+    let mut d = minicbor::Decoder::new(header_cbor);
+    if d.array().ok()? != Some(2) {
+        return None;
+    }
+    let body_start = d.position();
+    if d.array().ok()? != Some(HEADER_BODY_BASE_FIELDS + 2) {
+        return None;
+    }
+    d.set_position(body_start);
+    d.skip().ok()?;
+    let body = &header_cbor[body_start..d.position()];
+    let signature = d.bytes().ok()?;
+    if d.position() != header_cbor.len() {
+        return None;
+    }
+    Some((body, signature))
 }
 
 /// Extract the inner header CBOR bytes from `[era_tag, #6.24(header_cbor)]`.
@@ -503,6 +567,48 @@ mod tests {
         assert_eq!(info.block_body_hash, [0xCC; 32]);
         assert_eq!(info.announced_eb, None);
         assert_eq!(info.certified_eb, None);
+    }
+
+    /// A header captured from a live rc-2026w49a node (devnet block 0, slot 2).
+    /// The next block on that chain (block 1, slot 26) names it as `prev_hash`
+    /// `282ab623…`, which is Blake2b-256 over the header body bytes followed by
+    /// the raw KES signature — NOT over the `[header_body, signature]` CBOR.
+    const W49A_HEADER_HEX: &str = "8207d818590330828c0002f6582082c653f4cbedbf5c8571fd3967f3524d4a67e9ce8447b81bd7bb4b83a57589ed5820\
+             fc3ec1dfdd19da3ceb4285ab31ee114e2620f91d03f6797dbda7ab5906affb348258408ee1f65ed0198718d25a3f16e3\
+             7c175fc75165d9274851721c53ef1dbcabe0e6736a0f60ee6cbe680dcf7e6ca0cc8d929bccc32b05c334141468358ff9\
+             0b9c6558500854bb5bfd56b619fb7e1223335cca67b1c8256084a770845c3c3e48a87170f436ee7e8f59117aa6a5e2d9\
+             53d0b124acecb528849723d9dd6730d8893630cffac32d94aa5f10925bb66191c305b0b406045820c93a1b1497883589\
+             d7ec8abb158c9b66c311ac8d45be74610bf889443daec96784582046189e03790dc715812ba642e17339a1f6dfdcda24\
+             b1bb15813d1c6a221d279a00005840914dbe7080fd97d088ddac9985654d9b0be907adf4c14ca909381c58bc0d5bb5c5\
+             f3c449db3992b0e360e7df7af4da0c5bd2049b709dcb694e6204ffcb874305820c00f4f65901c074f3cb2e2224ef7f64\
+             ffecf20af9c1334f7b3c7f2e356706a38dc2418ba915a9af1772f89cc4b31440ad201e5f1ae0f72b80ef9d7c9f877bbf\
+             7abe81f39dd305fb42dddef8d36e432ece3c79c5e847b1afa8fd00607788394a24c32a18d49e4f29bf034ff56aeda52e\
+             8f7cf4c8bfd9938ab75d3261025868fb13c8c2a3a157f04e8baa467e72dcb49ffc9470ccbee45a8cb64bdcef679aff34\
+             517861565214ed34d8e13120aa78de0bcae03bc59cdb52dcb2912d4b1f3b01c0a9b0956cb95dcadc345406a612e435d1\
+             d844ba44117fbb3e8099b4c7c609b969a19ab5ad2aa01511a58d3d024c78734837bd8a8e962c5306eab5a34f217d20a3\
+             b7e5c588f0a91e436f1b4d8ded8b55a59a55607907e27751c20a10277446d0b9d15dc2fa40726c76b9685f8285dfa50f\
+             6e381492929d9a92fe070ae66dc29263a2fc3cc2970cd161a560c717cbe538eff6b7c7e60fab604c7ddfaf58d142ad05\
+             2a16888c19f61cde68f25b714f75fea62421c083e8c11274f52ec89710ed7695979ba51269b15de47bff380b38f7f620\
+             544ef1f6fb5330e4a590b07f424830fb5b9fe55827c923f6870ea924ffab0254c1f2d5c82e396c716e624dcc8fe84790\
+             0f3c9f74caea72";
+
+    fn unhex(s: &str) -> Vec<u8> {
+        (0..s.len())
+            .step_by(2)
+            .map(|i| u8::from_str_radix(&s[i..i + 2], 16).unwrap())
+            .collect()
+    }
+
+    #[test]
+    fn leios_header_hash_matches_live_w49a_chain() {
+        let raw = unhex(W49A_HEADER_HEX);
+        let expected = unhex("282ab623af6e4ef026c31327e7d72fa2f25c7da711be7751f91f4c14ab35d540");
+        assert_eq!(header_hash(&raw).to_vec(), expected);
+
+        let info = HeaderInfo::try_parse(&raw).expect("w49a header parses");
+        assert_eq!((info.block_number, info.slot), (0, 2));
+        assert_eq!(info.certified_eb, Some(false));
+        assert_eq!(info.announced_eb, None);
     }
 
     #[test]

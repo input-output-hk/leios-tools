@@ -1,7 +1,7 @@
 //! Per-connection LeiosNotify ordering. Preparation never records delivery:
 //! only a successful send to the ordered mux advances the sent history.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
 use super::server_handlers::OutboundControls;
 use crate::protocols::leios_notify::Message;
@@ -9,7 +9,14 @@ use crate::store::leios_store::{
     LeiosNotification, LeiosStore, NotificationEntry, MAX_NOTIFICATIONS,
 };
 use crate::types::{Point, WrappedHeader};
-use shared_consensus::PeerId;
+use shared_consensus::{PeerId, Vote};
+
+/// Most votes in one `MsgLeiosVotes` (ouroboros-consensus
+/// `maxLeiosVotesPerMessage`); rc-2026w49+ rejects a longer list.
+const VOTES_PER_MESSAGE: usize = 16;
+
+/// Bound on votes waiting for their announcement on one connection.
+const MAX_PENDING_VOTES: usize = 4096;
 
 type Key = (u64, [u8; 32]);
 
@@ -35,6 +42,11 @@ pub(super) struct NotifyState {
     blocks: BTreeMap<Key, BlockState>,
     // Ranking-block identity, separate from the endorser-block identity above.
     headers: BTreeSet<Key>,
+    // Votes not yet sent. rc-2026w49+ disconnects a peer that sends a vote for
+    // a ranking block it has not announced ON THE SAME CONNECTION
+    // (`ExnLeiosVoteWithoutAnnouncement`), so a vote waits here until its
+    // announcement is in `headers`.
+    pending_votes: VecDeque<Vote>,
 }
 
 fn point_key(point: &Point) -> Option<Key> {
@@ -138,7 +150,21 @@ impl NotifyState {
             LeiosNotification::Votes {
                 retention_slot,
                 votes,
-            } => Ok((retention_slot >= cutoff).then_some(Message::MsgLeiosVotes { votes })),
+            } => {
+                if retention_slot < cutoff {
+                    return Ok(None);
+                }
+                if net_codec::leios_prototype_compat() {
+                    // The prototype takes votes in any order and any number.
+                    return Ok(Some(Message::MsgLeiosVotes { votes }));
+                }
+                // Queue behind the announcement gate; `next_offer` sends them.
+                self.pending_votes.extend(votes);
+                while self.pending_votes.len() > MAX_PENDING_VOTES {
+                    self.pending_votes.pop_front();
+                }
+                Ok(None)
+            }
         }
     }
 
@@ -152,6 +178,9 @@ impl NotifyState {
         let control = controls
             .map(|c| c.control.borrow().leios.clone())
             .unwrap_or_default();
+        if let Some(message) = self.next_votes(store)? {
+            return Ok(Some(message));
+        }
         for (&(slot, hash), state) in &mut self.blocks {
             for (txs, pending) in [(false, &mut state.body), (true, &mut state.txs)] {
                 let Some(offer) = *pending else { continue };
@@ -188,6 +217,44 @@ impl NotifyState {
             }
         }
         Ok(None)
+    }
+
+    /// The next message for the queued votes: the announcement the oldest one
+    /// still needs on this connection, or up to [`VOTES_PER_MESSAGE`] votes
+    /// whose announcements have been sent. The announcement is sent even if
+    /// this peer was its source — the peer checks what WE announced to it. A
+    /// vote whose announcement the store no longer (or does not yet) hold
+    /// cannot be sent safely and is dropped for this connection.
+    fn next_votes(&mut self, store: &LeiosStore) -> Result<Option<Message>, ()> {
+        let mut votes = Vec::new();
+        while votes.len() < VOTES_PER_MESSAGE {
+            let Some(vote) = self.pending_votes.front() else {
+                break;
+            };
+            let rb_hash = vote.announcing_rb_hash;
+            if self.headers.iter().any(|(_, hash)| *hash == rb_hash) {
+                votes.extend(self.pending_votes.pop_front());
+                continue;
+            }
+            if !votes.is_empty() {
+                break; // send what is ready first; the announcement follows
+            }
+            match store.announcement_by_rb_hash(&rb_hash) {
+                Some(header) => {
+                    if self.headers.len() == MAX_NOTIFICATIONS {
+                        return Err(());
+                    }
+                    if let Some(key) = announced_key(&header) {
+                        self.block(key)?;
+                    }
+                    return Ok(Some(Message::MsgLeiosBlockAnnouncement { header }));
+                }
+                None => {
+                    self.pending_votes.pop_front();
+                }
+            }
+        }
+        Ok((!votes.is_empty()).then_some(Message::MsgLeiosVotes { votes }))
     }
 
     /// Call only after CodecSend::send succeeds. Queued/skipped/canceled
@@ -275,6 +342,72 @@ mod tests {
         assert!(state.next_offer(&store, None).unwrap().is_none());
         state.prune(22);
         assert!(state.blocks.is_empty() && state.headers.is_empty());
+    }
+
+    /// rc-2026w49+ disconnects on a vote for a ranking block we have not
+    /// announced on that connection, even when the peer itself was the source
+    /// of the announcement and it would otherwise be filtered as an echo.
+    #[test]
+    fn a_vote_waits_for_its_announcement_on_this_connection() {
+        let (store, _) = LeiosStore::new(10);
+        let peer = PeerId(7);
+        let header = leios_header(
+            &Point::Specific {
+                slot: 21,
+                hash: [42; 32],
+            },
+            1,
+        );
+        let Some(Point::Specific { hash: rb_hash, .. }) = header.point() else {
+            panic!("test header has a point");
+        };
+        store.announce_block(header.clone(), Some(peer));
+        let vote = |voter_id| Vote {
+            announcing_rb_hash: rb_hash,
+            voter_id,
+            vote_signature: vec![0; 48],
+        };
+        let votes = |votes| NotificationEntry {
+            sources: vec![],
+            notification: LeiosNotification::Votes {
+                retention_slot: 21,
+                votes,
+            },
+        };
+        let mut state = NotifyState::default();
+        // The announcement came from this peer, so the log entry is not echoed.
+        let echo = NotificationEntry {
+            sources: vec![peer],
+            notification: LeiosNotification::BlockAnnouncement {
+                header: header.clone(),
+            },
+        };
+        assert!(state.observe(echo, peer, None, 0).unwrap().is_none());
+        assert!(state
+            .observe(votes((0..20).map(vote).collect()), peer, None, 0)
+            .unwrap()
+            .is_none());
+        // The vote forces the announcement out first, and it is not delivery
+        // until `sent`.
+        for _ in 0..2 {
+            assert!(matches!(
+                state.next_offer(&store, None).unwrap(),
+                Some(Message::MsgLeiosBlockAnnouncement { .. })
+            ));
+        }
+        state.sent(&Message::MsgLeiosBlockAnnouncement { header });
+        let sizes: Vec<usize> = std::iter::from_fn(|| match state.next_offer(&store, None).unwrap() {
+            Some(Message::MsgLeiosVotes { votes }) => Some(votes.len()),
+            _ => None,
+        })
+        .collect();
+        assert_eq!(sizes, vec![16, 4]);
+
+        // A vote whose announcement the store does not hold is never sent.
+        let mut unknown = vote(0);
+        unknown.announcing_rb_hash = [9; 32];
+        assert!(state.observe(votes(vec![unknown]), peer, None, 0).unwrap().is_none());
+        assert!(state.next_offer(&store, None).unwrap().is_none());
     }
 
     #[test]
