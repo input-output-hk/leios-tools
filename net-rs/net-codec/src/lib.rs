@@ -33,7 +33,7 @@ pub use encode::{
     encode_block_body, encode_header_inner, wrap_block, wrap_header, HeaderBody, OperationalCert,
     DIJKSTRA_BLOCK_ERA, DIJKSTRA_HEADER_ERA,
 };
-pub use header::{HeaderInfo, WrappedHeader};
+pub use header::{leios_prototype_compat, set_leios_prototype_compat, HeaderInfo, WrappedHeader};
 
 /// Blake2b-256 of arbitrary bytes — matches the EB-key derivation used across
 /// the wire and the `tx_from_received_bytes` tx-id derivation.

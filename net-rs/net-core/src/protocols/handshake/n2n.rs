@@ -20,9 +20,17 @@ pub const PREPROD_MAGIC: u64 = 1;
 
 /// Parsed N2N version data.
 ///
-/// The wire form is a CBOR array. Versions 11–15 use a 4-element array
-/// `[networkMagic, diffusionMode, peerSharing, query]`. Version 16 uses a
-/// 5-element array that appends one trailing boolean (`v16_flag`).
+/// The wire form is a CBOR array `[networkMagic, diffusionMode, peerSharing,
+/// query]`, optionally followed by one trailing boolean (`v16_flag`, the
+/// node's `perasSupport`).
+///
+/// Which version carries the trailing boolean depends on the peer's build:
+/// the Leios prototype (up to rc-2026w48) sends and expects it on v16, while
+/// the `leios-main` builds (rc-2026w49 onwards, as upstream ouroboros-network)
+/// carry it only from v17 and REJECT a 5-element v16 entry with `invalid
+/// encoding for perasSupport given the version NodeToNodeV_16`. We therefore
+/// propose the 4-element form unless the caller asks for the flag, and when
+/// answering we mirror the shape the client sent.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct VersionData {
     pub network_magic: u64,
@@ -32,15 +40,10 @@ pub struct VersionData {
     pub peer_sharing: u8,
     /// True = query mode (send all supported versions and terminate).
     pub query: bool,
-    /// v16-only trailing boolean. `Some(_)` selects the 5-element v16 encoding
-    /// (`v16.nodeToNodeVersionData`); `None` selects the 4-element v14/v15
-    /// encoding, so v14/v15 params round-trip byte-for-byte.
-    ///
-    /// Its semantics are not yet pinned down in the public network spec
-    /// (`docs/praos-network.md` leaves `v16.nodeToNodeVersionData` as a forward
-    /// reference); it is observed as `false` on the Leios dev testnet. Modelled
-    /// as a raw boolean so the codec round-trips today's wire bytes without
-    /// asserting a meaning it can't yet justify.
+    /// Trailing `perasSupport` boolean. `Some(_)` selects the 5-element
+    /// encoding; `None` selects the 4-element encoding, so 4-element params
+    /// round-trip byte-for-byte. Set it to `Some(false)` only to talk to a
+    /// prototype (pre-w49) peer as the initiator; see the type-level note.
     pub v16_flag: Option<bool>,
 }
 
@@ -62,7 +65,7 @@ impl minicbor::Encode<()> for VersionData {
         e: &mut minicbor::Encoder<W>,
         _ctx: &mut (),
     ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        // v16 appends one trailing boolean; v14/v15 stop at 4 elements.
+        // The optional trailing boolean is `perasSupport`.
         match self.v16_flag {
             Some(flag) => {
                 e.array(5)?;
@@ -118,23 +121,24 @@ impl<'a> minicbor::Decode<'a, ()> for VersionData {
 pub const SUPPORTED_VERSIONS: &[u64] = &[VERSION_V14, VERSION_V15, VERSION_V16];
 
 /// Build a version table proposing all supported versions with the given
-/// parameters. v14/v15 use the 4-element encoding; v16 uses the 5-element one.
+/// parameters. Every version uses the 4-element encoding, except that v16
+/// carries the trailing boolean when `data.v16_flag` is set (pre-w49 peers).
 pub fn version_table(data: &VersionData) -> VersionTable {
     version_table_for(data, SUPPORTED_VERSIONS)
 }
 
 /// Build a version table proposing exactly `versions` with the given
-/// parameters. Each entry is encoded in the form required by its version
-/// (v16 carries the trailing `v16_flag`, defaulting to `false` when the
-/// caller left it unset; v14/v15 use the 4-element form). Any other version
-/// number (including unknown future versions) is encoded in the 4-element
-/// form, since only v16's 5-element shape is currently defined.
+/// parameters. v16 carries the trailing `v16_flag` only when the caller set
+/// it or `net_codec::set_leios_prototype_compat` is on; otherwise v16 uses the
+/// 4-element form that rc-2026w49+ nodes require.
+/// Every other version number is encoded in the 4-element form.
 pub fn version_table_for(data: &VersionData, versions: &[u64]) -> VersionTable {
     let mut table = BTreeMap::new();
     for &v in versions {
         let entry = VersionData {
             v16_flag: if v == VERSION_V16 {
-                Some(data.v16_flag.unwrap_or(false))
+                data.v16_flag
+                    .or(net_codec::leios_prototype_compat().then_some(false))
             } else {
                 None
             },
@@ -193,9 +197,9 @@ pub fn negotiate(
     // - diffusion mode = initiator-only if EITHER side proposes it (OR)
     // - peer sharing = inherited from remote (client)
     // - query = inherited from client
-    // - v16_flag: only present when v16 is the negotiated version; mirror the
-    //   client's value (defaulting to false) so the response uses the correct
-    //   5-element v16 encoding.
+    // - v16_flag: only on v16, and only when the client sent it. Mirroring the
+    //   client's shape answers a prototype (5-element) and a w49+ (4-element)
+    //   initiator each in the form it can decode.
     let negotiated = VersionData {
         network_magic: server_data.network_magic,
         initiator_only_diffusion_mode: client_data.initiator_only_diffusion_mode
@@ -203,7 +207,7 @@ pub fn negotiate(
         peer_sharing: client_data.peer_sharing,
         query: client_data.query,
         v16_flag: if best_version == VERSION_V16 {
-            Some(client_data.v16_flag.unwrap_or(false))
+            client_data.v16_flag
         } else {
             None
         },
@@ -255,8 +259,22 @@ mod tests {
         assert_eq!(version, VERSION_V16); // highest common
         let negotiated = VersionData::decode(&params).unwrap();
         assert_eq!(negotiated.network_magic, MAINNET_MAGIC);
-        // v16 negotiation must round-trip through the 5-element encoding.
-        assert_eq!(negotiated.v16_flag, Some(false));
+        // A 4-element (w49+) proposal is answered in the 4-element form.
+        assert_eq!(negotiated.v16_flag, None);
+    }
+
+    #[test]
+    fn negotiate_mirrors_a_prototype_five_element_v16_proposal() {
+        let client_table = version_table(&VersionData {
+            v16_flag: Some(false),
+            ..server_data(MAINNET_MAGIC)
+        });
+        let (version, params) = negotiate(&client_table, &server_data(MAINNET_MAGIC)).unwrap();
+        assert_eq!(version, VERSION_V16);
+        assert_eq!(
+            VersionData::decode(&params).unwrap().v16_flag,
+            Some(false)
+        );
     }
 
     #[test]
@@ -441,9 +459,17 @@ mod tests {
         let keys: Vec<u64> = table.keys().copied().collect();
         assert_eq!(keys, vec![14, 15, 16]); // ascending order
 
-        // v14/v15 use the 4-element form; v16 uses the 5-element form.
+        // Unset v16_flag: every version uses the 4-element form (w49+).
         assert_eq!(table[&VERSION_V14].len(), table[&VERSION_V15].len());
-        assert_eq!(table[&VERSION_V16].len(), table[&VERSION_V14].len() + 1);
+        assert_eq!(table[&VERSION_V16].len(), table[&VERSION_V14].len());
+
+        // v16_flag set: only v16 grows the trailing boolean (pre-w49 peers).
+        let legacy = version_table(&VersionData {
+            v16_flag: Some(false),
+            ..data
+        });
+        assert_eq!(legacy[&VERSION_V15].len(), table[&VERSION_V15].len());
+        assert_eq!(legacy[&VERSION_V16].len(), table[&VERSION_V16].len() + 1);
     }
 
     #[test]
@@ -452,14 +478,14 @@ mod tests {
         let table = version_table_for(&data, &[VERSION_V15, VERSION_V16]);
         let keys: Vec<u64> = table.keys().copied().collect();
         assert_eq!(keys, vec![15, 16]);
-        // v15 decodes with no v16_flag; v16 decodes with one.
+        // With v16_flag unset, neither entry carries the trailing boolean.
         assert_eq!(
             VersionData::decode(&table[&VERSION_V15]).unwrap().v16_flag,
             None
         );
         assert_eq!(
             VersionData::decode(&table[&VERSION_V16]).unwrap().v16_flag,
-            Some(false)
+            None
         );
     }
 }

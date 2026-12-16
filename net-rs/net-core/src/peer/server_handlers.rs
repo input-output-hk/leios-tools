@@ -1045,7 +1045,13 @@ pub async fn serve_leios_notify(
 }
 
 /// Advance the log independently of deferred offers. Availability is retried
-/// after store/control changes; the absolute keepalive deadline survives churn.
+/// after store/control changes.
+///
+/// rc-2026w49+ peers wait forever in `StBusy` and REJECT an empty
+/// `MsgLeiosVotes` ("MsgLeiosVotes: no votes"), so by default this waits until
+/// there is something to send. Only with `net_codec::set_leios_prototype_compat`
+/// on does it send the empty-votes keepalive the prototype's ~60s protocol
+/// timeout needed; that absolute deadline survives subscription churn.
 async fn next_outbound_notification(
     store: &Arc<LeiosStore>,
     read_index: &mut usize,
@@ -1055,6 +1061,7 @@ async fn next_outbound_notification(
     state: &mut NotifyState,
 ) -> Result<LnMsg, LeiosNotifyError> {
     let keepalive_deadline = tokio::time::Instant::now() + std::time::Duration::from_secs(50);
+    let keepalive = net_codec::leios_prototype_compat();
     let mut control_changes = controls.map(|c| c.control.clone());
     loop {
         state.prune(store.retention_cutoff());
@@ -1099,7 +1106,7 @@ async fn next_outbound_notification(
             } => {
                 if result.is_err() { control_changes = None; }
             }
-            _ = tokio::time::sleep_until(keepalive_deadline) => {
+            _ = tokio::time::sleep_until(keepalive_deadline), if keepalive => {
                 state.prune(store.retention_cutoff());
                 return Ok(LnMsg::MsgLeiosVotes { votes: Vec::new() });
             }
@@ -2017,11 +2024,14 @@ mod tests {
             state.sent(&offer);
         }
         // Old entries below the cutoff are dropped, including a late retry.
+        // Nothing is deliverable, so the responder keeps waiting.
         store.inject_announced_block(make_point(21), vec![0xa0], None);
-        assert!(
-            matches!(next_outbound_notification(&store, &mut cursor, PeerId(7), &mut sub, None, &mut state).await,
-            Ok(LnMsg::MsgLeiosVotes { votes }) if votes.is_empty())
-        );
+        assert!(tokio::time::timeout(
+            std::time::Duration::from_secs(120),
+            next_outbound_notification(&store, &mut cursor, PeerId(7), &mut sub, None, &mut state),
+        )
+        .await
+        .is_err());
     }
 
     #[tokio::test]
@@ -2088,12 +2098,12 @@ mod tests {
     }
 
     #[tokio::test(start_paused = true)]
-    async fn leios_notify_keepalive_fires_despite_subscription_churn() {
-        // Regression: the empty-votes keepalive must fire on its absolute
-        // ~50s deadline even when the store-wide subscription is woken
-        // constantly by activity for OTHER peers. Previously the 50s sleep
-        // was restarted on every wake, so a busy store starved it and the
-        // relay tore down our LeiosNotify at its ~60s protocol timeout.
+    async fn leios_notify_sends_no_empty_votes_keepalive_by_default() {
+        // rc-2026w49+ rejects an empty MsgLeiosVotes and waits forever in
+        // StBusy, so with nothing deliverable the responder must stay silent
+        // even while the store-wide subscription is woken constantly by
+        // activity for OTHER peers. (The prototype keepalive is opt-in via
+        // net_codec::set_leios_prototype_compat.)
         let (store, _rx) = LeiosStore::new(100);
         let mut sub = store.subscribe();
 
@@ -2114,8 +2124,7 @@ mod tests {
             }
         });
 
-        // Nothing is ever deliverable to peer 0, yet the keepalive must
-        // arrive within ~50s despite the constant churn.
+        // Nothing is ever deliverable to peer 0, so nothing is sent.
         let mut idx = 0usize;
         let mut offered_blocks = NotifyState::default();
         let res = tokio::time::timeout(
@@ -2131,12 +2140,7 @@ mod tests {
         )
         .await;
         churn.abort();
-        match res {
-            Ok(Ok(LnMsg::MsgLeiosVotes { votes })) => {
-                assert!(votes.is_empty(), "keepalive must be empty votes");
-            }
-            other => panic!("expected empty-votes keepalive within 50s, got {other:?}"),
-        }
+        assert!(res.is_err(), "expected no message, got {res:?}");
     }
 
     #[tokio::test]

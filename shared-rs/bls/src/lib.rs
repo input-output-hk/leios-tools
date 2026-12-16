@@ -210,11 +210,29 @@ pub fn verify_certificate(
 /// proof-of-possession tag. There is no augmentation in this scheme.
 pub const CARDANO_VOTE_DST: &[u8] = b"BLS_SIG_BLS12381G1_XMD:SHA-256_SSWU_RO_POP_";
 
+/// Selects the Leios PROTOTYPE vote message (see [`rb_hash_signable`]).
+static PROTOTYPE_RB_VOTE_MESSAGE: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(false);
+
+/// Sign and verify RB-hash votes the way the Leios prototype nodes (up to
+/// rc-2026w48) did. Off by default, which gives the rc-2026w49+ message. The
+/// two cannot be told apart on the wire, so it is a process-wide choice.
+pub fn set_prototype_rb_vote_message(on: bool) {
+    PROTOTYPE_RB_VOTE_MESSAGE.store(on, std::sync::atomic::Ordering::Relaxed);
+}
+
 /// The bytes actually signed for an announcing RB hash.
 ///
-/// `signDSIGN` signs `getSignableRepresentation msg`, and `RbHash`'s instance
-/// is `toStrictByteString . encodeRbHash` — a **CBOR byte string**, not the raw
-/// hash:
+/// rc-2026w49+ signs the RAW 32-byte hash:
+///
+/// ```haskell
+/// -- ouroboros-consensus  Ouroboros.Consensus.Leios.Types
+/// instance SignableRepresentation RankingBlockHash where
+///   getSignableRepresentation = hashToBytes . unRankingBlockHash
+/// ```
+///
+/// The prototype (up to rc-2026w48) signed the hash as a **CBOR byte string**,
+/// `0x58 0x20 ‖ hash`, 34 bytes:
 ///
 /// ```haskell
 /// encodeRbHash (MkRbHash bytes) = CBOR.encodeBytes bytes
@@ -222,14 +240,15 @@ pub const CARDANO_VOTE_DST: &[u8] = b"BLS_SIG_BLS12381G1_XMD:SHA-256_SSWU_RO_POP
 ///   getSignableRepresentation point = toStrictByteString $ encodeRbHash point
 /// ```
 ///
-/// For a 32-byte hash that is the one-byte-length form `0x58 0x20 ‖ hash`, 34
-/// bytes in total. Signing the bare 32 bytes produces a signature no node
-/// accepts — the two-byte header is not cosmetic.
-fn rb_hash_signable(announcing_rb_hash: &[u8; 32]) -> [u8; 34] {
-    let mut msg = [0u8; 34];
-    msg[0] = 0x58; // CBOR major type 2 (byte string), one-byte length follows
-    msg[1] = 32; // the length
-    msg[2..].copy_from_slice(announcing_rb_hash);
+/// A vote signed over the wrong one is rejected (`ExnLeiosInvalidVote`) and
+/// costs the connection — the two-byte header is not cosmetic.
+fn rb_hash_signable(announcing_rb_hash: &[u8; 32]) -> Vec<u8> {
+    let mut msg = Vec::with_capacity(34);
+    if PROTOTYPE_RB_VOTE_MESSAGE.load(std::sync::atomic::Ordering::Relaxed) {
+        msg.push(0x58); // CBOR major type 2 (byte string), one-byte length follows
+        msg.push(32); // the length
+    }
+    msg.extend_from_slice(announcing_rb_hash);
     msg
 }
 
@@ -618,19 +637,15 @@ mod tests {
         assert_eq!(verify_vote_bytes(&pk, &rb, 0, &cardano), Ok(false));
     }
 
-    /// The DST is a wire constant: it is what a real node hashes the message
-    /// under, so a typo here silently invalidates every vote we cast.
-    /// The signed bytes are a CBOR byte string, not the bare hash. Pin the
-    /// exact 34-byte encoding: this two-byte header is the difference between
-    /// a vote the network counts and one it silently drops.
+    /// rc-2026w49+ signs the bare 32-byte hash; the prototype's CBOR byte
+    /// string header is gone. Signing the wrong one loses the connection.
     #[test]
-    fn rb_hash_signable_is_a_cbor_byte_string() {
-        let msg = rb_hash_signable(&[0xabu8; 32]);
-        assert_eq!(msg.len(), 34);
-        assert_eq!(&msg[..2], &[0x58, 0x20]);
-        assert_eq!(&msg[2..], &[0xabu8; 32]);
+    fn rb_hash_signable_is_the_raw_hash() {
+        assert_eq!(rb_hash_signable(&[0xabu8; 32]), vec![0xabu8; 32]);
     }
 
+    /// The DST is a wire constant: it is what a real node hashes the message
+    /// under, so a typo here silently invalidates every vote we cast.
     #[test]
     fn cardano_dst_matches_cardano_base_min_sig_pop() {
         assert_eq!(

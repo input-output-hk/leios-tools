@@ -399,6 +399,24 @@ impl LeiosStore {
             .cloned()
     }
 
+    /// The retained announcement whose ranking-block header hash is `rb_hash`
+    /// (what a vote names), newest slots first. Without consuming notifications.
+    pub(crate) fn announcement_by_rb_hash(&self, rb_hash: &[u8; 32]) -> Option<WrappedHeader> {
+        let inner = self
+            .inner
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        inner
+            .announcements
+            .values()
+            .rev()
+            .flatten()
+            .find(|header| {
+                matches!(header.point(), Some(Point::Specific { hash, .. }) if hash == *rb_hash)
+            })
+            .cloned()
+    }
+
     /// Availability check without `get_block`'s fetched/retry side effect.
     pub(crate) fn has_offer(&self, slot: u64, hash: [u8; 32], txs: bool) -> bool {
         let inner = self
