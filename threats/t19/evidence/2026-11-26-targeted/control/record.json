@@ -1,0 +1,18 @@
+{
+  "arm": "control",
+  "source_arm": "t19c",
+  "recorded_tip_hash": "150fbb5eafb8f691553b1c44b1e418d46ff2aeb2d2cbc09de888aa3bdfb58277",
+  "recorded_tip_block": 32,
+  "target_eb_slot": 334,
+  "target_eb_hash": "3c8422e095b84c5383379c9d7507041d28486ffba51432dea23c67750aa4548f",
+  "target_rb_slot": 365,
+  "target_parent_rb_hash": "f0f90b931927e816444389c49b452b66f6a58a8cd2c933d01c9d013c094ee941",
+  "V_txid": "bfa031e379316cfa09511417157daf65ceecf8720b2e51da66d95fde6d934e88",
+  "A_txid": "36406a394a9507041649865e0801151399769c098610cce341a09070d49f74cb",
+  "target_eb_tx_count": 8,
+  "V_target_eb_index": 7,
+  "canonical_block_count": 33,
+  "canonical_cbor_bytes": 627219,
+  "V_signed_sha256": "eb5a2ba1fe9b346a279810425e168ace0972478c8331d1cdc59ae2a93c9f3acd",
+  "A_signed_sha256": "a649d727fe695480c4287d1e6e1a91690881ad571054cc3c787e9b96ca540654"
+}

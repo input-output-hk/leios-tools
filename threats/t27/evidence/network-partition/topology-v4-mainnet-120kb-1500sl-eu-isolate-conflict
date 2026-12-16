@@ -1,0 +1,3144 @@
+ INFO sim_core::sim: using sequential DES engine
+ INFO sim_core::sharding: shard assignment strategy=ZeroLatencyClusters shard_sizes=[448, 448, 448, 447, 447, 447]
+ INFO sim_cli::events: Slot 0 has begun.
+ INFO sim_cli::events: EventMonitor stats at slot 0:
+  monitor.txs: 0 entries
+  monitor.ibs: 0 entries
+  monitor.ebs: 0 entries
+  monitor.votes_per_bundle: 0 entries
+  monitor.eb_votes: 0 entries
+  monitor.ibs_containing_tx: 0 entries
+  monitor.ebs_containing_ib: 0 entries
+  buffered output events: 0
+  liveness.txs: 0 entries
+  liveness.ibs: 0 entries
+  liveness.ebs: 0 entries
+  liveness.queue: 0 entries
+ INFO leios: sim_cli::events: Protocol stats at slot 0:
+  The average age of the pending transactions is NaNs (stddev NaN).
+  0 EB(s) were generated; on average there were 0.000 EB(s) per slot.
+  Each EB contained an average of NaN transaction(s) (stddev NaN). 0 EB(s) were empty.
+  0 out of 0 EBs expired before an EB from their stage reached an RB.
+  0 out of 0 transaction(s) were included in at least one EB.
+  0 total votes were generated.
+  Each stake pool produced an average of 0.000 vote(s) (stddev 0.000).
+  Each EB received an average of NaN vote(s) (stddev NaN).
+  There were 0 bundle(s) of votes. Each bundle contained NaN vote(s) (stddev NaN).
+  0 L1 block(s) had a Leios endorsement.
+  0 tx(s) (0 B) were referenced by a Leios endorsement.
+  0 tx(s) (0 B) were included directly in a Praos block.
+  Spatial efficiency: 0 B/0 B (NaN%) of Leios bytes were unique transactions.
+  0 tx(s) (NaN%) referenced by a Leios endorsement were redundant.
+  Each transaction took an average of NaNs (stddev NaN) to be included in an EB.
+  Each transaction took an average of NaNs (stddev NaN) to be included in a block.
+ INFO network: sim_cli::events: Network stats at slot 0:
+  0 TX message(s) were sent. 0 of them were received (NaN%).
+  0 EB message(s) were sent. 0 of them were received (NaN%).
+  0 Vote message(s) were sent. 0 of them were received (NaN%).
+ INFO sim_core::sim::linear_leios: Memory stats at slot 0 (node 0, x2685 nodes):
+  txs:                     0 entries  ~    0.0 MB  (received: 0)
+  mempool:                 0 entries  ~    0.0 MB  (backlog: 0/0 local, 0/0 peer)
+  praos.blocks:            0 entries  ~    0.0 MB  (tx_refs: 0)
+  ledger_states:           0 entries  ~    0.0 MB  (spent_inputs: 0)
+  leios.ebs:               0 entries  ~    0.0 MB  (tx_refs: 0)
+  leios.votes:             0 entries  ~    0.0 MB
+  leios.votes_by_eb:       0 entries  ~    0.0 MB  (voters: 0)
+  leios.eb_announce:       0 entries  ~    0.0 MB  (peers: 0)
+  leios.ebs_by_rb:         0 entries
+  leios.endorsed:          0 entries
+  leios.pruned:            0 entries
+  leios.missing_txs:       0 entries
+  ---
+  Estimated total: ~ 0.0 MB  (x 2685 = ~ 0.0 MB)
+  Process RSS: 0 MB
+ INFO sim_core::sim::linear_leios: Network queue stats (all shards):
+  connections: 30414 total, 0 active
+  queued messages: 0
+  queued bytes: 0.0 MB
+ INFO sim_cli::events: Slot 1 has begun.
+ INFO sim_cli::events: Slot 2 has begun.
+ INFO sim_cli::events: Slot 3 has begun.
+ INFO sim_cli::events: Slot 4 has begun.
+ INFO sim_cli::events: Slot 5 has begun.
+ INFO sim_cli::events: Slot 6 has begun.
+ INFO sim_cli::events: Slot 7 has begun.
+ INFO sim_cli::events: Slot 8 has begun.
+ INFO sim_cli::events: Slot 9 has begun.
+ INFO sim_cli::events: Slot 10 has begun.
+ INFO sim_cli::events: Slot 11 has begun.
+ INFO sim_cli::events: Slot 12 has begun.
+ INFO sim_cli::events: Slot 13 has begun.
+ INFO sim_cli::events: Slot 14 has begun.
+ INFO sim_cli::events: Slot 15 has begun.
+ INFO sim_cli::events: Slot 16 has begun.
+ INFO sim_cli::events: Slot 17 has begun.
+ INFO sim_cli::events: Slot 18 has begun.
+ INFO sim_cli::events: Slot 19 has begun.
+ INFO sim_cli::events: Slot 20 has begun.
+ INFO sim_cli::events: Pool node-105 produced a praos block in slot 20 with 0 tx(s).
+ INFO sim_cli::events: Slot 21 has begun.
+ INFO sim_cli::events: Pool node-196 produced a praos block in slot 21 with 0 tx(s).
+ INFO sim_cli::events: Slot 22 has begun.
+ INFO sim_cli::events: Slot 23 has begun.
+ INFO sim_cli::events: Slot 24 has begun.
+ INFO sim_cli::events: Slot 25 has begun.
+ INFO sim_cli::events: Slot 26 has begun.
+ INFO sim_cli::events: Slot 27 has begun.
+ INFO sim_cli::events: Slot 28 has begun.
+ INFO sim_cli::events: Slot 29 has begun.
+ INFO sim_cli::events: Slot 30 has begun.
+ INFO sim_cli::events: Slot 31 has begun.
+ INFO sim_cli::events: Slot 32 has begun.
+ INFO sim_cli::events: Slot 33 has begun.
+ INFO sim_cli::events: Slot 34 has begun.
+ INFO sim_cli::events: Slot 35 has begun.
+ INFO sim_cli::events: Slot 36 has begun.
+ INFO sim_cli::events: Slot 37 has begun.
+ INFO sim_cli::events: Slot 38 has begun.
+ INFO sim_cli::events: Slot 39 has begun.
+ INFO sim_cli::events: Slot 40 has begun.
+ INFO sim_cli::events: Slot 41 has begun.
+ INFO sim_cli::events: Slot 42 has begun.
+ INFO sim_cli::events: Slot 43 has begun.
+ INFO sim_cli::events: Slot 44 has begun.
+ INFO sim_cli::events: Slot 45 has begun.
+ INFO sim_cli::events: Slot 46 has begun.
+ INFO sim_cli::events: Slot 47 has begun.
+ INFO sim_cli::events: Slot 48 has begun.
+ INFO sim_cli::events: Slot 49 has begun.
+ INFO sim_cli::events: Slot 50 has begun.
+ INFO sim_cli::events: Slot 51 has begun.
+ INFO sim_cli::events: Slot 52 has begun.
+ INFO sim_cli::events: Slot 53 has begun.
+ INFO sim_cli::events: Slot 54 has begun.
+ INFO sim_cli::events: Slot 55 has begun.
+ INFO sim_cli::events: Slot 56 has begun.
+ INFO sim_cli::events: Slot 57 has begun.
+ INFO sim_cli::events: Slot 58 has begun.
+ INFO sim_cli::events: Pool node-99 produced a praos block in slot 58 with 0 tx(s).
+ INFO sim_cli::events: Slot 59 has begun.
+ INFO sim_cli::events: Slot 60 has begun.
+ INFO sim_cli::events: EventMonitor stats at slot 60:
+  monitor.txs: 0 entries
+  monitor.ibs: 0 entries
+  monitor.ebs: 0 entries
+  monitor.votes_per_bundle: 0 entries
+  monitor.eb_votes: 0 entries
+  monitor.ibs_containing_tx: 0 entries
+  monitor.ebs_containing_ib: 0 entries
+  buffered output events: 0
+  liveness.txs: 0 entries
+  liveness.ibs: 0 entries
+  liveness.ebs: 0 entries
+  liveness.queue: 0 entries
+ INFO leios: sim_cli::events: Protocol stats at slot 60:
+  The average age of the pending transactions is NaNs (stddev NaN).
+  0 EB(s) were generated; on average there were 0.000 EB(s) per slot.
+  Each EB contained an average of NaN transaction(s) (stddev NaN). 0 EB(s) were empty.
+  0 out of 0 EBs expired before an EB from their stage reached an RB.
+  0 out of 0 transaction(s) were included in at least one EB.
+  0 total votes were generated.
+  Each stake pool produced an average of 0.000 vote(s) (stddev 0.000).
+  Each EB received an average of NaN vote(s) (stddev NaN).
+  There were 0 bundle(s) of votes. Each bundle contained NaN vote(s) (stddev NaN).
+  0 L1 block(s) had a Leios endorsement.
+  0 tx(s) (0 B) were referenced by a Leios endorsement.
+  0 tx(s) (0 B) were included directly in a Praos block.
+  Spatial efficiency: 0 B/0 B (NaN%) of Leios bytes were unique transactions.
+  0 tx(s) (NaN%) referenced by a Leios endorsement were redundant.
+  Each transaction took an average of NaNs (stddev NaN) to be included in an EB.
+  Each transaction took an average of NaNs (stddev NaN) to be included in a block.
+ INFO network: sim_cli::events: Network stats at slot 60:
+  0 TX message(s) were sent. 0 of them were received (NaN%).
+  0 EB message(s) were sent. 0 of them were received (NaN%).
+  0 Vote message(s) were sent. 0 of them were received (NaN%).
+ INFO sim_core::sim::linear_leios: Memory stats at slot 60 (node 0, x2685 nodes):
+  txs:                     0 entries  ~    0.0 MB  (received: 0)
+  mempool:                 0 entries  ~    0.0 MB  (backlog: 0/0 local, 0/0 peer)
+  praos.blocks:            3 entries  ~    0.0 MB  (tx_refs: 0)
+  ledger_states:           0 entries  ~    0.0 MB  (spent_inputs: 0)
+  leios.ebs:               0 entries  ~    0.0 MB  (tx_refs: 0)
+  leios.votes:             0 entries  ~    0.0 MB
+  leios.votes_by_eb:       0 entries  ~    0.0 MB  (voters: 0)
+  leios.eb_announce:       0 entries  ~    0.0 MB  (peers: 0)
+  leios.ebs_by_rb:         0 entries
+  leios.endorsed:          0 entries
+  leios.pruned:            0 entries
+  leios.missing_txs:       0 entries
+  ---
+  Estimated total: ~ 0.0 MB  (x 2685 = ~ 0.7 MB)
+  Process RSS: 0 MB
+ INFO sim_core::sim::linear_leios: Network queue stats (all shards):
+  connections: 30414 total, 0 active
+  queued messages: 0
+  queued bytes: 0.0 MB
+ INFO sim_cli::events: Slot 61 has begun.
+ INFO sim_cli::events: Slot 62 has begun.
+ INFO sim_cli::events: Slot 63 has begun.
+ INFO sim_cli::events: Slot 64 has begun.
+ INFO sim_cli::events: Slot 65 has begun.
+ INFO sim_cli::events: Slot 66 has begun.
+ INFO sim_cli::events: Slot 67 has begun.
+ INFO sim_cli::events: Slot 68 has begun.
+ INFO sim_cli::events: Slot 69 has begun.
+ INFO sim_cli::events: Pool node-38 produced a praos block in slot 69 with 60 tx(s).
+ INFO sim_cli::events: Pool node-38 generated an EB with 0 IB(s) and 570 TX(s) in slot 69.
+ INFO sim_cli::events: Slot 70 has begun.
+ INFO sim_cli::events: Slot 71 has begun.
+ INFO sim_cli::events: Slot 72 has begun.
+ INFO sim_cli::events: Slot 73 has begun.
+ INFO sim_cli::events: Slot 74 has begun.
+ INFO sim_cli::events: Slot 75 has begun.
+ INFO sim_cli::events: Slot 76 has begun.
+ INFO sim_cli::events: Slot 77 has begun.
+ INFO sim_cli::events: Slot 78 has begun.
+ INFO sim_cli::events: Pool node-57 produced a praos block in slot 78 with 60 tx(s).
+ INFO sim_cli::events: Pool node-57 generated an EB with 0 IB(s) and 1182 TX(s) in slot 78.
+ INFO sim_cli::events: Slot 79 has begun.
+ INFO sim_cli::events: Slot 80 has begun.
+ INFO sim_cli::events: Slot 81 has begun.
+ INFO sim_cli::events: Slot 82 has begun.
+ INFO sim_cli::events: Slot 83 has begun.
+ INFO sim_cli::events: Slot 84 has begun.
+ INFO sim_cli::events: Slot 85 has begun.
+ INFO sim_cli::events: Slot 86 has begun.
+ INFO sim_cli::events: Slot 87 has begun.
+ INFO sim_cli::events: Slot 88 has begun.
+ INFO sim_cli::events: Slot 89 has begun.
+ INFO sim_cli::events: Pool node-193 produced a praos block in slot 89 with 60 tx(s).
+ INFO sim_cli::events: Pool node-193 generated an EB with 0 IB(s) and 1973 TX(s) in slot 89.
+ INFO sim_cli::events: Slot 90 has begun.
+ INFO sim_cli::events: Slot 91 has begun.
+ INFO sim_cli::events: Slot 92 has begun.
+ INFO sim_cli::events: Slot 93 has begun.
+ INFO sim_cli::events: Slot 94 has begun.
+ INFO sim_cli::events: Slot 95 has begun.
+ INFO sim_cli::events: Slot 96 has begun.
+ INFO sim_cli::events: Slot 97 has begun.
+ INFO sim_cli::events: Slot 98 has begun.
+ INFO sim_cli::events: Pool node-403 produced a praos block in slot 98 with 60 tx(s).
+ INFO sim_cli::events: Pool node-403 generated an EB with 0 IB(s) and 2568 TX(s) in slot 98.
+ INFO sim_cli::events: Slot 99 has begun.
+ INFO sim_cli::events: Slot 100 has begun.
+ INFO sim_cli::events: Slot 101 has begun.
+ INFO sim_cli::events: Slot 102 has begun.
+ INFO sim_cli::events: Slot 103 has begun.
+ INFO sim_cli::events: Slot 104 has begun.
+ INFO sim_cli::events: Slot 105 has begun.
+ INFO sim_cli::events: Slot 106 has begun.
+ INFO sim_cli::events: Slot 107 has begun.
+ INFO sim_cli::events: Slot 108 has begun.
+ INFO sim_cli::events: Slot 109 has begun.
+ INFO sim_cli::events: Slot 110 has begun.
+ INFO sim_cli::events: Slot 111 has begun.
+ INFO sim_cli::events: Pool node-28 produced a praos block in slot 111 with 60 tx(s).
+ INFO sim_cli::events: Pool node-28 generated an EB with 0 IB(s) and 3474 TX(s) in slot 111.
+ INFO sim_cli::events: Slot 112 has begun.
+ INFO sim_cli::events: Slot 113 has begun.
+ INFO sim_cli::events: Slot 114 has begun.
+ INFO sim_cli::events: Slot 115 has begun.
+ INFO sim_cli::events: Slot 116 has begun.
+ INFO sim_cli::events: Slot 117 has begun.
+ INFO sim_cli::events: Slot 118 has begun.
+ INFO sim_cli::events: Slot 119 has begun.
+ INFO sim_cli::events: Slot 120 has begun.
+ INFO sim_cli::events: EventMonitor stats at slot 120:
+  monitor.txs: 4800 entries
+  monitor.ibs: 0 entries
+  monitor.ebs: 5 entries
+  monitor.votes_per_bundle: 4510 entries
+  monitor.eb_votes: 5 entries
+  monitor.ibs_containing_tx: 0 entries
+  monitor.ebs_containing_ib: 0 entries
+  buffered output events: 0
+  liveness.txs: 1026 entries
+  liveness.ibs: 0 entries
+  liveness.ebs: 5 entries
+  liveness.queue: 0 entries
+ INFO sim_core::sim::linear_leios: Memory stats at slot 120 (node 0, x2685 nodes):
+  txs:                  4443 entries  ~    0.6 MB  (received: 4443)
+  mempool:              4140 entries  ~    6.6 MB  (backlog: 0/0 local, 0/0 peer)
+  praos.blocks:            8 entries  ~    0.0 MB  (tx_refs: 300)
+  ledger_states:           1 entries  ~    0.0 MB  (spent_inputs: 300)
+  leios.ebs:               5 entries  ~    0.1 MB  (tx_refs: 9767)
+  leios.votes:          4510 entries  ~    0.4 MB
+  leios.votes_by_eb:       5 entries  ~    0.1 MB  (voters: 4510)
+  leios.eb_announce:       5 entries  ~    0.0 MB  (peers: 242)
+  leios.ebs_by_rb:         5 entries
+  leios.endorsed:          0 entries
+  leios.pruned:            0 entries
+  leios.missing_txs:       0 entries
+  ---
+  Estimated total: ~ 7.8 MB  (x 2685 = ~ 20025.2 MB)
+  Process RSS: 0 MB
+ INFO sim_core::sim::linear_leios: Network queue stats (all shards):
+  connections: 30414 total, 6035 active
+  queued messages: 42766
+  queued bytes: 0.0 MB
+ INFO leios: sim_cli::events: Protocol stats at slot 120:
+  The average age of the pending transactions is 28.170s (stddev 16.251).
+  5 EB(s) were generated; on average there were 0.041 EB(s) per slot.
+  Each EB contained an average of 1953.400 transaction(s) (stddev 1019.725). 0 EB(s) were empty.
+  0 out of 5 EBs expired before an EB from their stage reached an RB.
+  3714 out of 4800 transaction(s) were included in at least one EB.
+  104695493770 total votes were generated.
+  Each stake pool produced an average of 38992735.110 vote(s) (stddev 88311064.390).
+  Each EB received an average of 20939098754.000 vote(s) (stddev 0.000).
+  There were 4510 bundle(s) of votes. Each bundle contained 23214078.441 vote(s) (stddev 23890189.493).
+  0 L1 block(s) had a Leios endorsement.
+  0 tx(s) (0 B) were referenced by a Leios endorsement.
+  300 tx(s) (450 kB) were included directly in a Praos block.
+  Spatial efficiency: 0 B/313.74 kB (0.000%) of Leios bytes were unique transactions.
+  0 tx(s) (NaN%) referenced by a Leios endorsement were redundant.
+  Each transaction took an average of 5.353s (stddev 3.152) to be included in an EB.
+  Each transaction took an average of 27.195s (stddev 13.614) to be included in a block.
+ INFO network: sim_cli::events: Network stats at slot 120:
+  11917677 TX message(s) were sent. 11917588 of them were received (99.999%).
+  13420 EB message(s) were sent. 13420 of them were received (100.000%).
+  12104840 Vote message(s) were sent. 12104840 of them were received (100.000%).
+ INFO sim_cli::events: Slot 121 has begun.
+ INFO sim_cli::events: Slot 122 has begun.
+ INFO sim_cli::events: Slot 123 has begun.
+ INFO sim_cli::events: Slot 124 has begun.
+ INFO sim_cli::events: Slot 125 has begun.
+ INFO sim_cli::events: Slot 126 has begun.
+ INFO sim_cli::events: Slot 127 has begun.
+ INFO sim_cli::events: Slot 128 has begun.
+ INFO sim_cli::events: Slot 129 has begun.
+ INFO sim_cli::events: Slot 130 has begun.
+ INFO sim_cli::events: Slot 131 has begun.
+ INFO sim_cli::events: Slot 132 has begun.
+ INFO sim_cli::events: Slot 133 has begun.
+ INFO sim_cli::events: Slot 134 has begun.
+ INFO sim_cli::events: Slot 135 has begun.
+ INFO sim_cli::events: Slot 136 has begun.
+ INFO sim_cli::events: Slot 137 has begun.
+ INFO sim_cli::events: Slot 138 has begun.
+ INFO sim_cli::events: Slot 139 has begun.
+ INFO sim_cli::events: Slot 140 has begun.
+ INFO sim_cli::events: Slot 141 has begun.
+ INFO sim_cli::events: Slot 142 has begun.
+ INFO sim_cli::events: Pool node-75 produced a praos block in slot 142 with 0 tx(s).
+ INFO sim_cli::events: This block had an additional 3474 leios tx(s) (3474 unique).
+ INFO sim_cli::events: Pool node-75 generated an EB with 0 IB(s) and 2213 TX(s) in slot 142.
+ INFO sim_cli::events: Slot 143 has begun.
+ INFO sim_cli::events: Slot 144 has begun.
+ INFO sim_cli::events: Slot 145 has begun.
+ INFO sim_cli::events: Slot 146 has begun.
+ INFO sim_cli::events: Slot 147 has begun.
+ INFO sim_cli::events: Slot 148 has begun.
+ INFO sim_cli::events: Slot 149 has begun.
+ INFO sim_cli::events: Slot 150 has begun.
+ INFO sim_cli::events: Slot 151 has begun.
+ INFO sim_cli::events: Slot 152 has begun.
+ INFO sim_cli::events: Slot 153 has begun.
+ INFO sim_cli::events: Slot 154 has begun.
+ INFO sim_cli::events: Slot 155 has begun.
+ INFO sim_cli::events: Slot 156 has begun.
+ INFO sim_cli::events: Slot 157 has begun.
+ INFO sim_cli::events: Slot 158 has begun.
+ INFO sim_cli::events: Slot 159 has begun.
+ INFO sim_cli::events: Slot 160 has begun.
+ INFO sim_cli::events: Slot 161 has begun.
+ INFO sim_cli::events: Slot 162 has begun.
+ INFO sim_cli::events: Slot 163 has begun.
+ INFO sim_cli::events: Slot 164 has begun.
+ INFO sim_cli::events: Slot 165 has begun.
+ INFO sim_cli::events: Slot 166 has begun.
+ INFO sim_cli::events: Slot 167 has begun.
+ INFO sim_cli::events: Slot 168 has begun.
+ INFO sim_cli::events: Slot 169 has begun.
+ INFO sim_cli::events: Slot 170 has begun.
+ INFO sim_cli::events: Slot 171 has begun.
+ INFO sim_cli::events: Slot 172 has begun.
+ INFO sim_cli::events: Slot 173 has begun.
+ INFO sim_cli::events: Slot 174 has begun.
+ INFO sim_cli::events: Slot 175 has begun.
+ INFO sim_cli::events: Slot 176 has begun.
+ INFO sim_cli::events: Slot 177 has begun.
+ INFO sim_cli::events: Slot 178 has begun.
+ INFO sim_cli::events: Slot 179 has begun.
+ INFO sim_cli::events: Slot 180 has begun.
+ INFO sim_cli::events: EventMonitor stats at slot 180:
+  monitor.txs: 9600 entries
+  monitor.ibs: 0 entries
+  monitor.ebs: 6 entries
+  monitor.votes_per_bundle: 5412 entries
+  monitor.eb_votes: 6 entries
+  monitor.ibs_containing_tx: 0 entries
+  monitor.ebs_containing_ib: 0 entries
+  buffered output events: 0
+  liveness.txs: 3613 entries
+  liveness.ibs: 0 entries
+  liveness.ebs: 5 entries
+  liveness.queue: 0 entries
+ INFO leios: sim_cli::events: Protocol stats at slot 180:
+  The average age of the pending transactions is 37.799s (stddev 24.092).
+  6 EB(s) were generated; on average there were 0.033 EB(s) per slot.
+  Each EB contained an average of 1996.667 transaction(s) (stddev 935.891). 0 EB(s) were empty.
+  2 out of 6 EBs expired before an EB from their stage reached an RB.
+  5927 out of 9600 transaction(s) were included in at least one EB.
+  125634592524 total votes were generated.
+  Each stake pool produced an average of 46791282.132 vote(s) (stddev 105973277.268).
+  Each EB received an average of 20939098754.000 vote(s) (stddev 0.000).
+  There were 5412 bundle(s) of votes. Each bundle contained 23214078.441 vote(s) (stddev 23890189.493).
+  1 L1 block(s) had a Leios endorsement.
+  3474 tx(s) (5.21 MB) were referenced by a Leios endorsement.
+  300 tx(s) (450 kB) were included directly in a Praos block.
+  Spatial efficiency: 5.21 MB/392.80 kB (1326.629%) of Leios bytes were unique transactions.
+  0 tx(s) (0.000%) referenced by a Leios endorsement were redundant.
+  Each transaction took an average of 9.254s (stddev 7.878) to be included in an EB.
+  Each transaction took an average of 52.316s (stddev 15.335) to be included in a block.
+ INFO network: sim_cli::events: Network stats at slot 180:
+  23277616 TX message(s) were sent. 23277434 of them were received (99.999%).
+  16104 EB message(s) were sent. 16104 of them were received (100.000%).
+  14525808 Vote message(s) were sent. 14525808 of them were received (100.000%).
+ INFO sim_core::sim::linear_leios: Memory stats at slot 180 (node 0, x2685 nodes):
+  txs:                  8675 entries  ~    1.2 MB  (received: 8675)
+  mempool:              4896 entries  ~    7.8 MB  (backlog: 0/0 local, 0/0 peer)
+  praos.blocks:            9 entries  ~    0.0 MB  (tx_refs: 300)
+  ledger_states:           1 entries  ~    0.1 MB  (spent_inputs: 3774)
+  leios.ebs:               1 entries  ~    0.0 MB  (tx_refs: 2213)
+  leios.votes:           902 entries  ~    0.1 MB
+  leios.votes_by_eb:       1 entries  ~    0.0 MB  (voters: 902)
+  leios.eb_announce:       1 entries  ~    0.0 MB  (peers: 49)
+  leios.ebs_by_rb:         1 entries
+  leios.endorsed:          0 entries
+  leios.pruned:            5 entries
+  leios.missing_txs:       0 entries
+  ---
+  Estimated total: ~ 9.2 MB  (x 2685 = ~ 23535.6 MB)
+  Process RSS: 0 MB
+ INFO sim_core::sim::linear_leios: Network queue stats (all shards):
+  connections: 30414 total, 9378 active
+  queued messages: 110829
+  queued bytes: 0.0 MB
+ INFO sim_cli::events: Slot 181 has begun.
+ INFO sim_cli::events: Slot 182 has begun.
+ INFO sim_cli::events: Slot 183 has begun.
+ INFO sim_cli::events: Slot 184 has begun.
+ INFO sim_cli::events: Slot 185 has begun.
+ INFO sim_cli::events: Slot 186 has begun.
+ INFO sim_cli::events: Slot 187 has begun.
+ INFO sim_cli::events: Slot 188 has begun.
+ INFO sim_cli::events: Slot 189 has begun.
+ INFO sim_cli::events: Slot 190 has begun.
+ INFO sim_cli::events: Slot 191 has begun.
+ INFO sim_cli::events: Slot 192 has begun.
+ INFO sim_cli::events: Slot 193 has begun.
+ INFO sim_cli::events: Slot 194 has begun.
+ INFO sim_cli::events: Slot 195 has begun.
+ INFO sim_cli::events: Slot 196 has begun.
+ INFO sim_cli::events: Slot 197 has begun.
+ INFO sim_cli::events: Slot 198 has begun.
+ INFO sim_cli::events: Slot 199 has begun.
+ INFO sim_cli::events: Slot 200 has begun.
+ INFO sim_cli::events: Slot 201 has begun.
+ INFO sim_cli::events: Slot 202 has begun.
+ INFO sim_cli::events: Slot 203 has begun.
+ INFO sim_cli::events: Slot 204 has begun.
+ INFO sim_cli::events: Slot 205 has begun.
+ INFO sim_cli::events: Slot 206 has begun.
+ INFO sim_cli::events: Slot 207 has begun.
+ INFO sim_cli::events: Slot 208 has begun.
+ INFO sim_cli::events: Slot 209 has begun.
+ INFO sim_cli::events: Slot 210 has begun.
+ INFO sim_cli::events: Slot 211 has begun.
+ INFO sim_cli::events: Slot 212 has begun.
+ INFO sim_cli::events: Slot 213 has begun.
+ INFO sim_cli::events: Slot 214 has begun.
+ INFO sim_cli::events: Slot 215 has begun.
+ INFO sim_cli::events: Slot 216 has begun.
+ INFO sim_cli::events: Slot 217 has begun.
+ INFO sim_cli::events: Slot 218 has begun.
+ INFO sim_cli::events: Slot 219 has begun.
+ INFO sim_cli::events: Slot 220 has begun.
+ INFO sim_cli::events: Slot 221 has begun.
+ INFO sim_cli::events: Slot 222 has begun.
+ INFO sim_cli::events: Slot 223 has begun.
+ INFO sim_cli::events: Slot 224 has begun.
+ INFO sim_cli::events: Slot 225 has begun.
+ INFO sim_cli::events: Slot 226 has begun.
+ INFO sim_cli::events: Slot 227 has begun.
+ INFO sim_cli::events: Slot 228 has begun.
+ INFO sim_cli::events: Slot 229 has begun.
+ INFO sim_cli::events: Slot 230 has begun.
+ INFO sim_cli::events: Slot 231 has begun.
+ INFO sim_cli::events: Slot 232 has begun.
+ INFO sim_cli::events: Slot 233 has begun.
+ INFO sim_cli::events: Slot 234 has begun.
+ INFO sim_cli::events: Slot 235 has begun.
+ INFO sim_cli::events: Slot 236 has begun.
+ INFO sim_cli::events: Slot 237 has begun.
+ INFO sim_cli::events: Slot 238 has begun.
+ INFO sim_cli::events: Pool node-84 produced a praos block in slot 238 with 0 tx(s).
+ INFO sim_cli::events: This block had an additional 2213 leios tx(s) (2213 unique).
+ INFO sim_cli::events: Pool node-84 generated an EB with 0 IB(s) and 6915 TX(s) in slot 238.
+ INFO sim_cli::events: Slot 239 has begun.
+ INFO sim_cli::events: Slot 240 has begun.
+ INFO sim_cli::events: EventMonitor stats at slot 240:
+  monitor.txs: 14400 entries
+  monitor.ibs: 0 entries
+  monitor.ebs: 7 entries
+  monitor.votes_per_bundle: 5413 entries
+  monitor.eb_votes: 7 entries
+  monitor.ibs_containing_tx: 0 entries
+  monitor.ebs_containing_ib: 0 entries
+  buffered output events: 0
+  liveness.txs: 1498 entries
+  liveness.ibs: 0 entries
+  liveness.ebs: 5 entries
+  liveness.queue: 6915 entries
+ INFO sim_core::sim::linear_leios: Memory stats at slot 240 (node 0, x2685 nodes):
+  txs:                 13049 entries  ~    1.8 MB  (received: 13049)
+  mempool:              7057 entries  ~   11.3 MB  (backlog: 0/0 local, 0/0 peer)
+  praos.blocks:           10 entries  ~    0.0 MB  (tx_refs: 300)
+  ledger_states:           1 entries  ~    0.1 MB  (spent_inputs: 5987)
+  leios.ebs:               1 entries  ~    0.1 MB  (tx_refs: 6915)
+  leios.votes:             1 entries  ~    0.0 MB
+  leios.votes_by_eb:       1 entries  ~    0.0 MB  (voters: 1)
+  leios.eb_announce:       1 entries  ~    0.0 MB  (peers: 49)
+  leios.ebs_by_rb:         1 entries
+  leios.endorsed:          0 entries
+  leios.pruned:            6 entries
+  leios.missing_txs:       0 entries
+  ---
+  Estimated total: ~ 13.2 MB  (x 2685 = ~ 33819.2 MB)
+  Process RSS: 0 MB
+ INFO sim_core::sim::linear_leios: Network queue stats (all shards):
+  connections: 30414 total, 9258 active
+  queued messages: 93435
+  queued bytes: 0.0 MB
+ INFO leios: sim_cli::events: Protocol stats at slot 240:
+  The average age of the pending transactions is 54.973s (stddev 35.657).
+  7 EB(s) were generated; on average there were 0.029 EB(s) per slot.
+  Each EB contained an average of 2699.286 transaction(s) (stddev 1926.864). 0 EB(s) were empty.
+  4 out of 7 EBs expired before an EB from their stage reached an RB.
+  12842 out of 14400 transaction(s) were included in at least one EB.
+  125703263239 total votes were generated.
+  Each stake pool produced an average of 46816857.817 vote(s) (stddev 106069662.536).
+  Each EB received an average of 17957609034.143 vote(s) (stddev 7303128487.004).
+  There were 5413 bundle(s) of votes. Each bundle contained 23222476.120 vote(s) (stddev 23895969.844).
+  1 out of 7 EB(s) did not reach the vote threshold (12690128428).
+  2 L1 block(s) had a Leios endorsement.
+  5687 tx(s) (8.53 MB) were referenced by a Leios endorsement.
+  300 tx(s) (450 kB) were included directly in a Praos block.
+  Spatial efficiency: 8.53 MB/622.32 kB (1370.758%) of Leios bytes were unique transactions.
+  0 tx(s) (0.000%) referenced by a Leios endorsement were redundant.
+  Each transaction took an average of 30.150s (stddev 28.479) to be included in an EB.
+  Each transaction took an average of 74.355s (stddev 31.726) to be included in a block.
+ INFO network: sim_cli::events: Network stats at slot 240:
+  35017827 TX message(s) were sent. 35017714 of them were received (100.000%).
+  18788 EB message(s) were sent. 18788 of them were received (100.000%).
+  14528492 Vote message(s) were sent. 14528492 of them were received (100.000%).
+ INFO sim_cli::events: Slot 241 has begun.
+ INFO sim_cli::events: Slot 242 has begun.
+ INFO sim_cli::events: Slot 243 has begun.
+ INFO sim_cli::events: Slot 244 has begun.
+ INFO sim_cli::events: Slot 245 has begun.
+ INFO sim_cli::events: Pool node-73 produced a praos block in slot 245 with 60 tx(s).
+ INFO sim_cli::events: Pool node-73 generated an EB with 0 IB(s) and 7381 TX(s) in slot 245.
+ INFO sim_cli::events: Slot 246 has begun.
+ INFO sim_cli::events: Slot 247 has begun.
+ INFO sim_cli::events: Slot 248 has begun.
+ INFO sim_cli::events: Slot 249 has begun.
+ INFO sim_cli::events: Slot 250 has begun.
+ INFO sim_cli::events: Slot 251 has begun.
+ INFO sim_cli::events: Slot 252 has begun.
+ INFO sim_cli::events: Slot 253 has begun.
+ INFO sim_cli::events: Slot 254 has begun.
+ INFO sim_cli::events: Slot 255 has begun.
+ INFO sim_cli::events: Slot 256 has begun.
+ INFO sim_cli::events: Slot 257 has begun.
+ INFO sim_cli::events: Pool node-321 produced a praos block in slot 257 with 60 tx(s).
+ INFO sim_cli::events: Pool node-321 generated an EB with 0 IB(s) and 8000 TX(s) in slot 257.
+ INFO sim_cli::events: Slot 258 has begun.
+ INFO sim_cli::events: Slot 259 has begun.
+ INFO sim_cli::events: Slot 260 has begun.
+ INFO sim_cli::events: Slot 261 has begun.
+ INFO sim_cli::events: Slot 262 has begun.
+ INFO sim_cli::events: Slot 263 has begun.
+ INFO sim_cli::events: Pool node-538 produced a praos block in slot 263 with 60 tx(s).
+ INFO sim_cli::events: Pool node-538 generated an EB with 0 IB(s) and 8000 TX(s) in slot 263.
+ INFO sim_cli::events: Slot 264 has begun.
+ INFO sim_cli::events: Slot 265 has begun.
+ INFO sim_cli::events: Slot 266 has begun.
+ INFO sim_cli::events: Slot 267 has begun.
+ INFO sim_cli::events: Slot 268 has begun.
+ INFO sim_cli::events: Slot 269 has begun.
+ INFO sim_cli::events: Slot 270 has begun.
+ INFO sim_cli::events: Slot 271 has begun.
+ INFO sim_cli::events: Slot 272 has begun.
+ INFO sim_cli::events: Slot 273 has begun.
+ INFO sim_cli::events: Slot 274 has begun.
+ INFO sim_cli::events: Slot 275 has begun.
+ INFO sim_cli::events: Slot 276 has begun.
+ INFO sim_cli::events: Slot 277 has begun.
+ INFO sim_cli::events: Slot 278 has begun.
+ INFO sim_cli::events: Pool node-240 produced a praos block in slot 278 with 0 tx(s).
+ INFO sim_cli::events: This block had an additional 8000 leios tx(s) (8000 unique).
+ INFO sim_cli::events: Pool node-240 generated an EB with 0 IB(s) and 1606 TX(s) in slot 278.
+ INFO sim_cli::events: Slot 279 has begun.
+ INFO sim_cli::events: Slot 280 has begun.
+ INFO sim_cli::events: Slot 281 has begun.
+ INFO sim_cli::events: Slot 282 has begun.
+ INFO sim_cli::events: Slot 283 has begun.
+ INFO sim_cli::events: Slot 284 has begun.
+ INFO sim_cli::events: Slot 285 has begun.
+ INFO sim_cli::events: Slot 286 has begun.
+ INFO sim_cli::events: Slot 287 has begun.
+ INFO sim_cli::events: Slot 288 has begun.
+ INFO sim_cli::events: Slot 289 has begun.
+ INFO sim_cli::events: Slot 290 has begun.
+ INFO sim_cli::events: Slot 291 has begun.
+ INFO sim_cli::events: Slot 292 has begun.
+ INFO sim_cli::events: Slot 293 has begun.
+ INFO sim_cli::events: Slot 294 has begun.
+ INFO sim_cli::events: Slot 295 has begun.
+ INFO sim_cli::events: Slot 296 has begun.
+ INFO sim_cli::events: Pool node-212 produced a praos block in slot 296 with 0 tx(s).
+ INFO sim_cli::events: This block had an additional 1606 leios tx(s) (1606 unique).
+ INFO sim_cli::events: Pool node-212 generated an EB with 0 IB(s) and 1267 TX(s) in slot 296.
+ INFO sim_cli::events: Slot 297 has begun.
+ INFO sim_cli::events: Slot 298 has begun.
+ INFO sim_cli::events: Slot 299 has begun.
+ INFO sim_cli::events: Network partition 'eu-isolate' activated: 84746 edge(s) cut.
+ INFO sim_cli::events: Slot 300 has begun.
+ INFO sim_cli::events: EventMonitor stats at slot 300:
+  monitor.txs: 19200 entries
+  monitor.ibs: 0 entries
+  monitor.ebs: 12 entries
+  monitor.votes_per_bundle: 10824 entries
+  monitor.eb_votes: 12 entries
+  monitor.ibs_containing_tx: 0 entries
+  monitor.ebs_containing_ib: 0 entries
+  buffered output events: 0
+  liveness.txs: 3427 entries
+  liveness.ibs: 0 entries
+  liveness.ebs: 8 entries
+  liveness.queue: 0 entries
+ INFO leios: sim_cli::events: Protocol stats at slot 300:
+  The average age of the pending transactions is 67.388s (stddev 72.543).
+  12 EB(s) were generated; on average there were 0.040 EB(s) per slot.
+  Each EB contained an average of 3762.417 transaction(s) (stddev 2795.636). 0 EB(s) were empty.
+  4 out of 12 EBs expired before an EB from their stage reached an RB.
+  16980 out of 19200 transaction(s) were included in at least one EB.
+  251269185048 total votes were generated.
+  Each stake pool produced an average of 93582564.264 vote(s) (stddev 211946554.537).
+  Each EB received an average of 20939098754.000 vote(s) (stddev 0.000).
+  There were 10824 bundle(s) of votes. Each bundle contained 23214078.441 vote(s) (stddev 23890189.493).
+  4 L1 block(s) had a Leios endorsement.
+  15293 tx(s) (22.94 MB) were referenced by a Leios endorsement.
+  480 tx(s) (720 kB) were included directly in a Praos block.
+  Spatial efficiency: 22.94 MB/1.48 MB (1550.335%) of Leios bytes were unique transactions.
+  0 tx(s) (0.000%) referenced by a Leios endorsement were redundant.
+  Each transaction took an average of 25.054s (stddev 26.498) to be included in an EB.
+  Each transaction took an average of 72.071s (stddev 33.471) to be included in a block.
+ INFO network: sim_cli::events: Network stats at slot 300:
+  46518499 TX message(s) were sent. 46518331 of them were received (100.000%).
+  32208 EB message(s) were sent. 32208 of them were received (100.000%).
+  29051616 Vote message(s) were sent. 29051616 of them were received (100.000%).
+ INFO sim_core::sim::linear_leios: Memory stats at slot 300 (node 0, x2685 nodes):
+  txs:                 17334 entries  ~    2.4 MB  (received: 17334)
+  mempool:              1549 entries  ~    2.5 MB  (backlog: 0/0 local, 0/0 peer)
+  praos.blocks:           15 entries  ~    0.0 MB  (tx_refs: 480)
+  ledger_states:           1 entries  ~    0.3 MB  (spent_inputs: 15773)
+  leios.ebs:               1 entries  ~    0.0 MB  (tx_refs: 1267)
+  leios.votes:           902 entries  ~    0.1 MB
+  leios.votes_by_eb:       1 entries  ~    0.0 MB  (voters: 902)
+  leios.eb_announce:       1 entries  ~    0.0 MB  (peers: 49)
+  leios.ebs_by_rb:         1 entries
+  leios.endorsed:          0 entries
+  leios.pruned:           11 entries
+  leios.missing_txs:       0 entries
+  ---
+  Estimated total: ~ 5.2 MB  (x 2685 = ~ 13372.7 MB)
+  Process RSS: 0 MB
+ INFO sim_core::sim::linear_leios: Network queue stats (all shards):
+  connections: 30414 total, 9313 active
+  queued messages: 108599
+  queued bytes: 0.0 MB
+ INFO sim_cli::events: Slot 301 has begun.
+ INFO sim_cli::events: Slot 302 has begun.
+ INFO sim_cli::events: Slot 303 has begun.
+ INFO sim_cli::events: Slot 304 has begun.
+ INFO sim_cli::events: Slot 305 has begun.
+ INFO sim_cli::events: Slot 306 has begun.
+ INFO sim_cli::events: Slot 307 has begun.
+ INFO sim_cli::events: Slot 308 has begun.
+ INFO sim_cli::events: Slot 309 has begun.
+ INFO sim_cli::events: Slot 310 has begun.
+ INFO sim_cli::events: Slot 311 has begun.
+ INFO sim_cli::events: Slot 312 has begun.
+ INFO sim_cli::events: Slot 313 has begun.
+ INFO sim_cli::events: Slot 314 has begun.
+ INFO sim_cli::events: Slot 315 has begun.
+ INFO sim_cli::events: Pool node-174 produced a praos block in slot 315 with 0 tx(s).
+ INFO sim_cli::events: This block had an additional 1267 leios tx(s) (1267 unique).
+ INFO sim_cli::events: Pool node-174 generated an EB with 0 IB(s) and 966 TX(s) in slot 315.
+ INFO sim_cli::events: Slot 316 has begun.
+ INFO sim_cli::events: Pool node-298 produced a praos block in slot 316 with 0 tx(s).
+ INFO sim_cli::events: This block had an additional 0 leios tx(s) (0 unique).
+ INFO sim_cli::events: Pool node-298 generated an EB with 0 IB(s) and 1015 TX(s) in slot 316.
+ INFO sim_cli::events: Slot 317 has begun.
+ INFO sim_cli::events: Slot 318 has begun.
+ INFO sim_cli::events: Slot 319 has begun.
+ INFO sim_cli::events: Slot 320 has begun.
+ INFO sim_cli::events: Slot 321 has begun.
+ INFO sim_cli::events: Slot 322 has begun.
+ INFO sim_cli::events: Slot 323 has begun.
+ INFO sim_cli::events: Slot 324 has begun.
+ INFO sim_cli::events: Slot 325 has begun.
+ INFO sim_cli::events: Slot 326 has begun.
+ INFO sim_cli::events: Slot 327 has begun.
+ INFO sim_cli::events: Pool node-222 produced a praos block in slot 327 with 60 tx(s).
+ INFO sim_cli::events: Pool node-222 generated an EB with 0 IB(s) and 1426 TX(s) in slot 327.
+ INFO sim_cli::events: Slot 328 has begun.
+ INFO sim_cli::events: Slot 329 has begun.
+ INFO sim_cli::events: Slot 330 has begun.
+ INFO sim_cli::events: Slot 331 has begun.
+ INFO sim_cli::events: Slot 332 has begun.
+ INFO sim_cli::events: Slot 333 has begun.
+ INFO sim_cli::events: Slot 334 has begun.
+ INFO sim_cli::events: Slot 335 has begun.
+ INFO sim_cli::events: Slot 336 has begun.
+ INFO sim_cli::events: Slot 337 has begun.
+ INFO sim_cli::events: Slot 338 has begun.
+ INFO sim_cli::events: Pool node-332 produced a praos block in slot 338 with 0 tx(s).
+ INFO sim_cli::events: This block had an additional 0 leios tx(s) (0 unique).
+ INFO sim_cli::events: Pool node-332 generated an EB with 0 IB(s) and 1430 TX(s) in slot 338.
+ INFO sim_cli::events: Slot 339 has begun.
+ INFO sim_cli::events: Slot 340 has begun.
+ INFO sim_cli::events: Slot 341 has begun.
+ INFO sim_cli::events: Slot 342 has begun.
+ INFO sim_cli::events: Slot 343 has begun.
+ INFO sim_cli::events: Slot 344 has begun.
+ INFO sim_cli::events: Slot 345 has begun.
+ INFO sim_cli::events: Slot 346 has begun.
+ INFO sim_cli::events: Slot 347 has begun.
+ INFO sim_cli::events: Slot 348 has begun.
+ INFO sim_cli::events: Slot 349 has begun.
+ INFO sim_cli::events: Slot 350 has begun.
+ INFO sim_cli::events: Slot 351 has begun.
+ INFO sim_cli::events: Slot 352 has begun.
+ INFO sim_cli::events: Slot 353 has begun.
+ INFO sim_cli::events: Slot 354 has begun.
+ INFO sim_cli::events: Slot 355 has begun.
+ INFO sim_cli::events: Slot 356 has begun.
+ INFO sim_cli::events: Slot 357 has begun.
+ INFO sim_cli::events: Slot 358 has begun.
+ INFO sim_cli::events: Slot 359 has begun.
+ INFO sim_cli::events: Slot 360 has begun.
+ INFO sim_cli::events: EventMonitor stats at slot 360:
+  monitor.txs: 24000 entries
+  monitor.ibs: 0 entries
+  monitor.ebs: 16 entries
+  monitor.votes_per_bundle: 12151 entries
+  monitor.eb_votes: 16 entries
+  monitor.ibs_containing_tx: 0 entries
+  monitor.ebs_containing_ib: 0 entries
+  buffered output events: 0
+  liveness.txs: 4326 entries
+  liveness.ibs: 0 entries
+  liveness.ebs: 11 entries
+  liveness.queue: 0 entries
+ INFO sim_core::sim::linear_leios: Memory stats at slot 360 (node 0, x2685 nodes):
+  txs:                 19114 entries  ~    2.6 MB  (received: 19114)
+  mempool:              2059 entries  ~    3.3 MB  (backlog: 0/0 local, 0/0 peer)
+  praos.blocks:           16 entries  ~    0.0 MB  (tx_refs: 480)
+  ledger_states:           1 entries  ~    0.3 MB  (spent_inputs: 17040)
+  leios.ebs:               1 entries  ~    0.0 MB  (tx_refs: 1430)
+  leios.votes:           470 entries  ~    0.0 MB
+  leios.votes_by_eb:       1 entries  ~    0.0 MB  (voters: 470)
+  leios.eb_announce:       1 entries  ~    0.0 MB  (peers: 31)
+  leios.ebs_by_rb:         1 entries
+  leios.endorsed:          0 entries
+  leios.pruned:           12 entries
+  leios.missing_txs:       0 entries
+  ---
+  Estimated total: ~ 6.3 MB  (x 2685 = ~ 16008.1 MB)
+  Process RSS: 0 MB
+ INFO sim_core::sim::linear_leios: Network queue stats (all shards):
+  connections: 30414 total, 3352 active
+  queued messages: 30648
+  queued bytes: 0.0 MB
+ INFO leios: sim_cli::events: Protocol stats at slot 360:
+  The average age of the pending transactions is 70.196s (stddev 74.578).
+  16 EB(s) were generated; on average there were 0.044 EB(s) per slot.
+  Each EB contained an average of 3124.125 transaction(s) (stddev 2663.827). 0 EB(s) were empty.
+  7 out of 16 EBs expired before an EB from their stage reached an RB.
+  19614 out of 24000 transaction(s) were included in at least one EB.
+  281769017279 total votes were generated.
+  Each stake pool produced an average of 104941905.877 vote(s) (stddev 237137485.874).
+  Each EB received an average of 17610563579.937 vote(s) (stddev 6178088019.263).
+  There were 12151 bundle(s) of votes. Each bundle contained 23188957.064 vote(s) (stddev 23829656.128).
+  424 vote(s) were not generated due to validation failures:
+    WrongEB: 424
+  4 out of 16 EB(s) did not reach the vote threshold (12690128428).
+  7 L1 block(s) had a Leios endorsement.
+  16560 tx(s) (24.84 MB) were referenced by a Leios endorsement.
+  540 tx(s) (810 kB) were included directly in a Praos block.
+  Spatial efficiency: 24.84 MB/1.66 MB (1496.934%) of Leios bytes were unique transactions.
+  0 tx(s) (0.000%) referenced by a Leios endorsement were redundant.
+  Each transaction took an average of 23.447s (stddev 25.242) to be included in an EB.
+  Each transaction took an average of 68.678s (stddev 34.239) to be included in a block.
+ INFO network: sim_cli::events: Network stats at slot 360:
+  52866914 TX message(s) were sent. 52866656 of them were received (100.000%).
+  38152 EB message(s) were sent. 38152 of them were received (100.000%).
+  30933568 Vote message(s) were sent. 30933568 of them were received (100.000%).
+ INFO sim_cli::events: Slot 361 has begun.
+ INFO sim_cli::events: Slot 362 has begun.
+ INFO sim_cli::events: Slot 363 has begun.
+ INFO sim_cli::events: Slot 364 has begun.
+ INFO sim_cli::events: Slot 365 has begun.
+ INFO sim_cli::events: Slot 366 has begun.
+ INFO sim_cli::events: Slot 367 has begun.
+ INFO sim_cli::events: Slot 368 has begun.
+ INFO sim_cli::events: Slot 369 has begun.
+ INFO sim_cli::events: Slot 370 has begun.
+ INFO sim_cli::events: Slot 371 has begun.
+ INFO sim_cli::events: Slot 372 has begun.
+ INFO sim_cli::events: Slot 373 has begun.
+ INFO sim_cli::events: Slot 374 has begun.
+ INFO sim_cli::events: Slot 375 has begun.
+ INFO sim_cli::events: Pool node-163 produced a praos block in slot 375 with 60 tx(s).
+ INFO sim_cli::events: Pool node-163 generated an EB with 0 IB(s) and 2474 TX(s) in slot 375.
+ INFO sim_cli::events: Slot 376 has begun.
+ INFO sim_cli::events: Slot 377 has begun.
+ INFO sim_cli::events: Slot 378 has begun.
+ INFO sim_cli::events: Slot 379 has begun.
+ INFO sim_cli::events: Slot 380 has begun.
+ INFO sim_cli::events: Slot 381 has begun.
+ INFO sim_cli::events: Slot 382 has begun.
+ INFO sim_cli::events: Slot 383 has begun.
+ INFO sim_cli::events: Slot 384 has begun.
+ INFO sim_cli::events: Slot 385 has begun.
+ INFO sim_cli::events: Slot 386 has begun.
+ INFO sim_cli::events: Slot 387 has begun.
+ INFO sim_cli::events: Slot 388 has begun.
+ INFO sim_cli::events: Slot 389 has begun.
+ INFO sim_cli::events: Slot 390 has begun.
+ INFO sim_cli::events: Pool node-296 produced a praos block in slot 390 with 60 tx(s).
+ INFO sim_cli::events: Pool node-296 generated an EB with 0 IB(s) and 2884 TX(s) in slot 390.
+ INFO sim_cli::events: Slot 391 has begun.
+ INFO sim_cli::events: Slot 392 has begun.
+ INFO sim_cli::events: Slot 393 has begun.
+ INFO sim_cli::events: Slot 394 has begun.
+ INFO sim_cli::events: Slot 395 has begun.
+ INFO sim_cli::events: Slot 396 has begun.
+ INFO sim_cli::events: Slot 397 has begun.
+ INFO sim_cli::events: Slot 398 has begun.
+ INFO sim_cli::events: Slot 399 has begun.
+ INFO sim_cli::events: Slot 400 has begun.
+ INFO sim_cli::events: Slot 401 has begun.
+ INFO sim_cli::events: Slot 402 has begun.
+ INFO sim_cli::events: Slot 403 has begun.
+ INFO sim_cli::events: Slot 404 has begun.
+ INFO sim_cli::events: Slot 405 has begun.
+ INFO sim_cli::events: Slot 406 has begun.
+ INFO sim_cli::events: Slot 407 has begun.
+ INFO sim_cli::events: Slot 408 has begun.
+ INFO sim_cli::events: Slot 409 has begun.
+ INFO sim_cli::events: Slot 410 has begun.
+ INFO sim_cli::events: Slot 411 has begun.
+ INFO sim_cli::events: Slot 412 has begun.
+ INFO sim_cli::events: Slot 413 has begun.
+ INFO sim_cli::events: Slot 414 has begun.
+ INFO sim_cli::events: Slot 415 has begun.
+ INFO sim_cli::events: Slot 416 has begun.
+ INFO sim_cli::events: Slot 417 has begun.
+ INFO sim_cli::events: Slot 418 has begun.
+ INFO sim_cli::events: Slot 419 has begun.
+ INFO sim_cli::events: Slot 420 has begun.
+ INFO sim_cli::events: EventMonitor stats at slot 420:
+  monitor.txs: 28800 entries
+  monitor.ibs: 0 entries
+  monitor.ebs: 18 entries
+  monitor.votes_per_bundle: 13103 entries
+  monitor.eb_votes: 18 entries
+  monitor.ibs_containing_tx: 0 entries
+  monitor.ebs_containing_ib: 0 entries
+  buffered output events: 0
+  liveness.txs: 7551 entries
+  liveness.ibs: 0 entries
+  liveness.ebs: 13 entries
+  liveness.queue: 0 entries
+ INFO sim_core::sim::linear_leios: Memory stats at slot 420 (node 0, x2685 nodes):
+  txs:                 20941 entries  ~    2.8 MB  (received: 20941)
+  mempool:              3766 entries  ~    6.0 MB  (backlog: 0/0 local, 0/0 peer)
+  praos.blocks:           18 entries  ~    0.0 MB  (tx_refs: 600)
+  ledger_states:           1 entries  ~    0.3 MB  (spent_inputs: 17160)
+  leios.ebs:               3 entries  ~    0.1 MB  (tx_refs: 6788)
+  leios.votes:          1410 entries  ~    0.1 MB
+  leios.votes_by_eb:       3 entries  ~    0.0 MB  (voters: 1410)
+  leios.eb_announce:       3 entries  ~    0.0 MB  (peers: 91)
+  leios.ebs_by_rb:         3 entries
+  leios.endorsed:          0 entries
+  leios.pruned:           12 entries
+  leios.missing_txs:       0 entries
+  ---
+  Estimated total: ~ 9.4 MB  (x 2685 = ~ 24024.9 MB)
+  Process RSS: 0 MB
+ INFO sim_core::sim::linear_leios: Network queue stats (all shards):
+  connections: 30414 total, 4110 active
+  queued messages: 26076
+  queued bytes: 0.0 MB
+ INFO leios: sim_cli::events: Protocol stats at slot 420:
+  The average age of the pending transactions is 88.932s (stddev 76.515).
+  18 EB(s) were generated; on average there were 0.043 EB(s) per slot.
+  Each EB contained an average of 3074.667 transaction(s) (stddev 2516.301). 0 EB(s) were empty.
+  9 out of 18 EBs expired before an EB from their stage reached an RB.
+  21189 out of 28800 transaction(s) were included in at least one EB.
+  304564682487 total votes were generated.
+  Each stake pool produced an average of 113431911.541 vote(s) (stddev 257846891.874).
+  Each EB received an average of 16920260138.167 vote(s) (stddev 6143284763.726).
+  There were 13103 bundle(s) of votes. Each bundle contained 23243889.375 vote(s) (stddev 23949188.438).
+  424 vote(s) were not generated due to validation failures:
+    WrongEB: 424
+  6 out of 18 EB(s) did not reach the vote threshold (12690128428).
+  7 L1 block(s) had a Leios endorsement.
+  16560 tx(s) (24.84 MB) were referenced by a Leios endorsement.
+  600 tx(s) (900 kB) were included directly in a Praos block.
+  Spatial efficiency: 24.84 MB/1.83 MB (1356.393%) of Leios bytes were unique transactions.
+  0 tx(s) (0.000%) referenced by a Leios endorsement were redundant.
+  Each transaction took an average of 22.838s (stddev 24.548) to be included in an EB.
+  Each transaction took an average of 68.762s (stddev 34.209) to be included in a block.
+ INFO network: sim_cli::events: Network stats at slot 420:
+  59224049 TX message(s) were sent. 59223765 of them were received (100.000%).
+  40254 EB message(s) were sent. 40254 of them were received (100.000%).
+  31921510 Vote message(s) were sent. 31921510 of them were received (100.000%).
+ INFO sim_cli::events: Slot 421 has begun.
+ INFO sim_cli::events: Slot 422 has begun.
+ INFO sim_cli::events: Slot 423 has begun.
+ INFO sim_cli::events: Slot 424 has begun.
+ INFO sim_cli::events: Slot 425 has begun.
+ INFO sim_cli::events: Slot 426 has begun.
+ INFO sim_cli::events: Slot 427 has begun.
+ INFO sim_cli::events: Slot 428 has begun.
+ INFO sim_cli::events: Slot 429 has begun.
+ INFO sim_cli::events: Slot 430 has begun.
+ INFO sim_cli::events: Slot 431 has begun.
+ INFO sim_cli::events: Slot 432 has begun.
+ INFO sim_cli::events: Slot 433 has begun.
+ INFO sim_cli::events: Slot 434 has begun.
+ INFO sim_cli::events: Slot 435 has begun.
+ INFO sim_cli::events: Slot 436 has begun.
+ INFO sim_cli::events: Slot 437 has begun.
+ INFO sim_cli::events: Slot 438 has begun.
+ INFO sim_cli::events: Slot 439 has begun.
+ INFO sim_cli::events: Slot 440 has begun.
+ INFO sim_cli::events: Slot 441 has begun.
+ INFO sim_cli::events: Slot 442 has begun.
+ INFO sim_cli::events: Slot 443 has begun.
+ INFO sim_cli::events: Slot 444 has begun.
+ INFO sim_cli::events: Slot 445 has begun.
+ INFO sim_cli::events: Slot 446 has begun.
+ INFO sim_cli::events: Slot 447 has begun.
+ INFO sim_cli::events: Slot 448 has begun.
+ INFO sim_cli::events: Slot 449 has begun.
+ INFO sim_cli::events: Slot 450 has begun.
+ INFO sim_cli::events: Slot 451 has begun.
+ INFO sim_cli::events: Slot 452 has begun.
+ INFO sim_cli::events: Slot 453 has begun.
+ INFO sim_cli::events: Slot 454 has begun.
+ INFO sim_cli::events: Slot 455 has begun.
+ INFO sim_cli::events: Slot 456 has begun.
+ INFO sim_cli::events: Slot 457 has begun.
+ INFO sim_cli::events: Slot 458 has begun.
+ INFO sim_cli::events: Slot 459 has begun.
+ INFO sim_cli::events: Slot 460 has begun.
+ INFO sim_cli::events: Slot 461 has begun.
+ INFO sim_cli::events: Slot 462 has begun.
+ INFO sim_cli::events: Slot 463 has begun.
+ INFO sim_cli::events: Slot 464 has begun.
+ INFO sim_cli::events: Slot 465 has begun.
+ INFO sim_cli::events: Slot 466 has begun.
+ INFO sim_cli::events: Slot 467 has begun.
+ INFO sim_cli::events: Slot 468 has begun.
+ INFO sim_cli::events: Slot 469 has begun.
+ INFO sim_cli::events: Slot 470 has begun.
+ INFO sim_cli::events: Slot 471 has begun.
+ INFO sim_cli::events: Pool node-41 produced a praos block in slot 471 with 60 tx(s).
+ INFO sim_cli::events: Pool node-41 generated an EB with 0 IB(s) and 5229 TX(s) in slot 471.
+ INFO sim_cli::events: Slot 472 has begun.
+ INFO sim_cli::events: Pool node-593 produced a praos block in slot 472 with 60 tx(s).
+ INFO sim_cli::events: Pool node-593 generated an EB with 0 IB(s) and 7981 TX(s) in slot 472.
+ INFO sim_cli::events: Slot 473 has begun.
+ INFO sim_cli::events: Slot 474 has begun.
+ INFO sim_cli::events: Slot 475 has begun.
+ INFO sim_cli::events: Slot 476 has begun.
+ INFO sim_cli::events: Slot 477 has begun.
+ INFO sim_cli::events: Slot 478 has begun.
+ INFO sim_cli::events: Slot 479 has begun.
+ INFO sim_cli::events: Slot 480 has begun.
+ INFO sim_cli::events: EventMonitor stats at slot 480:
+  monitor.txs: 33600 entries
+  monitor.ibs: 0 entries
+  monitor.ebs: 20 entries
+  monitor.votes_per_bundle: 14004 entries
+  monitor.eb_votes: 20 entries
+  monitor.ibs_containing_tx: 0 entries
+  monitor.ebs_containing_ib: 0 entries
+  buffered output events: 0
+  liveness.txs: 3331 entries
+  liveness.ibs: 0 entries
+  liveness.ebs: 15 entries
+  liveness.queue: 0 entries
+ INFO sim_core::sim::linear_leios: Memory stats at slot 480 (node 0, x2685 nodes):
+  txs:                 22755 entries  ~    3.1 MB  (received: 22755)
+  mempool:              5519 entries  ~    8.8 MB  (backlog: 0/0 local, 0/0 peer)
+  praos.blocks:           19 entries  ~    0.0 MB  (tx_refs: 660)
+  ledger_states:           1 entries  ~    0.3 MB  (spent_inputs: 17220)
+  leios.ebs:               4 entries  ~    0.1 MB  (tx_refs: 12017)
+  leios.votes:          1880 entries  ~    0.2 MB
+  leios.votes_by_eb:       4 entries  ~    0.1 MB  (voters: 1880)
+  leios.eb_announce:       4 entries  ~    0.0 MB  (peers: 122)
+  leios.ebs_by_rb:         4 entries
+  leios.endorsed:          0 entries
+  leios.pruned:           12 entries
+  leios.missing_txs:       0 entries
+  ---
+  Estimated total: ~ 12.5 MB  (x 2685 = ~ 32075.1 MB)
+  Process RSS: 0 MB
+ INFO sim_core::sim::linear_leios: Network queue stats (all shards):
+  connections: 30414 total, 3950 active
+  queued messages: 14299
+  queued bytes: 0.0 MB
+ INFO leios: sim_cli::events: Protocol stats at slot 480:
+  The average age of the pending transactions is 113.970s (stddev 84.642).
+  20 EB(s) were generated; on average there were 0.042 EB(s) per slot.
+  Each EB contained an average of 3427.700 transaction(s) (stddev 2647.569). 0 EB(s) were empty.
+  12 out of 20 EBs expired before an EB from their stage reached an RB.
+  30209 out of 33600 transaction(s) were included in at least one EB.
+  325490066505 total votes were generated.
+  Each stake pool produced an average of 121225350.654 vote(s) (stddev 275496853.656).
+  Each EB received an average of 16274503325.250 vote(s) (stddev 6148692419.165).
+  There were 14004 bundle(s) of votes. Each bundle contained 23242649.708 vote(s) (stddev 23946113.663).
+  424 vote(s) were not generated due to validation failures:
+    WrongEB: 424
+  8 out of 20 EB(s) did not reach the vote threshold (12690128428).
+  7 L1 block(s) had a Leios endorsement.
+  16560 tx(s) (24.84 MB) were referenced by a Leios endorsement.
+  660 tx(s) (990 kB) were included directly in a Praos block.
+  Spatial efficiency: 24.84 MB/2.25 MB (1101.783%) of Leios bytes were unique transactions.
+  0 tx(s) (0.000%) referenced by a Leios endorsement were redundant.
+  Each transaction took an average of 35.257s (stddev 35.653) to be included in an EB.
+  Each transaction took an average of 69.126s (stddev 34.700) to be included in a block.
+ INFO network: sim_cli::events: Network stats at slot 480:
+  65525457 TX message(s) were sent. 65525348 of them were received (100.000%).
+  42936 EB message(s) were sent. 42936 of them were received (100.000%).
+  33108656 Vote message(s) were sent. 33108656 of them were received (100.000%).
+ INFO sim_cli::events: Slot 481 has begun.
+ INFO sim_cli::events: Slot 482 has begun.
+ INFO sim_cli::events: Slot 483 has begun.
+ INFO sim_cli::events: Slot 484 has begun.
+ INFO sim_cli::events: Slot 485 has begun.
+ INFO sim_cli::events: Slot 486 has begun.
+ INFO sim_cli::events: Slot 487 has begun.
+ INFO sim_cli::events: Slot 488 has begun.
+ INFO sim_cli::events: Slot 489 has begun.
+ INFO sim_cli::events: Slot 490 has begun.
+ INFO sim_cli::events: Slot 491 has begun.
+ INFO sim_cli::events: Slot 492 has begun.
+ INFO sim_cli::events: Slot 493 has begun.
+ INFO sim_cli::events: Slot 494 has begun.
+ INFO sim_cli::events: Slot 495 has begun.
+ INFO sim_cli::events: Slot 496 has begun.
+ INFO sim_cli::events: Slot 497 has begun.
+ INFO sim_cli::events: Slot 498 has begun.
+ INFO sim_cli::events: Slot 499 has begun.
+ INFO sim_cli::events: Slot 500 has begun.
+ INFO sim_cli::events: Slot 501 has begun.
+ INFO sim_cli::events: Slot 502 has begun.
+ INFO sim_cli::events: Slot 503 has begun.
+ INFO sim_cli::events: Slot 504 has begun.
+ INFO sim_cli::events: Slot 505 has begun.
+ INFO sim_cli::events: Slot 506 has begun.
+ INFO sim_cli::events: Slot 507 has begun.
+ INFO sim_cli::events: Slot 508 has begun.
+ INFO sim_cli::events: Slot 509 has begun.
+ INFO sim_cli::events: Slot 510 has begun.
+ INFO sim_cli::events: Slot 511 has begun.
+ INFO sim_cli::events: Slot 512 has begun.
+ INFO sim_cli::events: Slot 513 has begun.
+ INFO sim_cli::events: Slot 514 has begun.
+ INFO sim_cli::events: Slot 515 has begun.
+ INFO sim_cli::events: Slot 516 has begun.
+ INFO sim_cli::events: Slot 517 has begun.
+ INFO sim_cli::events: Slot 518 has begun.
+ INFO sim_cli::events: Slot 519 has begun.
+ INFO sim_cli::events: Slot 520 has begun.
+ INFO sim_cli::events: Pool node-328 produced a praos block in slot 520 with 60 tx(s).
+ INFO sim_cli::events: Pool node-328 generated an EB with 0 IB(s) and 6614 TX(s) in slot 520.
+ INFO sim_cli::events: Slot 521 has begun.
+ INFO sim_cli::events: Slot 522 has begun.
+ INFO sim_cli::events: Slot 523 has begun.
+ INFO sim_cli::events: Slot 524 has begun.
+ INFO sim_cli::events: Slot 525 has begun.
+ INFO sim_cli::events: Pool node-133 produced a praos block in slot 525 with 60 tx(s).
+ INFO sim_cli::events: Pool node-133 generated an EB with 0 IB(s) and 6698 TX(s) in slot 525.
+ INFO sim_cli::events: Pool node-271 produced a praos block in slot 525 with 60 tx(s).
+ INFO sim_cli::events: Pool node-271 generated an EB with 0 IB(s) and 8000 TX(s) in slot 525.
+ INFO sim_cli::events: Slot 526 has begun.
+ INFO sim_cli::events: Slot 527 has begun.
+ INFO sim_cli::events: Slot 528 has begun.
+ INFO sim_cli::events: Slot 529 has begun.
+ INFO sim_cli::events: Slot 530 has begun.
+ INFO sim_cli::events: Slot 531 has begun.
+ INFO sim_cli::events: Slot 532 has begun.
+ INFO sim_cli::events: Slot 533 has begun.
+ INFO sim_cli::events: Slot 534 has begun.
+ INFO sim_cli::events: Slot 535 has begun.
+ INFO sim_cli::events: Slot 536 has begun.
+ INFO sim_cli::events: Pool node-27 produced a praos block in slot 536 with 60 tx(s).
+ INFO sim_cli::events: Pool node-27 generated an EB with 0 IB(s) and 8000 TX(s) in slot 536.
+ INFO sim_cli::events: Slot 537 has begun.
+ INFO sim_cli::events: Slot 538 has begun.
+ INFO sim_cli::events: Slot 539 has begun.
+ INFO sim_cli::events: Slot 540 has begun.
+ INFO sim_cli::events: EventMonitor stats at slot 540:
+  monitor.txs: 38400 entries
+  monitor.ibs: 0 entries
+  monitor.ebs: 24 entries
+  monitor.votes_per_bundle: 15806 entries
+  monitor.eb_votes: 24 entries
+  monitor.ibs_containing_tx: 0 entries
+  monitor.ebs_containing_ib: 0 entries
+  buffered output events: 0
+  liveness.txs: 6403 entries
+  liveness.ibs: 0 entries
+  liveness.ebs: 19 entries
+  liveness.queue: 60 entries
+ INFO sim_core::sim::linear_leios: Memory stats at slot 540 (node 0, x2685 nodes):
+  txs:                 24512 entries  ~    3.3 MB  (received: 24512)
+  mempool:              7156 entries  ~   11.4 MB  (backlog: 0/0 local, 0/0 peer)
+  praos.blocks:           21 entries  ~    0.0 MB  (tx_refs: 780)
+  ledger_states:           1 entries  ~    0.3 MB  (spent_inputs: 17340)
+  leios.ebs:               6 entries  ~    0.2 MB  (tx_refs: 25329)
+  leios.votes:          2820 entries  ~    0.2 MB
+  leios.votes_by_eb:       6 entries  ~    0.1 MB  (voters: 2820)
+  leios.eb_announce:       6 entries  ~    0.0 MB  (peers: 182)
+  leios.ebs_by_rb:         6 entries
+  leios.endorsed:          0 entries
+  leios.pruned:           12 entries
+  leios.missing_txs:       0 entries
+  ---
+  Estimated total: ~ 15.6 MB  (x 2685 = ~ 39944.3 MB)
+  Process RSS: 0 MB
+ INFO sim_core::sim::linear_leios: Network queue stats (all shards):
+  connections: 30414 total, 4068 active
+  queued messages: 23473
+  queued bytes: 0.0 MB
+ INFO leios: sim_cli::events: Protocol stats at slot 540:
+  The average age of the pending transactions is 140.785s (stddev 96.103).
+  24 EB(s) were generated; on average there were 0.044 EB(s) per slot.
+  Each EB contained an average of 4077.750 transaction(s) (stddev 2833.653). 0 EB(s) were empty.
+  13 out of 24 EBs expired before an EB from their stage reached an RB.
+  31937 out of 38400 transaction(s) were included in at least one EB.
+  367340834541 total votes were generated.
+  Each stake pool produced an average of 136812228.879 vote(s) (stddev 310801045.593).
+  Each EB received an average of 15305868105.875 vote(s) (stddev 6028463125.130).
+  There were 15806 bundle(s) of votes. Each bundle contained 23240594.365 vote(s) (stddev 23941014.740).
+  424 vote(s) were not generated due to validation failures:
+    WrongEB: 424
+  12 out of 24 EB(s) did not reach the vote threshold (12690128428).
+  7 L1 block(s) had a Leios endorsement.
+  16560 tx(s) (24.84 MB) were referenced by a Leios endorsement.
+  780 tx(s) (1.17 MB) were included directly in a Praos block.
+  Spatial efficiency: 24.84 MB/3.19 MB (777.837%) of Leios bytes were unique transactions.
+  0 tx(s) (0.000%) referenced by a Leios endorsement were redundant.
+  Each transaction took an average of 34.769s (stddev 34.958) to be included in an EB.
+  Each transaction took an average of 70.194s (stddev 36.870) to be included in a block.
+ INFO network: sim_cli::events: Network stats at slot 540:
+  71851042 TX message(s) were sent. 71850854 of them were received (100.000%).
+  48300 EB message(s) were sent. 48300 of them were received (100.000%).
+  35482948 Vote message(s) were sent. 35482948 of them were received (100.000%).
+ INFO sim_cli::events: Slot 541 has begun.
+ INFO sim_cli::events: Slot 542 has begun.
+ INFO sim_cli::events: Slot 543 has begun.
+ INFO sim_cli::events: Slot 544 has begun.
+ INFO sim_cli::events: Slot 545 has begun.
+ INFO sim_cli::events: Slot 546 has begun.
+ INFO sim_cli::events: Slot 547 has begun.
+ INFO sim_cli::events: Slot 548 has begun.
+ INFO sim_cli::events: Slot 549 has begun.
+ INFO sim_cli::events: Slot 550 has begun.
+ INFO sim_cli::events: Slot 551 has begun.
+ INFO sim_cli::events: Slot 552 has begun.
+ INFO sim_cli::events: Slot 553 has begun.
+ INFO sim_cli::events: Slot 554 has begun.
+ INFO sim_cli::events: Slot 555 has begun.
+ INFO sim_cli::events: Slot 556 has begun.
+ INFO sim_cli::events: Slot 557 has begun.
+ INFO sim_cli::events: Slot 558 has begun.
+ INFO sim_cli::events: Slot 559 has begun.
+ INFO sim_cli::events: Slot 560 has begun.
+ INFO sim_cli::events: Slot 561 has begun.
+ INFO sim_cli::events: Slot 562 has begun.
+ INFO sim_cli::events: Slot 563 has begun.
+ INFO sim_cli::events: Slot 564 has begun.
+ INFO sim_cli::events: Slot 565 has begun.
+ INFO sim_cli::events: Slot 566 has begun.
+ INFO sim_cli::events: Slot 567 has begun.
+ INFO sim_cli::events: Slot 568 has begun.
+ INFO sim_cli::events: Slot 569 has begun.
+ INFO sim_cli::events: Slot 570 has begun.
+ INFO sim_cli::events: Slot 571 has begun.
+ INFO sim_cli::events: Slot 572 has begun.
+ INFO sim_cli::events: Slot 573 has begun.
+ INFO sim_cli::events: Slot 574 has begun.
+ INFO sim_cli::events: Slot 575 has begun.
+ INFO sim_cli::events: Slot 576 has begun.
+ INFO sim_cli::events: Slot 577 has begun.
+ INFO sim_cli::events: Slot 578 has begun.
+ INFO sim_cli::events: Slot 579 has begun.
+ INFO sim_cli::events: Slot 580 has begun.
+ INFO sim_cli::events: Slot 581 has begun.
+ INFO sim_cli::events: Slot 582 has begun.
+ INFO sim_cli::events: Slot 583 has begun.
+ INFO sim_cli::events: Slot 584 has begun.
+ INFO sim_cli::events: Slot 585 has begun.
+ INFO sim_cli::events: Slot 586 has begun.
+ INFO sim_cli::events: Slot 587 has begun.
+ INFO sim_cli::events: Slot 588 has begun.
+ INFO sim_cli::events: Slot 589 has begun.
+ INFO sim_cli::events: Slot 590 has begun.
+ INFO sim_cli::events: Slot 591 has begun.
+ INFO sim_cli::events: Slot 592 has begun.
+ INFO sim_cli::events: Slot 593 has begun.
+ INFO sim_cli::events: Slot 594 has begun.
+ INFO sim_cli::events: Slot 595 has begun.
+ INFO sim_cli::events: Slot 596 has begun.
+ INFO sim_cli::events: Slot 597 has begun.
+ INFO sim_cli::events: Slot 598 has begun.
+ INFO sim_cli::events: Slot 599 has begun.
+ INFO sim_cli::events: Slot 600 has begun.
+ INFO sim_cli::events: EventMonitor stats at slot 600:
+  monitor.txs: 43200 entries
+  monitor.ibs: 0 entries
+  monitor.ebs: 24 entries
+  monitor.votes_per_bundle: 15806 entries
+  monitor.eb_votes: 24 entries
+  monitor.ibs_containing_tx: 0 entries
+  monitor.ebs_containing_ib: 0 entries
+  buffered output events: 0
+  liveness.txs: 11203 entries
+  liveness.ibs: 0 entries
+  liveness.ebs: 19 entries
+  liveness.queue: 0 entries
+ INFO sim_core::sim::linear_leios: Memory stats at slot 600 (node 0, x2685 nodes):
+  txs:                 26366 entries  ~    3.6 MB  (received: 26366)
+  mempool:              9010 entries  ~   14.4 MB  (backlog: 0/0 local, 0/0 peer)
+  praos.blocks:           21 entries  ~    0.0 MB  (tx_refs: 780)
+  ledger_states:           1 entries  ~    0.3 MB  (spent_inputs: 17340)
+  leios.ebs:               6 entries  ~    0.2 MB  (tx_refs: 25329)
+  leios.votes:          2820 entries  ~    0.2 MB
+  leios.votes_by_eb:       6 entries  ~    0.1 MB  (voters: 2820)
+  leios.eb_announce:       6 entries  ~    0.0 MB  (peers: 182)
+  leios.ebs_by_rb:         6 entries
+  leios.endorsed:          0 entries
+  leios.pruned:           12 entries
+  leios.missing_txs:       0 entries
+  ---
+  Estimated total: ~ 18.8 MB  (x 2685 = ~ 48166.8 MB)
+  Process RSS: 0 MB
+ INFO sim_core::sim::linear_leios: Network queue stats (all shards):
+  connections: 30414 total, 3892 active
+  queued messages: 20924
+  queued bytes: 0.0 MB
+ INFO leios: sim_cli::events: Protocol stats at slot 600:
+  The average age of the pending transactions is 169.092s (stddev 109.473).
+  24 EB(s) were generated; on average there were 0.040 EB(s) per slot.
+  Each EB contained an average of 4077.750 transaction(s) (stddev 2833.653). 0 EB(s) were empty.
+  15 out of 24 EBs expired before an EB from their stage reached an RB.
+  31937 out of 43200 transaction(s) were included in at least one EB.
+  367340834541 total votes were generated.
+  Each stake pool produced an average of 136812228.879 vote(s) (stddev 310801045.593).
+  Each EB received an average of 15305868105.875 vote(s) (stddev 6028463125.130).
+  There were 15806 bundle(s) of votes. Each bundle contained 23240594.365 vote(s) (stddev 23941014.740).
+  424 vote(s) were not generated due to validation failures:
+    WrongEB: 424
+  12 out of 24 EB(s) did not reach the vote threshold (12690128428).
+  7 L1 block(s) had a Leios endorsement.
+  16560 tx(s) (24.84 MB) were referenced by a Leios endorsement.
+  780 tx(s) (1.17 MB) were included directly in a Praos block.
+  Spatial efficiency: 24.84 MB/3.19 MB (777.837%) of Leios bytes were unique transactions.
+  0 tx(s) (0.000%) referenced by a Leios endorsement were redundant.
+  Each transaction took an average of 34.769s (stddev 34.958) to be included in an EB.
+  Each transaction took an average of 70.194s (stddev 36.870) to be included in a block.
+ INFO network: sim_cli::events: Network stats at slot 600:
+  78117224 TX message(s) were sent. 78117041 of them were received (100.000%).
+  48300 EB message(s) were sent. 48300 of them were received (100.000%).
+  35482948 Vote message(s) were sent. 35482948 of them were received (100.000%).
+ INFO sim_cli::events: Slot 601 has begun.
+ INFO sim_cli::events: Slot 602 has begun.
+ INFO sim_cli::events: Slot 603 has begun.
+ INFO sim_cli::events: Slot 604 has begun.
+ INFO sim_cli::events: Slot 605 has begun.
+ INFO sim_cli::events: Slot 606 has begun.
+ INFO sim_cli::events: Slot 607 has begun.
+ INFO sim_cli::events: Slot 608 has begun.
+ INFO sim_cli::events: Pool node-129 produced a praos block in slot 608 with 60 tx(s).
+ INFO sim_cli::events: Pool node-129 generated an EB with 0 IB(s) and 8000 TX(s) in slot 608.
+ INFO sim_cli::events: Slot 609 has begun.
+ INFO sim_cli::events: Slot 610 has begun.
+ INFO sim_cli::events: Slot 611 has begun.
+ INFO sim_cli::events: Slot 612 has begun.
+ INFO sim_cli::events: Slot 613 has begun.
+ INFO sim_cli::events: Slot 614 has begun.
+ INFO sim_cli::events: Slot 615 has begun.
+ INFO sim_cli::events: Slot 616 has begun.
+ INFO sim_cli::events: Slot 617 has begun.
+ INFO sim_cli::events: Slot 618 has begun.
+ INFO sim_cli::events: Slot 619 has begun.
+ INFO sim_cli::events: Slot 620 has begun.
+ INFO sim_cli::events: Slot 621 has begun.
+ INFO sim_cli::events: Slot 622 has begun.
+ INFO sim_cli::events: Slot 623 has begun.
+ INFO sim_cli::events: Slot 624 has begun.
+ INFO sim_cli::events: Slot 625 has begun.
+ INFO sim_cli::events: Slot 626 has begun.
+ INFO sim_cli::events: Slot 627 has begun.
+ INFO sim_cli::events: Slot 628 has begun.
+ INFO sim_cli::events: Slot 629 has begun.
+ INFO sim_cli::events: Slot 630 has begun.
+ INFO sim_cli::events: Slot 631 has begun.
+ INFO sim_cli::events: Slot 632 has begun.
+ INFO sim_cli::events: Slot 633 has begun.
+ INFO sim_cli::events: Slot 634 has begun.
+ INFO sim_cli::events: Slot 635 has begun.
+ INFO sim_cli::events: Slot 636 has begun.
+ INFO sim_cli::events: Slot 637 has begun.
+ INFO sim_cli::events: Slot 638 has begun.
+ INFO sim_cli::events: Slot 639 has begun.
+ INFO sim_cli::events: Slot 640 has begun.
+ INFO sim_cli::events: Slot 641 has begun.
+ INFO sim_cli::events: Slot 642 has begun.
+ INFO sim_cli::events: Slot 643 has begun.
+ INFO sim_cli::events: Slot 644 has begun.
+ INFO sim_cli::events: Slot 645 has begun.
+ INFO sim_cli::events: Slot 646 has begun.
+ INFO sim_cli::events: Slot 647 has begun.
+ INFO sim_cli::events: Slot 648 has begun.
+ INFO sim_cli::events: Slot 649 has begun.
+ INFO sim_cli::events: Slot 650 has begun.
+ INFO sim_cli::events: Slot 651 has begun.
+ INFO sim_cli::events: Slot 652 has begun.
+ INFO sim_cli::events: Slot 653 has begun.
+ INFO sim_cli::events: Slot 654 has begun.
+ INFO sim_cli::events: Slot 655 has begun.
+ INFO sim_cli::events: Slot 656 has begun.
+ INFO sim_cli::events: Slot 657 has begun.
+ INFO sim_cli::events: Slot 658 has begun.
+ INFO sim_cli::events: Slot 659 has begun.
+ INFO sim_cli::events: Slot 660 has begun.
+ INFO sim_cli::events: EventMonitor stats at slot 660:
+  monitor.txs: 48000 entries
+  monitor.ibs: 0 entries
+  monitor.ebs: 25 entries
+  monitor.votes_per_bundle: 16282 entries
+  monitor.eb_votes: 25 entries
+  monitor.ibs_containing_tx: 0 entries
+  monitor.ebs_containing_ib: 0 entries
+  buffered output events: 0
+  liveness.txs: 14641 entries
+  liveness.ibs: 0 entries
+  liveness.ebs: 20 entries
+  liveness.queue: 0 entries
+ INFO sim_core::sim::linear_leios: Memory stats at slot 660 (node 0, x2685 nodes):
+  txs:                 28181 entries  ~    3.8 MB  (received: 28181)
+  mempool:             10764 entries  ~   17.2 MB  (backlog: 0/0 local, 0/0 peer)
+  praos.blocks:           22 entries  ~    0.0 MB  (tx_refs: 840)
+  ledger_states:           1 entries  ~    0.3 MB  (spent_inputs: 17400)
+  leios.ebs:               7 entries  ~    0.3 MB  (tx_refs: 33329)
+  leios.votes:          3290 entries  ~    0.3 MB
+  leios.votes_by_eb:       7 entries  ~    0.1 MB  (voters: 3290)
+  leios.eb_announce:       7 entries  ~    0.0 MB  (peers: 212)
+  leios.ebs_by_rb:         7 entries
+  leios.endorsed:          0 entries
+  leios.pruned:           12 entries
+  leios.missing_txs:       0 entries
+  ---
+  Estimated total: ~ 22.0 MB  (x 2685 = ~ 56278.2 MB)
+  Process RSS: 0 MB
+ INFO sim_core::sim::linear_leios: Network queue stats (all shards):
+  connections: 30414 total, 4037 active
+  queued messages: 28893
+  queued bytes: 0.0 MB
+ INFO leios: sim_cli::events: Protocol stats at slot 660:
+  The average age of the pending transactions is 197.614s (stddev 123.962).
+  25 EB(s) were generated; on average there were 0.038 EB(s) per slot.
+  Each EB contained an average of 4234.640 transaction(s) (stddev 2880.825). 0 EB(s) were empty.
+  19 out of 25 EBs expired before an EB from their stage reached an RB.
+  33299 out of 48000 transaction(s) were included in at least one EB.
+  378738667145 total votes were generated.
+  Each stake pool produced an average of 141057231.711 vote(s) (stddev 321582906.381).
+  Each EB received an average of 15149546685.800 vote(s) (stddev 5956101595.674).
+  There were 16282 bundle(s) of votes. Each bundle contained 23261188.254 vote(s) (stddev 23985688.933).
+  424 vote(s) were not generated due to validation failures:
+    WrongEB: 424
+  13 out of 25 EB(s) did not reach the vote threshold (12690128428).
+  7 L1 block(s) had a Leios endorsement.
+  16560 tx(s) (24.84 MB) were referenced by a Leios endorsement.
+  840 tx(s) (1.26 MB) were included directly in a Praos block.
+  Spatial efficiency: 24.84 MB/3.45 MB (720.060%) of Leios bytes were unique transactions.
+  0 tx(s) (0.000%) referenced by a Leios endorsement were redundant.
+  Each transaction took an average of 35.854s (stddev 34.731) to be included in an EB.
+  Each transaction took an average of 71.009s (stddev 39.329) to be included in a block.
+ INFO network: sim_cli::events: Network stats at slot 660:
+  84404287 TX message(s) were sent. 84404056 of them were received (100.000%).
+  49351 EB message(s) were sent. 49351 of them were received (100.000%).
+  35976919 Vote message(s) were sent. 35976919 of them were received (100.000%).
+ INFO sim_cli::events: Slot 661 has begun.
+ INFO sim_cli::events: Slot 662 has begun.
+ INFO sim_cli::events: Slot 663 has begun.
+ INFO sim_cli::events: Slot 664 has begun.
+ INFO sim_cli::events: Slot 665 has begun.
+ INFO sim_cli::events: Slot 666 has begun.
+ INFO sim_cli::events: Slot 667 has begun.
+ INFO sim_cli::events: Slot 668 has begun.
+ INFO sim_cli::events: Slot 669 has begun.
+ INFO sim_cli::events: Slot 670 has begun.
+ INFO sim_cli::events: Slot 671 has begun.
+ INFO sim_cli::events: Slot 672 has begun.
+ INFO sim_cli::events: Slot 673 has begun.
+ INFO sim_cli::events: Slot 674 has begun.
+ INFO sim_cli::events: Slot 675 has begun.
+ INFO sim_cli::events: Slot 676 has begun.
+ INFO sim_cli::events: Slot 677 has begun.
+ INFO sim_cli::events: Slot 678 has begun.
+ INFO sim_cli::events: Slot 679 has begun.
+ INFO sim_cli::events: Slot 680 has begun.
+ INFO sim_cli::events: Slot 681 has begun.
+ INFO sim_cli::events: Slot 682 has begun.
+ INFO sim_cli::events: Slot 683 has begun.
+ INFO sim_cli::events: Slot 684 has begun.
+ INFO sim_cli::events: Pool node-101 produced a praos block in slot 684 with 60 tx(s).
+ INFO sim_cli::events: Pool node-101 generated an EB with 0 IB(s) and 8000 TX(s) in slot 684.
+ INFO sim_cli::events: Slot 685 has begun.
+ INFO sim_cli::events: Pool node-503 produced a praos block in slot 685 with 60 tx(s).
+ INFO sim_cli::events: Pool node-503 generated an EB with 0 IB(s) and 8000 TX(s) in slot 685.
+ INFO sim_cli::events: Slot 686 has begun.
+ INFO sim_cli::events: Pool node-382 produced a praos block in slot 686 with 60 tx(s).
+ INFO sim_cli::events: Pool node-382 generated an EB with 0 IB(s) and 8000 TX(s) in slot 686.
+ INFO sim_cli::events: Slot 687 has begun.
+ INFO sim_cli::events: Slot 688 has begun.
+ INFO sim_cli::events: Slot 689 has begun.
+ INFO sim_cli::events: Slot 690 has begun.
+ INFO sim_cli::events: Slot 691 has begun.
+ INFO sim_cli::events: Slot 692 has begun.
+ INFO sim_cli::events: Slot 693 has begun.
+ INFO sim_cli::events: Slot 694 has begun.
+ INFO sim_cli::events: Slot 695 has begun.
+ INFO sim_cli::events: Slot 696 has begun.
+ INFO sim_cli::events: Slot 697 has begun.
+ INFO sim_cli::events: Slot 698 has begun.
+ INFO sim_cli::events: Slot 699 has begun.
+ INFO sim_cli::events: Slot 700 has begun.
+ INFO sim_cli::events: Slot 701 has begun.
+ INFO sim_cli::events: Slot 702 has begun.
+ INFO sim_cli::events: Slot 703 has begun.
+ INFO sim_cli::events: Slot 704 has begun.
+ INFO sim_cli::events: Slot 705 has begun.
+ INFO sim_cli::events: Slot 706 has begun.
+ INFO sim_cli::events: Slot 707 has begun.
+ INFO sim_cli::events: Slot 708 has begun.
+ INFO sim_cli::events: Slot 709 has begun.
+ INFO sim_cli::events: Slot 710 has begun.
+ INFO sim_cli::events: Slot 711 has begun.
+ INFO sim_cli::events: Slot 712 has begun.
+ INFO sim_cli::events: Pool node-521 produced a praos block in slot 712 with 60 tx(s).
+ INFO sim_cli::events: Pool node-521 generated an EB with 0 IB(s) and 8000 TX(s) in slot 712.
+ INFO sim_cli::events: Slot 713 has begun.
+ INFO sim_cli::events: Slot 714 has begun.
+ INFO sim_cli::events: Slot 715 has begun.
+ INFO sim_cli::events: Slot 716 has begun.
+ INFO sim_cli::events: Slot 717 has begun.
+ INFO sim_cli::events: Slot 718 has begun.
+ INFO sim_cli::events: Slot 719 has begun.
+ INFO sim_cli::events: Slot 720 has begun.
+ INFO sim_cli::events: EventMonitor stats at slot 720:
+  monitor.txs: 52800 entries
+  monitor.ibs: 0 entries
+  monitor.ebs: 29 entries
+  monitor.votes_per_bundle: 17660 entries
+  monitor.eb_votes: 29 entries
+  monitor.ibs_containing_tx: 0 entries
+  monitor.ebs_containing_ib: 0 entries
+  buffered output events: 0
+  liveness.txs: 19201 entries
+  liveness.ibs: 0 entries
+  liveness.ebs: 24 entries
+  liveness.queue: 0 entries
+ INFO sim_core::sim::linear_leios: Memory stats at slot 720 (node 0, x2685 nodes):
+  txs:                 29940 entries  ~    4.1 MB  (received: 29940)
+  mempool:             12341 entries  ~   19.7 MB  (backlog: 0/0 local, 0/0 peer)
+  praos.blocks:           25 entries  ~    0.1 MB  (tx_refs: 1020)
+  ledger_states:           1 entries  ~    0.3 MB  (spent_inputs: 17580)
+  leios.ebs:              10 entries  ~    0.5 MB  (tx_refs: 57329)
+  leios.votes:          4231 entries  ~    0.3 MB
+  leios.votes_by_eb:      10 entries  ~    0.1 MB  (voters: 4231)
+  leios.eb_announce:      10 entries  ~    0.0 MB  (peers: 304)
+  leios.ebs_by_rb:        10 entries
+  leios.endorsed:          0 entries
+  leios.pruned:           12 entries
+  leios.missing_txs:       0 entries
+  ---
+  Estimated total: ~ 25.0 MB  (x 2685 = ~ 64134.7 MB)
+  Process RSS: 0 MB
+ INFO sim_core::sim::linear_leios: Network queue stats (all shards):
+  connections: 30414 total, 4132 active
+  queued messages: 22274
+  queued bytes: 0.0 MB
+ INFO leios: sim_cli::events: Protocol stats at slot 720:
+  The average age of the pending transactions is 225.700s (stddev 138.938).
+  29 EB(s) were generated; on average there were 0.040 EB(s) per slot.
+  Each EB contained an average of 4754.000 transaction(s) (stddev 2973.262). 0 EB(s) were empty.
+  20 out of 29 EBs expired before an EB from their stage reached an RB.
+  33539 out of 52800 transaction(s) were included in at least one EB.
+  411125917162 total votes were generated.
+  Each stake pool produced an average of 153119522.220 vote(s) (stddev 350294239.124).
+  Each EB received an average of 14176755764.207 vote(s) (stddev 6288373430.111).
+  There were 17660 bundle(s) of votes. Each bundle contained 23280063.259 vote(s) (stddev 24022581.183).
+  899 vote(s) were not generated due to validation failures:
+    WrongEB: 899
+  17 out of 29 EB(s) did not reach the vote threshold (12690128428).
+  7 L1 block(s) had a Leios endorsement.
+  16560 tx(s) (24.84 MB) were referenced by a Leios endorsement.
+  1038 tx(s) (1.56 MB) were included directly in a Praos block.
+  Spatial efficiency: 24.84 MB/4.47 MB (555.124%) of Leios bytes were unique transactions.
+  0 tx(s) (0.000%) referenced by a Leios endorsement were redundant.
+  Each transaction took an average of 36.629s (stddev 35.941) to be included in an EB.
+  Each transaction took an average of 74.576s (stddev 51.468) to be included in a block.
+ INFO network: sim_cli::events: Network stats at slot 720:
+  90702598 TX message(s) were sent. 90702411 of them were received (100.000%).
+  54135 EB message(s) were sent. 54135 of them were received (100.000%).
+  37659087 Vote message(s) were sent. 37659087 of them were received (100.000%).
+ INFO sim_cli::events: Slot 721 has begun.
+ INFO sim_cli::events: Slot 722 has begun.
+ INFO sim_cli::events: Slot 723 has begun.
+ INFO sim_cli::events: Slot 724 has begun.
+ INFO sim_cli::events: Slot 725 has begun.
+ INFO sim_cli::events: Slot 726 has begun.
+ INFO sim_cli::events: Slot 727 has begun.
+ INFO sim_cli::events: Slot 728 has begun.
+ INFO sim_cli::events: Slot 729 has begun.
+ INFO sim_cli::events: Slot 730 has begun.
+ INFO sim_cli::events: Slot 731 has begun.
+ INFO sim_cli::events: Slot 732 has begun.
+ INFO sim_cli::events: Slot 733 has begun.
+ INFO sim_cli::events: Pool node-187 produced a praos block in slot 733 with 60 tx(s).
+ INFO sim_cli::events: Pool node-187 generated an EB with 0 IB(s) and 8000 TX(s) in slot 733.
+ INFO sim_cli::events: Slot 734 has begun.
+ INFO sim_cli::events: Slot 735 has begun.
+ INFO sim_cli::events: Slot 736 has begun.
+ INFO sim_cli::events: Slot 737 has begun.
+ INFO sim_cli::events: Pool node-136 produced a praos block in slot 737 with 60 tx(s).
+ INFO sim_cli::events: Pool node-136 generated an EB with 0 IB(s) and 8000 TX(s) in slot 737.
+ INFO sim_cli::events: Slot 738 has begun.
+ INFO sim_cli::events: Slot 739 has begun.
+ INFO sim_cli::events: Slot 740 has begun.
+ INFO sim_cli::events: Slot 741 has begun.
+ INFO sim_cli::events: Slot 742 has begun.
+ INFO sim_cli::events: Slot 743 has begun.
+ INFO sim_cli::events: Slot 744 has begun.
+ INFO sim_cli::events: Slot 745 has begun.
+ INFO sim_cli::events: Slot 746 has begun.
+ INFO sim_cli::events: Slot 747 has begun.
+ INFO sim_cli::events: Pool node-71 produced a praos block in slot 747 with 60 tx(s).
+ INFO sim_cli::events: Pool node-71 generated an EB with 0 IB(s) and 8000 TX(s) in slot 747.
+ INFO sim_cli::events: Slot 748 has begun.
+ INFO sim_cli::events: Slot 749 has begun.
+ INFO sim_cli::events: Slot 750 has begun.
+ INFO sim_cli::events: Slot 751 has begun.
+ INFO sim_cli::events: Slot 752 has begun.
+ INFO sim_cli::events: Slot 753 has begun.
+ INFO sim_cli::events: Slot 754 has begun.
+ INFO sim_cli::events: Slot 755 has begun.
+ INFO sim_cli::events: Slot 756 has begun.
+ INFO sim_cli::events: Slot 757 has begun.
+ INFO sim_cli::events: Slot 758 has begun.
+ INFO sim_cli::events: Slot 759 has begun.
+ INFO sim_cli::events: Slot 760 has begun.
+ INFO sim_cli::events: Slot 761 has begun.
+ INFO sim_cli::events: Slot 762 has begun.
+ INFO sim_cli::events: Slot 763 has begun.
+ INFO sim_cli::events: Slot 764 has begun.
+ INFO sim_cli::events: Slot 765 has begun.
+ INFO sim_cli::events: Slot 766 has begun.
+ INFO sim_cli::events: Slot 767 has begun.
+ INFO sim_cli::events: Slot 768 has begun.
+ INFO sim_cli::events: Slot 769 has begun.
+ INFO sim_cli::events: Slot 770 has begun.
+ INFO sim_cli::events: Slot 771 has begun.
+ INFO sim_cli::events: Slot 772 has begun.
+ INFO sim_cli::events: Slot 773 has begun.
+ INFO sim_cli::events: Slot 774 has begun.
+ INFO sim_cli::events: Slot 775 has begun.
+ INFO sim_cli::events: Slot 776 has begun.
+ INFO sim_cli::events: Slot 777 has begun.
+ INFO sim_cli::events: Slot 778 has begun.
+ INFO sim_cli::events: Slot 779 has begun.
+ INFO sim_cli::events: Slot 780 has begun.
+ INFO sim_cli::events: EventMonitor stats at slot 780:
+  monitor.txs: 57600 entries
+  monitor.ibs: 0 entries
+  monitor.ebs: 32 entries
+  monitor.votes_per_bundle: 19088 entries
+  monitor.eb_votes: 32 entries
+  monitor.ibs_containing_tx: 0 entries
+  monitor.ebs_containing_ib: 0 entries
+  buffered output events: 0
+  liveness.txs: 23821 entries
+  liveness.ibs: 0 entries
+  liveness.ebs: 27 entries
+  liveness.queue: 0 entries
+ INFO sim_core::sim::linear_leios: Memory stats at slot 780 (node 0, x2685 nodes):
+  txs:                 31776 entries  ~    4.3 MB  (received: 31776)
+  mempool:             13997 entries  ~   22.3 MB  (backlog: 0/0 local, 0/0 peer)
+  praos.blocks:           28 entries  ~    0.1 MB  (tx_refs: 1200)
+  ledger_states:           1 entries  ~    0.3 MB  (spent_inputs: 17760)
+  leios.ebs:              13 entries  ~    0.7 MB  (tx_refs: 81329)
+  leios.votes:          5641 entries  ~    0.5 MB
+  leios.votes_by_eb:      13 entries  ~    0.2 MB  (voters: 5641)
+  leios.eb_announce:      13 entries  ~    0.0 MB  (peers: 394)
+  leios.ebs_by_rb:        13 entries
+  leios.endorsed:          0 entries
+  leios.pruned:           12 entries
+  leios.missing_txs:       0 entries
+  ---
+  Estimated total: ~ 28.3 MB  (x 2685 = ~ 72475.3 MB)
+  Process RSS: 0 MB
+ INFO sim_core::sim::linear_leios: Network queue stats (all shards):
+  connections: 30414 total, 4267 active
+  queued messages: 22923
+  queued bytes: 0.0 MB
+ INFO leios: sim_cli::events: Protocol stats at slot 780:
+  The average age of the pending transactions is 254.059s (stddev 154.361).
+  32 EB(s) were generated; on average there were 0.041 EB(s) per slot.
+  Each EB contained an average of 5058.312 transaction(s) (stddev 2984.410). 0 EB(s) were empty.
+  20 out of 32 EBs expired before an EB from their stage reached an RB.
+  33719 out of 57600 transaction(s) were included in at least one EB.
+  445319414974 total votes were generated.
+  Each stake pool produced an average of 165854530.717 vote(s) (stddev 384492340.144).
+  Each EB received an average of 13916231717.937 vote(s) (stddev 6040904537.951).
+  There were 19088 bundle(s) of votes. Each bundle contained 23329810.089 vote(s) (stddev 24130174.360).
+  899 vote(s) were not generated due to validation failures:
+    WrongEB: 899
+  20 out of 32 EB(s) did not reach the vote threshold (12690128428).
+  7 L1 block(s) had a Leios endorsement.
+  16560 tx(s) (24.84 MB) were referenced by a Leios endorsement.
+  1218 tx(s) (1.83 MB) were included directly in a Praos block.
+  Spatial efficiency: 24.84 MB/5.24 MB (473.739%) of Leios bytes were unique transactions.
+  0 tx(s) (0.000%) referenced by a Leios endorsement were redundant.
+  Each transaction took an average of 37.296s (stddev 36.986) to be included in an EB.
+  Each transaction took an average of 78.149s (stddev 62.212) to be included in a block.
+ INFO network: sim_cli::events: Network stats at slot 780:
+  96951208 TX message(s) were sent. 96951018 of them were received (100.000%).
+  57288 EB message(s) were sent. 57288 of them were received (100.000%).
+  39141000 Vote message(s) were sent. 39141000 of them were received (100.000%).
+ INFO sim_cli::events: Slot 781 has begun.
+ INFO sim_cli::events: Slot 782 has begun.
+ INFO sim_cli::events: Slot 783 has begun.
+ INFO sim_cli::events: Slot 784 has begun.
+ INFO sim_cli::events: Slot 785 has begun.
+ INFO sim_cli::events: Slot 786 has begun.
+ INFO sim_cli::events: Slot 787 has begun.
+ INFO sim_cli::events: Slot 788 has begun.
+ INFO sim_cli::events: Slot 789 has begun.
+ INFO sim_cli::events: Slot 790 has begun.
+ INFO sim_cli::events: Slot 791 has begun.
+ INFO sim_cli::events: Slot 792 has begun.
+ INFO sim_cli::events: Slot 793 has begun.
+ INFO sim_cli::events: Slot 794 has begun.
+ INFO sim_cli::events: Slot 795 has begun.
+ INFO sim_cli::events: Slot 796 has begun.
+ INFO sim_cli::events: Slot 797 has begun.
+ INFO sim_cli::events: Slot 798 has begun.
+ INFO sim_cli::events: Slot 799 has begun.
+ INFO sim_cli::events: Slot 800 has begun.
+ INFO sim_cli::events: Slot 801 has begun.
+ INFO sim_cli::events: Slot 802 has begun.
+ INFO sim_cli::events: Slot 803 has begun.
+ INFO sim_cli::events: Slot 804 has begun.
+ INFO sim_cli::events: Slot 805 has begun.
+ INFO sim_cli::events: Slot 806 has begun.
+ INFO sim_cli::events: Slot 807 has begun.
+ INFO sim_cli::events: Slot 808 has begun.
+ INFO sim_cli::events: Slot 809 has begun.
+ INFO sim_cli::events: Slot 810 has begun.
+ INFO sim_cli::events: Slot 811 has begun.
+ INFO sim_cli::events: Slot 812 has begun.
+ INFO sim_cli::events: Slot 813 has begun.
+ INFO sim_cli::events: Slot 814 has begun.
+ INFO sim_cli::events: Slot 815 has begun.
+ INFO sim_cli::events: Slot 816 has begun.
+ INFO sim_cli::events: Slot 817 has begun.
+ INFO sim_cli::events: Slot 818 has begun.
+ INFO sim_cli::events: Slot 819 has begun.
+ INFO sim_cli::events: Slot 820 has begun.
+ INFO sim_cli::events: Slot 821 has begun.
+ INFO sim_cli::events: Slot 822 has begun.
+ INFO sim_cli::events: Pool node-291 produced a praos block in slot 822 with 60 tx(s).
+ INFO sim_cli::events: Pool node-291 generated an EB with 0 IB(s) and 8000 TX(s) in slot 822.
+ INFO sim_cli::events: Slot 823 has begun.
+ INFO sim_cli::events: Slot 824 has begun.
+ INFO sim_cli::events: Slot 825 has begun.
+ INFO sim_cli::events: Slot 826 has begun.
+ INFO sim_cli::events: Slot 827 has begun.
+ INFO sim_cli::events: Slot 828 has begun.
+ INFO sim_cli::events: Slot 829 has begun.
+ INFO sim_cli::events: Slot 830 has begun.
+ INFO sim_cli::events: Slot 831 has begun.
+ INFO sim_cli::events: Slot 832 has begun.
+ INFO sim_cli::events: Slot 833 has begun.
+ INFO sim_cli::events: Slot 834 has begun.
+ INFO sim_cli::events: Slot 835 has begun.
+ INFO sim_cli::events: Slot 836 has begun.
+ INFO sim_cli::events: Slot 837 has begun.
+ INFO sim_cli::events: Slot 838 has begun.
+ INFO sim_cli::events: Slot 839 has begun.
+ INFO sim_cli::events: Slot 840 has begun.
+ INFO sim_cli::events: EventMonitor stats at slot 840:
+  monitor.txs: 62400 entries
+  monitor.ibs: 0 entries
+  monitor.ebs: 33 entries
+  monitor.votes_per_bundle: 19564 entries
+  monitor.eb_votes: 33 entries
+  monitor.ibs_containing_tx: 0 entries
+  monitor.ebs_containing_ib: 0 entries
+  buffered output events: 0
+  liveness.txs: 28561 entries
+  liveness.ibs: 0 entries
+  liveness.ebs: 28 entries
+  liveness.queue: 0 entries
+ INFO sim_core::sim::linear_leios: Memory stats at slot 840 (node 0, x2685 nodes):
+  txs:                 33554 entries  ~    4.6 MB  (received: 33554)
+  mempool:             15715 entries  ~   25.1 MB  (backlog: 0/0 local, 0/0 peer)
+  praos.blocks:           29 entries  ~    0.1 MB  (tx_refs: 1260)
+  ledger_states:           1 entries  ~    0.3 MB  (spent_inputs: 17820)
+  leios.ebs:              14 entries  ~    0.7 MB  (tx_refs: 89329)
+  leios.votes:          6111 entries  ~    0.5 MB
+  leios.votes_by_eb:      14 entries  ~    0.2 MB  (voters: 6111)
+  leios.eb_announce:      14 entries  ~    0.0 MB  (peers: 424)
+  leios.ebs_by_rb:        14 entries
+  leios.endorsed:          0 entries
+  leios.pruned:           12 entries
+  leios.missing_txs:       0 entries
+  ---
+  Estimated total: ~ 31.4 MB  (x 2685 = ~ 80426.8 MB)
+  Process RSS: 0 MB
+ INFO sim_core::sim::linear_leios: Network queue stats (all shards):
+  connections: 30414 total, 4136 active
+  queued messages: 21628
+  queued bytes: 0.0 MB
+ INFO leios: sim_cli::events: Protocol stats at slot 840:
+  The average age of the pending transactions is 283.184s (stddev 170.300).
+  33 EB(s) were generated; on average there were 0.039 EB(s) per slot.
+  Each EB contained an average of 5147.455 transaction(s) (stddev 2981.792). 0 EB(s) were empty.
+  26 out of 33 EBs expired before an EB from their stage reached an RB.
+  33779 out of 62400 transaction(s) were included in at least one EB.
+  456717247578 total votes were generated.
+  Each stake pool produced an average of 170099533.549 vote(s) (stddev 396236055.716).
+  Each EB received an average of 13839916593.273 vote(s) (stddev 5964315669.874).
+  There were 19564 bundle(s) of votes. Each bundle contained 23344778.551 vote(s) (stddev 24162434.560).
+  899 vote(s) were not generated due to validation failures:
+    WrongEB: 899
+  21 out of 33 EB(s) did not reach the vote threshold (12690128428).
+  7 L1 block(s) had a Leios endorsement.
+  16560 tx(s) (24.84 MB) were referenced by a Leios endorsement.
+  1278 tx(s) (1.92 MB) were included directly in a Praos block.
+  Spatial efficiency: 24.84 MB/5.50 MB (451.667%) of Leios bytes were unique transactions.
+  0 tx(s) (0.000%) referenced by a Leios endorsement were redundant.
+  Each transaction took an average of 37.657s (stddev 37.932) to be included in an EB.
+  Each transaction took an average of 79.588s (stddev 66.864) to be included in a block.
+ INFO network: sim_cli::events: Network stats at slot 840:
+  103374507 TX message(s) were sent. 103374344 of them were received (100.000%).
+  58339 EB message(s) were sent. 58339 of them were received (100.000%).
+  39634971 Vote message(s) were sent. 39634971 of them were received (100.000%).
+ INFO sim_cli::events: Slot 841 has begun.
+ INFO sim_cli::events: Slot 842 has begun.
+ INFO sim_cli::events: Slot 843 has begun.
+ INFO sim_cli::events: Slot 844 has begun.
+ INFO sim_cli::events: Slot 845 has begun.
+ INFO sim_cli::events: Slot 846 has begun.
+ INFO sim_cli::events: Slot 847 has begun.
+ INFO sim_cli::events: Slot 848 has begun.
+ INFO sim_cli::events: Slot 849 has begun.
+ INFO sim_cli::events: Slot 850 has begun.
+ INFO sim_cli::events: Slot 851 has begun.
+ INFO sim_cli::events: Slot 852 has begun.
+ INFO sim_cli::events: Slot 853 has begun.
+ INFO sim_cli::events: Slot 854 has begun.
+ INFO sim_cli::events: Slot 855 has begun.
+ INFO sim_cli::events: Slot 856 has begun.
+ INFO sim_cli::events: Slot 857 has begun.
+ INFO sim_cli::events: Slot 858 has begun.
+ INFO sim_cli::events: Slot 859 has begun.
+ INFO sim_cli::events: Slot 860 has begun.
+ INFO sim_cli::events: Slot 861 has begun.
+ INFO sim_cli::events: Slot 862 has begun.
+ INFO sim_cli::events: Slot 863 has begun.
+ INFO sim_cli::events: Slot 864 has begun.
+ INFO sim_cli::events: Slot 865 has begun.
+ INFO sim_cli::events: Slot 866 has begun.
+ INFO sim_cli::events: Slot 867 has begun.
+ INFO sim_cli::events: Slot 868 has begun.
+ INFO sim_cli::events: Slot 869 has begun.
+ INFO sim_cli::events: Slot 870 has begun.
+ INFO sim_cli::events: Slot 871 has begun.
+ INFO sim_cli::events: Slot 872 has begun.
+ INFO sim_cli::events: Slot 873 has begun.
+ INFO sim_cli::events: Slot 874 has begun.
+ INFO sim_cli::events: Slot 875 has begun.
+ INFO sim_cli::events: Slot 876 has begun.
+ INFO sim_cli::events: Slot 877 has begun.
+ INFO sim_cli::events: Slot 878 has begun.
+ INFO sim_cli::events: Slot 879 has begun.
+ INFO sim_cli::events: Slot 880 has begun.
+ INFO sim_cli::events: Slot 881 has begun.
+ INFO sim_cli::events: Slot 882 has begun.
+ INFO sim_cli::events: Slot 883 has begun.
+ INFO sim_cli::events: Slot 884 has begun.
+ INFO sim_cli::events: Slot 885 has begun.
+ INFO sim_cli::events: Slot 886 has begun.
+ INFO sim_cli::events: Slot 887 has begun.
+ INFO sim_cli::events: Slot 888 has begun.
+ INFO sim_cli::events: Slot 889 has begun.
+ INFO sim_cli::events: Slot 890 has begun.
+ INFO sim_cli::events: Slot 891 has begun.
+ INFO sim_cli::events: Slot 892 has begun.
+ INFO sim_cli::events: Slot 893 has begun.
+ INFO sim_cli::events: Slot 894 has begun.
+ INFO sim_cli::events: Slot 895 has begun.
+ INFO sim_cli::events: Slot 896 has begun.
+ INFO sim_cli::events: Slot 897 has begun.
+ INFO sim_cli::events: Slot 898 has begun.
+ INFO sim_cli::events: Slot 899 has begun.
+ INFO sim_cli::events: Network partition 'eu-isolate' healed: 84746 edge(s) restored.
+ INFO sim_cli::events: Slot 900 has begun.
+ INFO sim_cli::events: EventMonitor stats at slot 900:
+  monitor.txs: 67200 entries
+  monitor.ibs: 0 entries
+  monitor.ebs: 33 entries
+  monitor.votes_per_bundle: 19564 entries
+  monitor.eb_votes: 33 entries
+  monitor.ibs_containing_tx: 0 entries
+  monitor.ebs_containing_ib: 0 entries
+  buffered output events: 0
+  liveness.txs: 33361 entries
+  liveness.ibs: 0 entries
+  liveness.ebs: 28 entries
+  liveness.queue: 0 entries
+ INFO sim_core::sim::linear_leios: Memory stats at slot 900 (node 0, x2685 nodes):
+  txs:                 35302 entries  ~    4.8 MB  (received: 35302)
+  mempool:             17463 entries  ~   27.9 MB  (backlog: 0/0 local, 0/0 peer)
+  praos.blocks:           29 entries  ~    0.1 MB  (tx_refs: 1260)
+  ledger_states:           1 entries  ~    0.3 MB  (spent_inputs: 17820)
+  leios.ebs:              14 entries  ~    0.7 MB  (tx_refs: 89329)
+  leios.votes:          6111 entries  ~    0.5 MB
+  leios.votes_by_eb:      14 entries  ~    0.2 MB  (voters: 6111)
+  leios.eb_announce:      14 entries  ~    0.0 MB  (peers: 424)
+  leios.ebs_by_rb:        14 entries
+  leios.endorsed:          0 entries
+  leios.pruned:           12 entries
+  leios.missing_txs:       0 entries
+  ---
+  Estimated total: ~ 34.4 MB  (x 2685 = ~ 88179.1 MB)
+  Process RSS: 0 MB
+ INFO sim_core::sim::linear_leios: Network queue stats (all shards):
+  connections: 30414 total, 4022 active
+  queued messages: 23222
+  queued bytes: 0.0 MB
+ INFO leios: sim_cli::events: Protocol stats at slot 900:
+  The average age of the pending transactions is 312.733s (stddev 186.599).
+  33 EB(s) were generated; on average there were 0.037 EB(s) per slot.
+  Each EB contained an average of 5147.455 transaction(s) (stddev 2981.792). 0 EB(s) were empty.
+  27 out of 33 EBs expired before an EB from their stage reached an RB.
+  33779 out of 67200 transaction(s) were included in at least one EB.
+  456717247578 total votes were generated.
+  Each stake pool produced an average of 170099533.549 vote(s) (stddev 396236055.716).
+  Each EB received an average of 13839916593.273 vote(s) (stddev 5964315669.874).
+  There were 19564 bundle(s) of votes. Each bundle contained 23344778.551 vote(s) (stddev 24162434.560).
+  899 vote(s) were not generated due to validation failures:
+    WrongEB: 899
+  21 out of 33 EB(s) did not reach the vote threshold (12690128428).
+  7 L1 block(s) had a Leios endorsement.
+  16560 tx(s) (24.84 MB) were referenced by a Leios endorsement.
+  1278 tx(s) (1.92 MB) were included directly in a Praos block.
+  Spatial efficiency: 24.84 MB/5.50 MB (451.667%) of Leios bytes were unique transactions.
+  0 tx(s) (0.000%) referenced by a Leios endorsement were redundant.
+  Each transaction took an average of 37.657s (stddev 37.932) to be included in an EB.
+  Each transaction took an average of 79.588s (stddev 66.864) to be included in a block.
+ INFO network: sim_cli::events: Network stats at slot 900:
+  109680827 TX message(s) were sent. 109680625 of them were received (100.000%).
+  58339 EB message(s) were sent. 58339 of them were received (100.000%).
+  39634971 Vote message(s) were sent. 39634971 of them were received (100.000%).
+ INFO sim_cli::events: Slot 901 has begun.
+ INFO sim_cli::events: Slot 902 has begun.
+ INFO sim_cli::events: Slot 903 has begun.
+ INFO sim_cli::events: Slot 904 has begun.
+ INFO sim_cli::events: Slot 905 has begun.
+ INFO sim_cli::events: Slot 906 has begun.
+ INFO sim_cli::events: Slot 907 has begun.
+ INFO sim_cli::events: Slot 908 has begun.
+ INFO sim_cli::events: Slot 909 has begun.
+ INFO sim_cli::events: Slot 910 has begun.
+ INFO sim_cli::events: Slot 911 has begun.
+ INFO sim_cli::events: Slot 912 has begun.
+ INFO sim_cli::events: Slot 913 has begun.
+ INFO sim_cli::events: Slot 914 has begun.
+ INFO sim_cli::events: Slot 915 has begun.
+ INFO sim_cli::events: Slot 916 has begun.
+ INFO sim_cli::events: Slot 917 has begun.
+ INFO sim_cli::events: Slot 918 has begun.
+ INFO sim_cli::events: Slot 919 has begun.
+ INFO sim_cli::events: Slot 920 has begun.
+ INFO sim_cli::events: Slot 921 has begun.
+ INFO sim_cli::events: Slot 922 has begun.
+ INFO sim_cli::events: Slot 923 has begun.
+ INFO sim_cli::events: Slot 924 has begun.
+ INFO sim_cli::events: Slot 925 has begun.
+ INFO sim_cli::events: Slot 926 has begun.
+ INFO sim_cli::events: Slot 927 has begun.
+ INFO sim_cli::events: Slot 928 has begun.
+ INFO sim_cli::events: Slot 929 has begun.
+ INFO sim_cli::events: Slot 930 has begun.
+ INFO sim_cli::events: Slot 931 has begun.
+ INFO sim_cli::events: Slot 932 has begun.
+ INFO sim_cli::events: Slot 933 has begun.
+ INFO sim_cli::events: Slot 934 has begun.
+ INFO sim_cli::events: Slot 935 has begun.
+ INFO sim_cli::events: Slot 936 has begun.
+ INFO sim_cli::events: Slot 937 has begun.
+ INFO sim_cli::events: Slot 938 has begun.
+ INFO sim_cli::events: Slot 939 has begun.
+ INFO sim_cli::events: Slot 940 has begun.
+ INFO sim_cli::events: Slot 941 has begun.
+ INFO sim_cli::events: Slot 942 has begun.
+ INFO sim_cli::events: Slot 943 has begun.
+ INFO sim_cli::events: Slot 944 has begun.
+ INFO sim_cli::events: Slot 945 has begun.
+ INFO sim_cli::events: Slot 946 has begun.
+ INFO sim_cli::events: Slot 947 has begun.
+ INFO sim_cli::events: Slot 948 has begun.
+ INFO sim_cli::events: Slot 949 has begun.
+ INFO sim_cli::events: Slot 950 has begun.
+ INFO sim_cli::events: Slot 951 has begun.
+ INFO sim_cli::events: Slot 952 has begun.
+ INFO sim_cli::events: Slot 953 has begun.
+ INFO sim_cli::events: Slot 954 has begun.
+ INFO sim_cli::events: Slot 955 has begun.
+ INFO sim_cli::events: Slot 956 has begun.
+ INFO sim_cli::events: Slot 957 has begun.
+ INFO sim_cli::events: Slot 958 has begun.
+ INFO sim_cli::events: Slot 959 has begun.
+ INFO sim_cli::events: Slot 960 has begun.
+ INFO sim_cli::events: EventMonitor stats at slot 960:
+  monitor.txs: 72000 entries
+  monitor.ibs: 0 entries
+  monitor.ebs: 33 entries
+  monitor.votes_per_bundle: 19564 entries
+  monitor.eb_votes: 33 entries
+  monitor.ibs_containing_tx: 0 entries
+  monitor.ebs_containing_ib: 0 entries
+  buffered output events: 0
+  liveness.txs: 38161 entries
+  liveness.ibs: 0 entries
+  liveness.ebs: 28 entries
+  liveness.queue: 0 entries
+ INFO leios: sim_cli::events: Protocol stats at slot 960:
+  The average age of the pending transactions is 342.362s (stddev 203.090).
+  33 EB(s) were generated; on average there were 0.034 EB(s) per slot.
+  Each EB contained an average of 5147.455 transaction(s) (stddev 2981.792). 0 EB(s) were empty.
+  28 out of 33 EBs expired before an EB from their stage reached an RB.
+  33779 out of 72000 transaction(s) were included in at least one EB.
+  456717247578 total votes were generated.
+  Each stake pool produced an average of 170099533.549 vote(s) (stddev 396236055.716).
+  Each EB received an average of 13839916593.273 vote(s) (stddev 5964315669.874).
+  There were 19564 bundle(s) of votes. Each bundle contained 23344778.551 vote(s) (stddev 24162434.560).
+  899 vote(s) were not generated due to validation failures:
+    WrongEB: 899
+  21 out of 33 EB(s) did not reach the vote threshold (12690128428).
+  7 L1 block(s) had a Leios endorsement.
+  16560 tx(s) (24.84 MB) were referenced by a Leios endorsement.
+  1278 tx(s) (1.92 MB) were included directly in a Praos block.
+  Spatial efficiency: 24.84 MB/5.50 MB (451.667%) of Leios bytes were unique transactions.
+  0 tx(s) (0.000%) referenced by a Leios endorsement were redundant.
+  Each transaction took an average of 37.657s (stddev 37.932) to be included in an EB.
+  Each transaction took an average of 79.588s (stddev 66.864) to be included in a block.
+ INFO network: sim_cli::events: Network stats at slot 960:
+  121223565 TX message(s) were sent. 121223450 of them were received (100.000%).
+  58339 EB message(s) were sent. 58339 of them were received (100.000%).
+  39634971 Vote message(s) were sent. 39634971 of them were received (100.000%).
+ INFO sim_core::sim::linear_leios: Memory stats at slot 960 (node 0, x2685 nodes):
+  txs:                 39603 entries  ~    5.4 MB  (received: 39603)
+  mempool:             21760 entries  ~   34.7 MB  (backlog: 0/0 local, 0/0 peer)
+  praos.blocks:           29 entries  ~    0.1 MB  (tx_refs: 1260)
+  ledger_states:           1 entries  ~    0.3 MB  (spent_inputs: 17820)
+  leios.ebs:              14 entries  ~    0.7 MB  (tx_refs: 89329)
+  leios.votes:          6111 entries  ~    0.5 MB
+  leios.votes_by_eb:      14 entries  ~    0.2 MB  (voters: 6111)
+  leios.eb_announce:      14 entries  ~    0.0 MB  (peers: 424)
+  leios.ebs_by_rb:        14 entries
+  leios.endorsed:          0 entries
+  leios.pruned:           12 entries
+  leios.missing_txs:       0 entries
+  ---
+  Estimated total: ~ 41.9 MB  (x 2685 = ~ 107237.6 MB)
+  Process RSS: 0 MB
+ INFO sim_core::sim::linear_leios: Network queue stats (all shards):
+  connections: 30414 total, 9002 active
+  queued messages: 102839
+  queued bytes: 0.0 MB
+ INFO sim_cli::events: Slot 961 has begun.
+ INFO sim_cli::events: Slot 962 has begun.
+ INFO sim_cli::events: Slot 963 has begun.
+ INFO sim_cli::events: Slot 964 has begun.
+ INFO sim_cli::events: Slot 965 has begun.
+ INFO sim_cli::events: Slot 966 has begun.
+ INFO sim_cli::events: Slot 967 has begun.
+ INFO sim_cli::events: Slot 968 has begun.
+ INFO sim_cli::events: Slot 969 has begun.
+ INFO sim_cli::events: Slot 970 has begun.
+ INFO sim_cli::events: Slot 971 has begun.
+ INFO sim_cli::events: Slot 972 has begun.
+ INFO sim_cli::events: Slot 973 has begun.
+ INFO sim_cli::events: Slot 974 has begun.
+ INFO sim_cli::events: Slot 975 has begun.
+ INFO sim_cli::events: Slot 976 has begun.
+ INFO sim_cli::events: Slot 977 has begun.
+ INFO sim_cli::events: Slot 978 has begun.
+ INFO sim_cli::events: Slot 979 has begun.
+ INFO sim_cli::events: Slot 980 has begun.
+ INFO sim_cli::events: Slot 981 has begun.
+ INFO sim_cli::events: Slot 982 has begun.
+ INFO sim_cli::events: Slot 983 has begun.
+ INFO sim_cli::events: Slot 984 has begun.
+ INFO sim_cli::events: Slot 985 has begun.
+ INFO sim_cli::events: Slot 986 has begun.
+ INFO sim_cli::events: Slot 987 has begun.
+ INFO sim_cli::events: Pool node-1332 produced a praos block in slot 987 with 60 tx(s).
+ INFO sim_cli::events: Pool node-1332 generated an EB with 0 IB(s) and 8000 TX(s) in slot 987.
+ INFO sim_cli::events: Slot 988 has begun.
+ INFO sim_cli::events: Slot 989 has begun.
+ INFO sim_cli::events: Slot 990 has begun.
+ INFO sim_cli::events: Slot 991 has begun.
+ INFO sim_cli::events: Slot 992 has begun.
+ INFO sim_cli::events: Slot 993 has begun.
+ INFO sim_cli::events: Slot 994 has begun.
+ INFO sim_cli::events: Slot 995 has begun.
+ INFO sim_cli::events: Slot 996 has begun.
+ INFO sim_cli::events: Slot 997 has begun.
+ INFO sim_cli::events: Slot 998 has begun.
+ INFO sim_cli::events: Slot 999 has begun.
+ INFO sim_cli::events: Slot 1000 has begun.
+ INFO sim_cli::events: Slot 1001 has begun.
+ INFO sim_cli::events: Slot 1002 has begun.
+ INFO sim_cli::events: Slot 1003 has begun.
+ INFO sim_cli::events: Pool node-481 produced a praos block in slot 1003 with 0 tx(s).
+ INFO sim_cli::events: This block had an additional 8000 leios tx(s) (8000 unique).
+ INFO sim_cli::events: Pool node-481 generated an EB with 0 IB(s) and 8000 TX(s) in slot 1003.
+ INFO sim_cli::events: Slot 1004 has begun.
+ INFO sim_cli::events: Slot 1005 has begun.
+ INFO sim_cli::events: Slot 1006 has begun.
+ INFO sim_cli::events: Slot 1007 has begun.
+ INFO sim_cli::events: Slot 1008 has begun.
+ INFO sim_cli::events: Slot 1009 has begun.
+ INFO sim_cli::events: Slot 1010 has begun.
+ INFO sim_cli::events: Slot 1011 has begun.
+ INFO sim_cli::events: Pool node-0 produced a praos block in slot 1011 with 60 tx(s).
+ INFO sim_cli::events: Pool node-0 generated an EB with 0 IB(s) and 8000 TX(s) in slot 1011.
+ INFO sim_cli::events: Slot 1012 has begun.
+ INFO sim_cli::events: Slot 1013 has begun.
+ INFO sim_cli::events: Slot 1014 has begun.
+ INFO sim_cli::events: Slot 1015 has begun.
+ INFO sim_cli::events: Slot 1016 has begun.
+ INFO sim_cli::events: Slot 1017 has begun.
+ INFO sim_cli::events: Slot 1018 has begun.
+ INFO sim_cli::events: Slot 1019 has begun.
+ INFO sim_cli::events: Slot 1020 has begun.
+ INFO sim_cli::events: EventMonitor stats at slot 1020:
+  monitor.txs: 76800 entries
+  monitor.ibs: 0 entries
+  monitor.ebs: 36 entries
+  monitor.votes_per_bundle: 22270 entries
+  monitor.eb_votes: 36 entries
+  monitor.ibs_containing_tx: 0 entries
+  monitor.ebs_containing_ib: 0 entries
+  buffered output events: 0
+  liveness.txs: 34284 entries
+  liveness.ibs: 0 entries
+  liveness.ebs: 30 entries
+  liveness.queue: 0 entries
+ INFO leios: sim_cli::events: Protocol stats at slot 1020:
+  The average age of the pending transactions is 340.729s (stddev 218.835).
+  36 EB(s) were generated; on average there were 0.035 EB(s) per slot.
+  Each EB contained an average of 5385.167 transaction(s) (stddev 2961.712). 0 EB(s) were empty.
+  28 out of 36 EBs expired before an EB from their stage reached an RB.
+  42396 out of 76800 transaction(s) were included in at least one EB.
+  519534543840 total votes were generated.
+  Each stake pool produced an average of 193495174.615 vote(s) (stddev 448554205.298).
+  Each EB received an average of 14431515106.667 vote(s) (stddev 6038088806.675).
+  There were 22270 bundle(s) of votes. Each bundle contained 23328897.344 vote(s) (stddev 24129556.126).
+  899 vote(s) were not generated due to validation failures:
+    WrongEB: 899
+  21 out of 36 EB(s) did not reach the vote threshold (12690128428).
+  8 L1 block(s) had a Leios endorsement.
+  24560 tx(s) (36.84 MB) were referenced by a Leios endorsement.
+  1398 tx(s) (2.10 MB) were included directly in a Praos block.
+  Spatial efficiency: 36.84 MB/6.28 MB (586.965%) of Leios bytes were unique transactions.
+  0 tx(s) (0.000%) referenced by a Leios endorsement were redundant.
+  Each transaction took an average of 92.396s (stddev 121.096) to be included in an EB.
+  Each transaction took an average of 227.195s (stddev 229.856) to be included in a block.
+ INFO network: sim_cli::events: Network stats at slot 1020:
+  163479299 TX message(s) were sent. 197835320 of them were received (121.016%).
+  66391 EB message(s) were sent. 66391 of them were received (100.000%).
+  46897875 Vote message(s) were sent. 46897875 of them were received (100.000%).
+ INFO sim_core::sim::linear_leios: Memory stats at slot 1020 (node 0, x2685 nodes):
+  txs:                 51878 entries  ~    7.1 MB  (received: 51878)
+  mempool:             25854 entries  ~   41.3 MB  (backlog: 0/0 local, 0/0 peer)
+  praos.blocks:           32 entries  ~    0.1 MB  (tx_refs: 1380)
+  ledger_states:           1 entries  ~    0.4 MB  (spent_inputs: 25940)
+  leios.ebs:               2 entries  ~    0.1 MB  (tx_refs: 16000)
+  leios.votes:          1804 entries  ~    0.1 MB
+  leios.votes_by_eb:       2 entries  ~    0.1 MB  (voters: 1804)
+  leios.eb_announce:       2 entries  ~    0.0 MB  (peers: 94)
+  leios.ebs_by_rb:         2 entries
+  leios.endorsed:          0 entries
+  leios.pruned:           27 entries
+  leios.missing_txs:       0 entries
+  ---
+  Estimated total: ~ 49.1 MB  (x 2685 = ~ 125843.8 MB)
+  Process RSS: 0 MB
+ INFO sim_core::sim::linear_leios: Network queue stats (all shards):
+  connections: 30414 total, 9400 active
+  queued messages: 90543
+  queued bytes: 0.0 MB
+ INFO sim_cli::events: Slot 1021 has begun.
+ INFO sim_cli::events: Slot 1022 has begun.
+ INFO sim_cli::events: Pool node-401 produced a praos block in slot 1022 with 60 tx(s).
+ INFO sim_cli::events: Pool node-401 generated an EB with 0 IB(s) and 8000 TX(s) in slot 1022.
+ INFO sim_cli::events: Slot 1023 has begun.
+ INFO sim_cli::events: Slot 1024 has begun.
+ INFO sim_cli::events: Slot 1025 has begun.
+ INFO sim_cli::events: Slot 1026 has begun.
+ INFO sim_cli::events: Pool node-441 produced a praos block in slot 1026 with 60 tx(s).
+ INFO sim_cli::events: Pool node-441 generated an EB with 0 IB(s) and 8000 TX(s) in slot 1026.
+ INFO sim_cli::events: Slot 1027 has begun.
+ INFO sim_cli::events: Slot 1028 has begun.
+ INFO sim_cli::events: Slot 1029 has begun.
+ INFO sim_cli::events: Slot 1030 has begun.
+ INFO sim_cli::events: Slot 1031 has begun.
+ INFO sim_cli::events: Slot 1032 has begun.
+ INFO sim_cli::events: Slot 1033 has begun.
+ INFO sim_cli::events: Pool node-370 produced a praos block in slot 1033 with 60 tx(s).
+ INFO sim_cli::events: Pool node-370 generated an EB with 0 IB(s) and 8000 TX(s) in slot 1033.
+ INFO sim_cli::events: Slot 1034 has begun.
+ INFO sim_cli::events: Slot 1035 has begun.
+ INFO sim_cli::events: Slot 1036 has begun.
+ INFO sim_cli::events: Slot 1037 has begun.
+ INFO sim_cli::events: Slot 1038 has begun.
+ INFO sim_cli::events: Slot 1039 has begun.
+ INFO sim_cli::events: Slot 1040 has begun.
+ INFO sim_cli::events: Slot 1041 has begun.
+ INFO sim_cli::events: Slot 1042 has begun.
+ INFO sim_cli::events: Slot 1043 has begun.
+ INFO sim_cli::events: Pool node-115 produced a praos block in slot 1043 with 60 tx(s).
+ INFO sim_cli::events: Pool node-115 generated an EB with 0 IB(s) and 8000 TX(s) in slot 1043.
+ INFO sim_cli::events: Slot 1044 has begun.
+ INFO sim_cli::events: Slot 1045 has begun.
+ INFO sim_cli::events: Slot 1046 has begun.
+ INFO sim_cli::events: Slot 1047 has begun.
+ INFO sim_cli::events: Slot 1048 has begun.
+ INFO sim_cli::events: Slot 1049 has begun.
+ INFO sim_cli::events: Slot 1050 has begun.
+ INFO sim_cli::events: Slot 1051 has begun.
+ INFO sim_cli::events: Slot 1052 has begun.
+ INFO sim_cli::events: Slot 1053 has begun.
+ INFO sim_cli::events: Slot 1054 has begun.
+ INFO sim_cli::events: Slot 1055 has begun.
+ INFO sim_cli::events: Slot 1056 has begun.
+ INFO sim_cli::events: Slot 1057 has begun.
+ INFO sim_cli::events: Slot 1058 has begun.
+ INFO sim_cli::events: Slot 1059 has begun.
+ INFO sim_cli::events: Slot 1060 has begun.
+ INFO sim_cli::events: Slot 1061 has begun.
+ INFO sim_cli::events: Slot 1062 has begun.
+ INFO sim_cli::events: Slot 1063 has begun.
+ INFO sim_cli::events: Pool node-117 produced a praos block in slot 1063 with 0 tx(s).
+ INFO sim_cli::events: This block had an additional 8000 leios tx(s) (8000 unique).
+ INFO sim_cli::events: Pool node-117 generated an EB with 0 IB(s) and 8000 TX(s) in slot 1063.
+ INFO sim_cli::events: Slot 1064 has begun.
+ INFO sim_cli::events: Slot 1065 has begun.
+ INFO sim_cli::events: Slot 1066 has begun.
+ INFO sim_cli::events: Slot 1067 has begun.
+ INFO sim_cli::events: Slot 1068 has begun.
+ INFO sim_cli::events: Slot 1069 has begun.
+ INFO sim_cli::events: Slot 1070 has begun.
+ INFO sim_cli::events: Slot 1071 has begun.
+ INFO sim_cli::events: Slot 1072 has begun.
+ INFO sim_cli::events: Slot 1073 has begun.
+ INFO sim_cli::events: Slot 1074 has begun.
+ INFO sim_cli::events: Slot 1075 has begun.
+ INFO sim_cli::events: Slot 1076 has begun.
+ INFO sim_cli::events: Slot 1077 has begun.
+ INFO sim_cli::events: Slot 1078 has begun.
+ INFO sim_cli::events: Slot 1079 has begun.
+ INFO sim_cli::events: Slot 1080 has begun.
+ INFO sim_cli::events: EventMonitor stats at slot 1080:
+  monitor.txs: 81600 entries
+  monitor.ibs: 0 entries
+  monitor.ebs: 41 entries
+  monitor.votes_per_bundle: 26780 entries
+  monitor.eb_votes: 41 entries
+  monitor.ibs_containing_tx: 0 entries
+  monitor.ebs_containing_ib: 0 entries
+  buffered output events: 0
+  liveness.txs: 38842 entries
+  liveness.ibs: 0 entries
+  liveness.ebs: 34 entries
+  liveness.queue: 0 entries
+ INFO leios: sim_cli::events: Protocol stats at slot 1080:
+  The average age of the pending transactions is 370.951s (stddev 250.960).
+  41 EB(s) were generated; on average there were 0.038 EB(s) per slot.
+  Each EB contained an average of 5704.049 transaction(s) (stddev 2904.161). 0 EB(s) were empty.
+  28 out of 41 EBs expired before an EB from their stage reached an RB.
+  42638 out of 81600 transaction(s) were included in at least one EB.
+  624230037610 total votes were generated.
+  Each stake pool produced an average of 232487909.724 vote(s) (stddev 536043030.963).
+  Each EB received an average of 15225122868.537 vote(s) (stddev 6045412435.062).
+  There were 26780 bundle(s) of votes. Each bundle contained 23309560.777 vote(s) (stddev 24089449.442).
+  899 vote(s) were not generated due to validation failures:
+    WrongEB: 899
+  21 out of 41 EB(s) did not reach the vote threshold (12690128428).
+  9 L1 block(s) had a Leios endorsement.
+  32560 tx(s) (48.84 MB) were referenced by a Leios endorsement.
+  1638 tx(s) (2.46 MB) were included directly in a Praos block.
+  Spatial efficiency: 48.84 MB/7.57 MB (645.558%) of Leios bytes were unique transactions.
+  0 tx(s) (0.000%) referenced by a Leios endorsement were redundant.
+  Each transaction took an average of 92.865s (stddev 120.919) to be included in an EB.
+  Each transaction took an average of 254.014s (stddev 209.366) to be included in a block.
+ INFO network: sim_cli::events: Network stats at slot 1080:
+  175355963 TX message(s) were sent. 209970252 of them were received (119.739%).
+  79811 EB message(s) were sent. 79811 of them were received (100.000%).
+  59002715 Vote message(s) were sent. 59002715 of them were received (100.000%).
+ INFO sim_core::sim::linear_leios: Memory stats at slot 1080 (node 0, x2685 nodes):
+  txs:                 56165 entries  ~    7.6 MB  (received: 56165)
+  mempool:             21900 entries  ~   35.0 MB  (backlog: 0/0 local, 0/0 peer)
+  praos.blocks:           37 entries  ~    0.1 MB  (tx_refs: 1620)
+  ledger_states:           1 entries  ~    0.5 MB  (spent_inputs: 34180)
+  leios.ebs:               1 entries  ~    0.1 MB  (tx_refs: 8000)
+  leios.votes:           902 entries  ~    0.1 MB
+  leios.votes_by_eb:       1 entries  ~    0.0 MB  (voters: 902)
+  leios.eb_announce:       1 entries  ~    0.0 MB  (peers: 50)
+  leios.ebs_by_rb:         1 entries
+  leios.endorsed:          0 entries
+  leios.pruned:           33 entries
+  leios.missing_txs:       0 entries
+  ---
+  Estimated total: ~ 43.4 MB  (x 2685 = ~ 111127.4 MB)
+  Process RSS: 0 MB
+ INFO sim_core::sim::linear_leios: Network queue stats (all shards):
+  connections: 30414 total, 9214 active
+  queued messages: 102587
+  queued bytes: 0.0 MB
+ INFO sim_cli::events: Slot 1081 has begun.
+ INFO sim_cli::events: Slot 1082 has begun.
+ INFO sim_cli::events: Slot 1083 has begun.
+ INFO sim_cli::events: Slot 1084 has begun.
+ INFO sim_cli::events: Slot 1085 has begun.
+ INFO sim_cli::events: Slot 1086 has begun.
+ INFO sim_cli::events: Slot 1087 has begun.
+ INFO sim_cli::events: Slot 1088 has begun.
+ INFO sim_cli::events: Slot 1089 has begun.
+ INFO sim_cli::events: Slot 1090 has begun.
+ INFO sim_cli::events: Slot 1091 has begun.
+ INFO sim_cli::events: Slot 1092 has begun.
+ INFO sim_cli::events: Slot 1093 has begun.
+ INFO sim_cli::events: Slot 1094 has begun.
+ INFO sim_cli::events: Slot 1095 has begun.
+ INFO sim_cli::events: Slot 1096 has begun.
+ INFO sim_cli::events: Slot 1097 has begun.
+ INFO sim_cli::events: Slot 1098 has begun.
+ INFO sim_cli::events: Slot 1099 has begun.
+ INFO sim_cli::events: Slot 1100 has begun.
+ INFO sim_cli::events: Slot 1101 has begun.
+ INFO sim_cli::events: Slot 1102 has begun.
+ INFO sim_cli::events: Slot 1103 has begun.
+ INFO sim_cli::events: Slot 1104 has begun.
+ INFO sim_cli::events: Slot 1105 has begun.
+ INFO sim_cli::events: Slot 1106 has begun.
+ INFO sim_cli::events: Slot 1107 has begun.
+ INFO sim_cli::events: Slot 1108 has begun.
+ INFO sim_cli::events: Slot 1109 has begun.
+ INFO sim_cli::events: Slot 1110 has begun.
+ INFO sim_cli::events: Slot 1111 has begun.
+ INFO sim_cli::events: Slot 1112 has begun.
+ INFO sim_cli::events: Slot 1113 has begun.
+ INFO sim_cli::events: Slot 1114 has begun.
+ INFO sim_cli::events: Slot 1115 has begun.
+ INFO sim_cli::events: Slot 1116 has begun.
+ INFO sim_cli::events: Slot 1117 has begun.
+ INFO sim_cli::events: Slot 1118 has begun.
+ INFO sim_cli::events: Slot 1119 has begun.
+ INFO sim_cli::events: Slot 1120 has begun.
+ INFO sim_cli::events: Slot 1121 has begun.
+ INFO sim_cli::events: Slot 1122 has begun.
+ INFO sim_cli::events: Slot 1123 has begun.
+ INFO sim_cli::events: Slot 1124 has begun.
+ INFO sim_cli::events: Slot 1125 has begun.
+ INFO sim_cli::events: Slot 1126 has begun.
+ INFO sim_cli::events: Slot 1127 has begun.
+ INFO sim_cli::events: Slot 1128 has begun.
+ INFO sim_cli::events: Slot 1129 has begun.
+ INFO sim_cli::events: Slot 1130 has begun.
+ INFO sim_cli::events: Slot 1131 has begun.
+ INFO sim_cli::events: Slot 1132 has begun.
+ INFO sim_cli::events: Slot 1133 has begun.
+ INFO sim_cli::events: Slot 1134 has begun.
+ INFO sim_cli::events: Slot 1135 has begun.
+ INFO sim_cli::events: Slot 1136 has begun.
+ INFO sim_cli::events: Slot 1137 has begun.
+ INFO sim_cli::events: Slot 1138 has begun.
+ INFO sim_cli::events: Pool node-52 produced a praos block in slot 1138 with 0 tx(s).
+ INFO sim_cli::events: This block had an additional 8000 leios tx(s) (8000 unique).
+ INFO sim_cli::events: Pool node-52 generated an EB with 0 IB(s) and 8000 TX(s) in slot 1138.
+ INFO sim_cli::events: Slot 1139 has begun.
+ INFO sim_cli::events: Slot 1140 has begun.
+ INFO sim_cli::events: EventMonitor stats at slot 1140:
+  monitor.txs: 86400 entries
+  monitor.ibs: 0 entries
+  monitor.ebs: 42 entries
+  monitor.votes_per_bundle: 26781 entries
+  monitor.eb_votes: 42 entries
+  monitor.ibs_containing_tx: 0 entries
+  monitor.ebs_containing_ib: 0 entries
+  buffered output events: 0
+  liveness.txs: 35642 entries
+  liveness.ibs: 0 entries
+  liveness.ebs: 34 entries
+  liveness.queue: 8000 entries
+ INFO leios: sim_cli::events: Protocol stats at slot 1140:
+  The average age of the pending transactions is 330.478s (stddev 237.647).
+  42 EB(s) were generated; on average there were 0.037 EB(s) per slot.
+  Each EB contained an average of 5758.714 transaction(s) (stddev 2890.650). 0 EB(s) were empty.
+  33 out of 42 EBs expired before an EB from their stage reached an RB.
+  50638 out of 86400 transaction(s) were included in at least one EB.
+  624300860020 total votes were generated.
+  Each stake pool produced an average of 232514286.786 vote(s) (stddev 536123935.547).
+  Each EB received an average of 14864306190.952 vote(s) (stddev 6404262661.465).
+  There were 26781 bundle(s) of votes. Each bundle contained 23311334.902 vote(s) (stddev 24090749.191).
+  899 vote(s) were not generated due to validation failures:
+    WrongEB: 899
+  22 out of 42 EB(s) did not reach the vote threshold (12690128428).
+  10 L1 block(s) had a Leios endorsement.
+  40560 tx(s) (60.84 MB) were referenced by a Leios endorsement.
+  1638 tx(s) (2.46 MB) were included directly in a Praos block.
+  Spatial efficiency: 60.84 MB/7.83 MB (777.032%) of Leios bytes were unique transactions.
+  0 tx(s) (0.000%) referenced by a Leios endorsement were redundant.
+  Each transaction took an average of 165.200s (stddev 201.732) to be included in an EB.
+  Each transaction took an average of 346.885s (stddev 270.118) to be included in a block.
+ INFO network: sim_cli::events: Network stats at slot 1140:
+  193846134 TX message(s) were sent. 236842644 of them were received (122.181%).
+  82495 EB message(s) were sent. 82495 of them were received (100.000%).
+  59005399 Vote message(s) were sent. 59005399 of them were received (100.000%).
+ INFO sim_core::sim::linear_leios: Memory stats at slot 1140 (node 0, x2685 nodes):
+  txs:                 68386 entries  ~    9.3 MB  (received: 68291)
+  mempool:             34022 entries  ~   54.3 MB  (backlog: 0/0 local, 0/0 peer)
+  praos.blocks:           38 entries  ~    0.1 MB  (tx_refs: 1620)
+  ledger_states:           1 entries  ~    0.5 MB  (spent_inputs: 34180)
+  leios.ebs:               2 entries  ~    0.1 MB  (tx_refs: 16000)
+  leios.votes:           903 entries  ~    0.1 MB
+  leios.votes_by_eb:       2 entries  ~    0.0 MB  (voters: 903)
+  leios.eb_announce:       2 entries  ~    0.0 MB  (peers: 99)
+  leios.ebs_by_rb:         1 entries
+  leios.endorsed:          0 entries
+  leios.pruned:           33 entries
+  leios.missing_txs:       0 entries
+  ---
+  Estimated total: ~ 64.5 MB  (x 2685 = ~ 165071.2 MB)
+  Process RSS: 0 MB
+ INFO sim_core::sim::linear_leios: Network queue stats (all shards):
+  connections: 30414 total, 9915 active
+  queued messages: 698024
+  queued bytes: 0.0 MB
+ INFO sim_cli::events: Slot 1141 has begun.
+ INFO sim_cli::events: Slot 1142 has begun.
+ INFO sim_cli::events: Slot 1143 has begun.
+ INFO sim_cli::events: Slot 1144 has begun.
+ INFO sim_cli::events: Slot 1145 has begun.
+ INFO sim_cli::events: Slot 1146 has begun.
+ INFO sim_cli::events: Slot 1147 has begun.
+ INFO sim_cli::events: Slot 1148 has begun.
+ INFO sim_cli::events: Slot 1149 has begun.
+ INFO sim_cli::events: Slot 1150 has begun.
+ INFO sim_cli::events: Slot 1151 has begun.
+ INFO sim_cli::events: Slot 1152 has begun.
+ INFO sim_cli::events: Slot 1153 has begun.
+ INFO sim_cli::events: Slot 1154 has begun.
+ INFO sim_cli::events: Pool node-166 produced a praos block in slot 1154 with 0 tx(s).
+ INFO sim_cli::events: This block had an additional 8000 leios tx(s) (8000 unique).
+ INFO sim_cli::events: Pool node-166 generated an EB with 0 IB(s) and 8000 TX(s) in slot 1154.
+ INFO sim_cli::events: Slot 1155 has begun.
+ INFO sim_cli::events: Slot 1156 has begun.
+ INFO sim_cli::events: Slot 1157 has begun.
+ INFO sim_cli::events: Slot 1158 has begun.
+ INFO sim_cli::events: Slot 1159 has begun.
+ INFO sim_cli::events: Slot 1160 has begun.
+ INFO sim_cli::events: Slot 1161 has begun.
+ INFO sim_cli::events: Slot 1162 has begun.
+ INFO sim_cli::events: Slot 1163 has begun.
+ INFO sim_cli::events: Pool node-93 produced a praos block in slot 1163 with 60 tx(s).
+ INFO sim_cli::events: Pool node-93 generated an EB with 0 IB(s) and 8000 TX(s) in slot 1163.
+ INFO sim_cli::events: Slot 1164 has begun.
+ INFO sim_cli::events: Slot 1165 has begun.
+ INFO sim_cli::events: Slot 1166 has begun.
+ INFO sim_cli::events: Slot 1167 has begun.
+ INFO sim_cli::events: Slot 1168 has begun.
+ INFO sim_cli::events: Slot 1169 has begun.
+ INFO sim_cli::events: Slot 1170 has begun.
+ INFO sim_cli::events: Slot 1171 has begun.
+ INFO sim_cli::events: Pool node-170 produced a praos block in slot 1171 with 60 tx(s).
+ INFO sim_cli::events: Pool node-170 generated an EB with 0 IB(s) and 8000 TX(s) in slot 1171.
+ INFO sim_cli::events: Slot 1172 has begun.
+ INFO sim_cli::events: Slot 1173 has begun.
+ INFO sim_cli::events: Slot 1174 has begun.
+ INFO sim_cli::events: Slot 1175 has begun.
+ INFO sim_cli::events: Slot 1176 has begun.
+ INFO sim_cli::events: Slot 1177 has begun.
+ INFO sim_cli::events: Slot 1178 has begun.
+ INFO sim_cli::events: Pool node-121 produced a praos block in slot 1178 with 60 tx(s).
+ INFO sim_cli::events: Pool node-121 generated an EB with 0 IB(s) and 8000 TX(s) in slot 1178.
+ INFO sim_cli::events: Slot 1179 has begun.
+ INFO sim_cli::events: Slot 1180 has begun.
+ INFO sim_cli::events: Slot 1181 has begun.
+ INFO sim_cli::events: Pool node-457 produced a praos block in slot 1181 with 60 tx(s).
+ INFO sim_cli::events: Pool node-457 generated an EB with 0 IB(s) and 8000 TX(s) in slot 1181.
+ INFO sim_cli::events: Slot 1182 has begun.
+ INFO sim_cli::events: Slot 1183 has begun.
+ INFO sim_cli::events: Slot 1184 has begun.
+ INFO sim_cli::events: Slot 1185 has begun.
+ INFO sim_cli::events: Slot 1186 has begun.
+ INFO sim_cli::events: Slot 1187 has begun.
+ INFO sim_cli::events: Slot 1188 has begun.
+ INFO sim_cli::events: Slot 1189 has begun.
+ INFO sim_cli::events: Slot 1190 has begun.
+ INFO sim_cli::events: Slot 1191 has begun.
+ INFO sim_cli::events: Slot 1192 has begun.
+ INFO sim_cli::events: Slot 1193 has begun.
+ INFO sim_cli::events: Slot 1194 has begun.
+ INFO sim_cli::events: Slot 1195 has begun.
+ INFO sim_cli::events: Slot 1196 has begun.
+ INFO sim_cli::events: Slot 1197 has begun.
+ INFO sim_cli::events: Slot 1198 has begun.
+ INFO sim_cli::events: Slot 1199 has begun.
+ INFO sim_cli::events: Slot 1200 has begun.
+ INFO sim_cli::events: EventMonitor stats at slot 1200:
+  monitor.txs: 91200 entries
+  monitor.ibs: 0 entries
+  monitor.ebs: 47 entries
+  monitor.votes_per_bundle: 32192 entries
+  monitor.eb_votes: 47 entries
+  monitor.ibs_containing_tx: 0 entries
+  monitor.ebs_containing_ib: 0 entries
+  buffered output events: 0
+  liveness.txs: 24199 entries
+  liveness.ibs: 0 entries
+  liveness.ebs: 38 entries
+  liveness.queue: 0 entries
+ INFO leios: sim_cli::events: Protocol stats at slot 1200:
+  The average age of the pending transactions is 304.544s (stddev 242.638).
+  47 EB(s) were generated; on average there were 0.039 EB(s) per slot.
+  Each EB contained an average of 5997.149 transaction(s) (stddev 2818.596). 0 EB(s) were empty.
+  33 out of 47 EBs expired before an EB from their stage reached an RB.
+  66821 out of 91200 transaction(s) were included in at least one EB.
+  749864630134 total votes were generated.
+  Each stake pool produced an average of 279279191.856 vote(s) (stddev 641327207.122).
+  Each EB received an average of 15954566598.596 vote(s) (stddev 5959645232.780).
+  There were 32192 bundle(s) of votes. Each bundle contained 23293508.640 vote(s) (stddev 24056092.511).
+  899 vote(s) were not generated due to validation failures:
+    WrongEB: 899
+  21 out of 47 EB(s) did not reach the vote threshold (12690128428).
+  11 L1 block(s) had a Leios endorsement.
+  48560 tx(s) (72.84 MB) were referenced by a Leios endorsement.
+  1878 tx(s) (2.82 MB) were included directly in a Praos block.
+  Spatial efficiency: 72.84 MB/9.12 MB (798.772%) of Leios bytes were unique transactions.
+  0 tx(s) (0.000%) referenced by a Leios endorsement were redundant.
+  Each transaction took an average of 198.080s (stddev 189.602) to be included in an EB.
+  Each transaction took an average of 381.786s (stddev 260.798) to be included in a block.
+ INFO network: sim_cli::events: Network stats at slot 1200:
+  213919292 TX message(s) were sent. 266962577 of them were received (124.796%).
+  95915 EB message(s) were sent. 95915 of them were received (100.000%).
+  73528523 Vote message(s) were sent. 73528523 of them were received (100.000%).
+ INFO sim_core::sim::linear_leios: Memory stats at slot 1200 (node 0, x2685 nodes):
+  txs:                 80766 entries  ~   11.0 MB  (received: 80766)
+  mempool:             30239 entries  ~   48.3 MB  (backlog: 0/0 local, 0/0 peer)
+  praos.blocks:           43 entries  ~    0.1 MB  (tx_refs: 1860)
+  ledger_states:           1 entries  ~    0.8 MB  (spent_inputs: 50364)
+  leios.ebs:               5 entries  ~    0.3 MB  (tx_refs: 40000)
+  leios.votes:          4510 entries  ~    0.4 MB
+  leios.votes_by_eb:       5 entries  ~    0.1 MB  (voters: 4510)
+  leios.eb_announce:       5 entries  ~    0.0 MB  (peers: 246)
+  leios.ebs_by_rb:         5 entries
+  leios.endorsed:          0 entries
+  leios.pruned:           35 entries
+  leios.missing_txs:       0 entries
+  ---
+  Estimated total: ~ 61.0 MB  (x 2685 = ~ 156169.7 MB)
+  Process RSS: 0 MB
+ INFO sim_core::sim::linear_leios: Network queue stats (all shards):
+  connections: 30414 total, 9170 active
+  queued messages: 108114
+  queued bytes: 0.0 MB
+ INFO sim_cli::events: Slot 1201 has begun.
+ INFO sim_cli::events: Slot 1202 has begun.
+ INFO sim_cli::events: Slot 1203 has begun.
+ INFO sim_cli::events: Slot 1204 has begun.
+ INFO sim_cli::events: Slot 1205 has begun.
+ INFO sim_cli::events: Slot 1206 has begun.
+ INFO sim_cli::events: Slot 1207 has begun.
+ INFO sim_cli::events: Slot 1208 has begun.
+ INFO sim_cli::events: Pool node-612 produced a praos block in slot 1208 with 0 tx(s).
+ INFO sim_cli::events: This block had an additional 8000 leios tx(s) (8000 unique).
+ INFO sim_cli::events: Pool node-612 generated an EB with 0 IB(s) and 8000 TX(s) in slot 1208.
+ INFO sim_cli::events: Slot 1209 has begun.
+ INFO sim_cli::events: Slot 1210 has begun.
+ INFO sim_cli::events: Slot 1211 has begun.
+ INFO sim_cli::events: Slot 1212 has begun.
+ INFO sim_cli::events: Slot 1213 has begun.
+ INFO sim_cli::events: Slot 1214 has begun.
+ INFO sim_cli::events: Slot 1215 has begun.
+ INFO sim_cli::events: Slot 1216 has begun.
+ INFO sim_cli::events: Slot 1217 has begun.
+ INFO sim_cli::events: Slot 1218 has begun.
+ INFO sim_cli::events: Slot 1219 has begun.
+ INFO sim_cli::events: Slot 1220 has begun.
+ INFO sim_cli::events: Slot 1221 has begun.
+ INFO sim_cli::events: Slot 1222 has begun.
+ INFO sim_cli::events: Slot 1223 has begun.
+ INFO sim_cli::events: Slot 1224 has begun.
+ INFO sim_cli::events: Slot 1225 has begun.
+ INFO sim_cli::events: Slot 1226 has begun.
+ INFO sim_cli::events: Slot 1227 has begun.
+ INFO sim_cli::events: Slot 1228 has begun.
+ INFO sim_cli::events: Slot 1229 has begun.
+ INFO sim_cli::events: Slot 1230 has begun.
+ INFO sim_cli::events: Slot 1231 has begun.
+ INFO sim_cli::events: Slot 1232 has begun.
+ INFO sim_cli::events: Slot 1233 has begun.
+ INFO sim_cli::events: Slot 1234 has begun.
+ INFO sim_cli::events: Slot 1235 has begun.
+ INFO sim_cli::events: Slot 1236 has begun.
+ INFO sim_cli::events: Slot 1237 has begun.
+ INFO sim_cli::events: Slot 1238 has begun.
+ INFO sim_cli::events: Slot 1239 has begun.
+ INFO sim_cli::events: Slot 1240 has begun.
+ INFO sim_cli::events: Slot 1241 has begun.
+ INFO sim_cli::events: Slot 1242 has begun.
+ INFO sim_cli::events: Slot 1243 has begun.
+ INFO sim_cli::events: Slot 1244 has begun.
+ INFO sim_cli::events: Slot 1245 has begun.
+ INFO sim_cli::events: Slot 1246 has begun.
+ INFO sim_cli::events: Slot 1247 has begun.
+ INFO sim_cli::events: Slot 1248 has begun.
+ INFO sim_cli::events: Slot 1249 has begun.
+ INFO sim_cli::events: Slot 1250 has begun.
+ INFO sim_cli::events: Slot 1251 has begun.
+ INFO sim_cli::events: Slot 1252 has begun.
+ INFO sim_cli::events: Slot 1253 has begun.
+ INFO sim_cli::events: Slot 1254 has begun.
+ INFO sim_cli::events: Slot 1255 has begun.
+ INFO sim_cli::events: Slot 1256 has begun.
+ INFO sim_cli::events: Slot 1257 has begun.
+ INFO sim_cli::events: Slot 1258 has begun.
+ INFO sim_cli::events: Slot 1259 has begun.
+ INFO sim_cli::events: Slot 1260 has begun.
+ INFO sim_cli::events: EventMonitor stats at slot 1260:
+  monitor.txs: 96000 entries
+  monitor.ibs: 0 entries
+  monitor.ebs: 48 entries
+  monitor.votes_per_bundle: 33094 entries
+  monitor.eb_votes: 48 entries
+  monitor.ibs_containing_tx: 0 entries
+  monitor.ebs_containing_ib: 0 entries
+  buffered output events: 0
+  liveness.txs: 28999 entries
+  liveness.ibs: 0 entries
+  liveness.ebs: 38 entries
+  liveness.queue: 0 entries
+ INFO leios: sim_cli::events: Protocol stats at slot 1260:
+  The average age of the pending transactions is 331.686s (stddev 276.472).
+  48 EB(s) were generated; on average there were 0.038 EB(s) per slot.
+  Each EB contained an average of 6038.875 transaction(s) (stddev 2803.713). 0 EB(s) were empty.
+  34 out of 48 EBs expired before an EB from their stage reached an RB.
+  74821 out of 96000 transaction(s) were included in at least one EB.
+  770803728888 total votes were generated.
+  Each stake pool produced an average of 287077738.878 vote(s) (stddev 658896050.627).
+  Each EB received an average of 16058411018.500 vote(s) (stddev 5940055408.142).
+  There were 33094 bundle(s) of votes. Each bundle contained 23291343.715 vote(s) (stddev 24051589.357).
+  899 vote(s) were not generated due to validation failures:
+    WrongEB: 899
+  21 out of 48 EB(s) did not reach the vote threshold (12690128428).
+  12 L1 block(s) had a Leios endorsement.
+  56560 tx(s) (84.84 MB) were referenced by a Leios endorsement.
+  1878 tx(s) (2.82 MB) were included directly in a Praos block.
+  Spatial efficiency: 84.84 MB/9.38 MB (904.166%) of Leios bytes were unique transactions.
+  0 tx(s) (0.000%) referenced by a Leios endorsement were redundant.
+  Each transaction took an average of 193.271s (stddev 180.029) to be included in an EB.
+  Each transaction took an average of 365.997s (stddev 245.839) to be included in a block.
+ INFO network: sim_cli::events: Network stats at slot 1260:
+  225507460 TX message(s) were sent. 278550777 of them were received (123.522%).
+  98599 EB message(s) were sent. 98599 of them were received (100.000%).
+  75949491 Vote message(s) were sent. 75949491 of them were received (100.000%).
+ INFO sim_core::sim::linear_leios: Memory stats at slot 1260 (node 0, x2685 nodes):
+  txs:                 85084 entries  ~   11.6 MB  (received: 85084)
+  mempool:             26553 entries  ~   42.4 MB  (backlog: 0/0 local, 0/0 peer)
+  praos.blocks:           44 entries  ~    0.1 MB  (tx_refs: 1860)
+  ledger_states:           1 entries  ~    0.9 MB  (spent_inputs: 58364)
+  leios.ebs:               1 entries  ~    0.1 MB  (tx_refs: 8000)
+  leios.votes:           902 entries  ~    0.1 MB
+  leios.votes_by_eb:       1 entries  ~    0.0 MB  (voters: 902)
+  leios.eb_announce:       1 entries  ~    0.0 MB  (peers: 49)
+  leios.ebs_by_rb:         1 entries
+  leios.endorsed:          0 entries
+  leios.pruned:           40 entries
+  leios.missing_txs:       0 entries
+  ---
+  Estimated total: ~ 55.2 MB  (x 2685 = ~ 141241.4 MB)
+  Process RSS: 0 MB
+ INFO sim_core::sim::linear_leios: Network queue stats (all shards):
+  connections: 30414 total, 9907 active
+  queued messages: 109021
+  queued bytes: 0.0 MB
+ INFO sim_cli::events: Slot 1261 has begun.
+ INFO sim_cli::events: Slot 1262 has begun.
+ INFO sim_cli::events: Slot 1263 has begun.
+ INFO sim_cli::events: Slot 1264 has begun.
+ INFO sim_cli::events: Slot 1265 has begun.
+ INFO sim_cli::events: Slot 1266 has begun.
+ INFO sim_cli::events: Slot 1267 has begun.
+ INFO sim_cli::events: Slot 1268 has begun.
+ INFO sim_cli::events: Slot 1269 has begun.
+ INFO sim_cli::events: Slot 1270 has begun.
+ INFO sim_cli::events: Slot 1271 has begun.
+ INFO sim_cli::events: Slot 1272 has begun.
+ INFO sim_cli::events: Slot 1273 has begun.
+ INFO sim_cli::events: Slot 1274 has begun.
+ INFO sim_cli::events: Slot 1275 has begun.
+ INFO sim_cli::events: Slot 1276 has begun.
+ INFO sim_cli::events: Slot 1277 has begun.
+ INFO sim_cli::events: Slot 1278 has begun.
+ INFO sim_cli::events: Pool node-171 produced a praos block in slot 1278 with 0 tx(s).
+ INFO sim_cli::events: This block had an additional 8000 leios tx(s) (8000 unique).
+ INFO sim_cli::events: Pool node-171 generated an EB with 0 IB(s) and 8000 TX(s) in slot 1278.
+ INFO sim_cli::events: Slot 1279 has begun.
+ INFO sim_cli::events: Slot 1280 has begun.
+ INFO sim_cli::events: Slot 1281 has begun.
+ INFO sim_cli::events: Slot 1282 has begun.
+ INFO sim_cli::events: Slot 1283 has begun.
+ INFO sim_cli::events: Slot 1284 has begun.
+ INFO sim_cli::events: Slot 1285 has begun.
+ INFO sim_cli::events: Slot 1286 has begun.
+ INFO sim_cli::events: Slot 1287 has begun.
+ INFO sim_cli::events: Slot 1288 has begun.
+ INFO sim_cli::events: Pool node-115 produced a praos block in slot 1288 with 60 tx(s).
+ INFO sim_cli::events: Pool node-115 generated an EB with 0 IB(s) and 8000 TX(s) in slot 1288.
+ INFO sim_cli::events: Slot 1289 has begun.
+ INFO sim_cli::events: Slot 1290 has begun.
+ INFO sim_cli::events: Slot 1291 has begun.
+ INFO sim_cli::events: Slot 1292 has begun.
+ INFO sim_cli::events: Slot 1293 has begun.
+ INFO sim_cli::events: Slot 1294 has begun.
+ INFO sim_cli::events: Slot 1295 has begun.
+ INFO sim_cli::events: Slot 1296 has begun.
+ INFO sim_cli::events: Slot 1297 has begun.
+ INFO sim_cli::events: Slot 1298 has begun.
+ INFO sim_cli::events: Slot 1299 has begun.
+ INFO sim_cli::events: Slot 1300 has begun.
+ INFO sim_cli::events: Slot 1301 has begun.
+ INFO sim_cli::events: Slot 1302 has begun.
+ INFO sim_cli::events: Slot 1303 has begun.
+ INFO sim_cli::events: Slot 1304 has begun.
+ INFO sim_cli::events: Slot 1305 has begun.
+ INFO sim_cli::events: Slot 1306 has begun.
+ INFO sim_cli::events: Slot 1307 has begun.
+ INFO sim_cli::events: Slot 1308 has begun.
+ INFO sim_cli::events: Slot 1309 has begun.
+ INFO sim_cli::events: Slot 1310 has begun.
+ INFO sim_cli::events: Slot 1311 has begun.
+ INFO sim_cli::events: Slot 1312 has begun.
+ INFO sim_cli::events: Slot 1313 has begun.
+ INFO sim_cli::events: Slot 1314 has begun.
+ INFO sim_cli::events: Slot 1315 has begun.
+ INFO sim_cli::events: Slot 1316 has begun.
+ INFO sim_cli::events: Slot 1317 has begun.
+ INFO sim_cli::events: Slot 1318 has begun.
+ INFO sim_cli::events: Slot 1319 has begun.
+ INFO sim_cli::events: Slot 1320 has begun.
+ INFO sim_cli::events: EventMonitor stats at slot 1320:
+  monitor.txs: 100800 entries
+  monitor.ibs: 0 entries
+  monitor.ebs: 50 entries
+  monitor.votes_per_bundle: 34898 entries
+  monitor.eb_votes: 50 entries
+  monitor.ibs_containing_tx: 0 entries
+  monitor.ebs_containing_ib: 0 entries
+  buffered output events: 0
+  liveness.txs: 22797 entries
+  liveness.ibs: 0 entries
+  liveness.ebs: 39 entries
+  liveness.queue: 0 entries
+ INFO leios: sim_cli::events: Protocol stats at slot 1320:
+  The average age of the pending transactions is 371.000s (stddev 312.341).
+  50 EB(s) were generated; on average there were 0.038 EB(s) per slot.
+  Each EB contained an average of 6117.320 transaction(s) (stddev 2773.817). 0 EB(s) were empty.
+  37 out of 50 EBs expired before an EB from their stage reached an RB.
+  77824 out of 100800 transaction(s) were included in at least one EB.
+  812681926396 total votes were generated.
+  Each stake pool produced an average of 302674832.922 vote(s) (stddev 694047956.550).
+  Each EB received an average of 16253638527.920 vote(s) (stddev 5898102970.629).
+  There were 34898 bundle(s) of votes. Each bundle contained 23287349.602 vote(s) (stddev 24043278.674).
+  899 vote(s) were not generated due to validation failures:
+    WrongEB: 899
+  21 out of 50 EB(s) did not reach the vote threshold (12690128428).
+  13 L1 block(s) had a Leios endorsement.
+  64560 tx(s) (96.84 MB) were referenced by a Leios endorsement.
+  1938 tx(s) (2.91 MB) were included directly in a Praos block.
+  Spatial efficiency: 96.84 MB/9.90 MB (977.815%) of Leios bytes were unique transactions.
+  0 tx(s) (0.000%) referenced by a Leios endorsement were redundant.
+  Each transaction took an average of 191.435s (stddev 176.777) to be included in an EB.
+  Each transaction took an average of 348.636s (stddev 235.425) to be included in a block.
+ INFO network: sim_cli::events: Network stats at slot 1320:
+  236973743 TX message(s) were sent. 290017084 of them were received (122.384%).
+  103967 EB message(s) were sent. 103967 of them were received (100.000%).
+  80791427 Vote message(s) were sent. 80791427 of them were received (100.000%).
+ INFO sim_core::sim::linear_leios: Memory stats at slot 1320 (node 0, x2685 nodes):
+  txs:                 89356 entries  ~   12.2 MB  (received: 89356)
+  mempool:             22764 entries  ~   36.3 MB  (backlog: 0/0 local, 0/0 peer)
+  praos.blocks:           46 entries  ~    0.1 MB  (tx_refs: 1920)
+  ledger_states:           1 entries  ~    1.1 MB  (spent_inputs: 66424)
+  leios.ebs:               2 entries  ~    0.1 MB  (tx_refs: 16000)
+  leios.votes:          1804 entries  ~    0.1 MB
+  leios.votes_by_eb:       2 entries  ~    0.1 MB  (voters: 1804)
+  leios.eb_announce:       2 entries  ~    0.0 MB  (peers: 98)
+  leios.ebs_by_rb:         2 entries
+  leios.endorsed:          0 entries
+  leios.pruned:           41 entries
+  leios.missing_txs:       0 entries
+  ---
+  Estimated total: ~ 50.0 MB  (x 2685 = ~ 128008.0 MB)
+  Process RSS: 0 MB
+ INFO sim_core::sim::linear_leios: Network queue stats (all shards):
+  connections: 30414 total, 9025 active
+  queued messages: 97433
+  queued bytes: 0.0 MB
+ INFO sim_cli::events: Slot 1321 has begun.
+ INFO sim_cli::events: Slot 1322 has begun.
+ INFO sim_cli::events: Slot 1323 has begun.
+ INFO sim_cli::events: Slot 1324 has begun.
+ INFO sim_cli::events: Slot 1325 has begun.
+ INFO sim_cli::events: Slot 1326 has begun.
+ INFO sim_cli::events: Slot 1327 has begun.
+ INFO sim_cli::events: Slot 1328 has begun.
+ INFO sim_cli::events: Slot 1329 has begun.
+ INFO sim_cli::events: Slot 1330 has begun.
+ INFO sim_cli::events: Slot 1331 has begun.
+ INFO sim_cli::events: Pool node-60 produced a praos block in slot 1331 with 0 tx(s).
+ INFO sim_cli::events: This block had an additional 8000 leios tx(s) (8000 unique).
+ INFO sim_cli::events: Pool node-60 generated an EB with 0 IB(s) and 8000 TX(s) in slot 1331.
+ INFO sim_cli::events: Slot 1332 has begun.
+ INFO sim_cli::events: Slot 1333 has begun.
+ INFO sim_cli::events: Slot 1334 has begun.
+ INFO sim_cli::events: Slot 1335 has begun.
+ INFO sim_cli::events: Slot 1336 has begun.
+ INFO sim_cli::events: Pool node-86 produced a praos block in slot 1336 with 60 tx(s).
+ INFO sim_cli::events: Pool node-86 generated an EB with 0 IB(s) and 8000 TX(s) in slot 1336.
+ INFO sim_cli::events: Slot 1337 has begun.
+ INFO sim_cli::events: Slot 1338 has begun.
+ INFO sim_cli::events: Slot 1339 has begun.
+ INFO sim_cli::events: Slot 1340 has begun.
+ INFO sim_cli::events: Slot 1341 has begun.
+ INFO sim_cli::events: Slot 1342 has begun.
+ INFO sim_cli::events: Slot 1343 has begun.
+ INFO sim_cli::events: Slot 1344 has begun.
+ INFO sim_cli::events: Slot 1345 has begun.
+ INFO sim_cli::events: Slot 1346 has begun.
+ INFO sim_cli::events: Slot 1347 has begun.
+ INFO sim_cli::events: Slot 1348 has begun.
+ INFO sim_cli::events: Slot 1349 has begun.
+ INFO sim_cli::events: Slot 1350 has begun.
+ INFO sim_cli::events: Slot 1351 has begun.
+ INFO sim_cli::events: Slot 1352 has begun.
+ INFO sim_cli::events: Slot 1353 has begun.
+ INFO sim_cli::events: Slot 1354 has begun.
+ INFO sim_cli::events: Slot 1355 has begun.
+ INFO sim_cli::events: Slot 1356 has begun.
+ INFO sim_cli::events: Slot 1357 has begun.
+ INFO sim_cli::events: Slot 1358 has begun.
+ INFO sim_cli::events: Slot 1359 has begun.
+ INFO sim_cli::events: Slot 1360 has begun.
+ INFO sim_cli::events: Slot 1361 has begun.
+ INFO sim_cli::events: Slot 1362 has begun.
+ INFO sim_cli::events: Slot 1363 has begun.
+ INFO sim_cli::events: Slot 1364 has begun.
+ INFO sim_cli::events: Slot 1365 has begun.
+ INFO sim_cli::events: Slot 1366 has begun.
+ INFO sim_cli::events: Slot 1367 has begun.
+ INFO sim_cli::events: Slot 1368 has begun.
+ INFO sim_cli::events: Slot 1369 has begun.
+ INFO sim_cli::events: Slot 1370 has begun.
+ INFO sim_cli::events: Slot 1371 has begun.
+ INFO sim_cli::events: Slot 1372 has begun.
+ INFO sim_cli::events: Slot 1373 has begun.
+ INFO sim_cli::events: Slot 1374 has begun.
+ INFO sim_cli::events: Slot 1375 has begun.
+ INFO sim_cli::events: Slot 1376 has begun.
+ INFO sim_cli::events: Slot 1377 has begun.
+ INFO sim_cli::events: Slot 1378 has begun.
+ INFO sim_cli::events: Pool node-113 produced a praos block in slot 1378 with 0 tx(s).
+ INFO sim_cli::events: This block had an additional 8000 leios tx(s) (8000 unique).
+ INFO sim_cli::events: Pool node-113 generated an EB with 0 IB(s) and 8000 TX(s) in slot 1378.
+ INFO sim_cli::events: Slot 1379 has begun.
+ INFO sim_cli::events: Slot 1380 has begun.
+ INFO sim_cli::events: EventMonitor stats at slot 1380:
+  monitor.txs: 105600 entries
+  monitor.ibs: 0 entries
+  monitor.ebs: 53 entries
+  monitor.votes_per_bundle: 36703 entries
+  monitor.eb_votes: 53 entries
+  monitor.ibs_containing_tx: 0 entries
+  monitor.ebs_containing_ib: 0 entries
+  buffered output events: 0
+  liveness.txs: 14408 entries
+  liveness.ibs: 0 entries
+  liveness.ebs: 40 entries
+  liveness.queue: 7128 entries
+ INFO leios: sim_cli::events: Protocol stats at slot 1380:
+  The average age of the pending transactions is 354.668s (stddev 384.246).
+  53 EB(s) were generated; on average there were 0.038 EB(s) per slot.
+  Each EB contained an average of 6223.887 transaction(s) (stddev 2729.070). 0 EB(s) were empty.
+  38 out of 53 EBs expired before an EB from their stage reached an RB.
+  91012 out of 105600 transaction(s) were included in at least one EB.
+  854621297134 total votes were generated.
+  Each stake pool produced an average of 318294710.292 vote(s) (stddev 729291639.464).
+  Each EB received an average of 16124930134.604 vote(s) (stddev 6211076457.024).
+  There were 36703 bundle(s) of votes. Each bundle contained 23284780.458 vote(s) (stddev 24036268.148).
+  899 vote(s) were not generated due to validation failures:
+    WrongEB: 899
+  22 out of 53 EB(s) did not reach the vote threshold (12690128428).
+  15 L1 block(s) had a Leios endorsement.
+  80560 tx(s) (120.84 MB) were referenced by a Leios endorsement.
+  1998 tx(s) (3.00 MB) were included directly in a Praos block.
+  Spatial efficiency: 120.84 MB/10.69 MB (1130.568%) of Leios bytes were unique transactions.
+  0 tx(s) (0.000%) referenced by a Leios endorsement were redundant.
+  Each transaction took an average of 184.316s (stddev 167.882) to be included in an EB.
+  Each transaction took an average of 357.742s (stddev 226.929) to be included in a block.
+ INFO network: sim_cli::events: Network stats at slot 1380:
+  249287967 TX message(s) were sent. 303289923 of them were received (121.662%).
+  112019 EB message(s) were sent. 112019 of them were received (100.000%).
+  85636047 Vote message(s) were sent. 85636047 of them were received (100.000%).
+ INFO sim_core::sim::linear_leios: Memory stats at slot 1380 (node 0, x2685 nodes):
+  txs:                 94575 entries  ~   12.9 MB  (received: 94575)
+  mempool:             11921 entries  ~   19.0 MB  (backlog: 0/0 local, 0/0 peer)
+  praos.blocks:           49 entries  ~    0.1 MB  (tx_refs: 1980)
+  ledger_states:           1 entries  ~    1.3 MB  (spent_inputs: 82484)
+  leios.ebs:               1 entries  ~    0.1 MB  (tx_refs: 8000)
+  leios.votes:             1 entries  ~    0.0 MB
+  leios.votes_by_eb:       1 entries  ~    0.0 MB  (voters: 1)
+  leios.eb_announce:       1 entries  ~    0.0 MB  (peers: 49)
+  leios.ebs_by_rb:         1 entries
+  leios.endorsed:          0 entries
+  leios.pruned:           45 entries
+  leios.missing_txs:       0 entries
+  ---
+  Estimated total: ~ 33.4 MB  (x 2685 = ~ 85498.0 MB)
+  Process RSS: 0 MB
+ INFO sim_core::sim::linear_leios: Network queue stats (all shards):
+  connections: 30414 total, 8936 active
+  queued messages: 107301
+  queued bytes: 0.0 MB
+ INFO sim_cli::events: Slot 1381 has begun.
+ INFO sim_cli::events: Slot 1382 has begun.
+ INFO sim_cli::events: Pool node-51 produced a praos block in slot 1382 with 60 tx(s).
+ INFO sim_cli::events: Pool node-51 generated an EB with 0 IB(s) and 8000 TX(s) in slot 1382.
+ INFO sim_cli::events: Slot 1383 has begun.
+ INFO sim_cli::events: Slot 1384 has begun.
+ INFO sim_cli::events: Slot 1385 has begun.
+ INFO sim_cli::events: Slot 1386 has begun.
+ INFO sim_cli::events: Slot 1387 has begun.
+ INFO sim_cli::events: Slot 1388 has begun.
+ INFO sim_cli::events: Slot 1389 has begun.
+ INFO sim_cli::events: Slot 1390 has begun.
+ INFO sim_cli::events: Slot 1391 has begun.
+ INFO sim_cli::events: Slot 1392 has begun.
+ INFO sim_cli::events: Pool node-73 produced a praos block in slot 1392 with 60 tx(s).
+ INFO sim_cli::events: Pool node-73 generated an EB with 0 IB(s) and 8000 TX(s) in slot 1392.
+ INFO sim_cli::events: Slot 1393 has begun.
+ INFO sim_cli::events: Slot 1394 has begun.
+ INFO sim_cli::events: Slot 1395 has begun.
+ INFO sim_cli::events: Slot 1396 has begun.
+ INFO sim_cli::events: Slot 1397 has begun.
+ INFO sim_cli::events: Slot 1398 has begun.
+ INFO sim_cli::events: Slot 1399 has begun.
+ INFO sim_cli::events: Slot 1400 has begun.
+ INFO sim_cli::events: Slot 1401 has begun.
+ INFO sim_cli::events: Slot 1402 has begun.
+ INFO sim_cli::events: Slot 1403 has begun.
+ INFO sim_cli::events: Slot 1404 has begun.
+ INFO sim_cli::events: Slot 1405 has begun.
+ INFO sim_cli::events: Slot 1406 has begun.
+ INFO sim_cli::events: Slot 1407 has begun.
+ INFO sim_cli::events: Slot 1408 has begun.
+ INFO sim_cli::events: Slot 1409 has begun.
+ INFO sim_cli::events: Slot 1410 has begun.
+ INFO sim_cli::events: Slot 1411 has begun.
+ INFO sim_cli::events: Slot 1412 has begun.
+ INFO sim_cli::events: Slot 1413 has begun.
+ INFO sim_cli::events: Slot 1414 has begun.
+ INFO sim_cli::events: Slot 1415 has begun.
+ INFO sim_cli::events: Pool node-57 produced a praos block in slot 1415 with 0 tx(s).
+ INFO sim_cli::events: This block had an additional 8000 leios tx(s) (8000 unique).
+ INFO sim_cli::events: Pool node-57 generated an EB with 0 IB(s) and 6339 TX(s) in slot 1415.
+ INFO sim_cli::events: Slot 1416 has begun.
+ INFO sim_cli::events: Slot 1417 has begun.
+ INFO sim_cli::events: Slot 1418 has begun.
+ INFO sim_cli::events: Slot 1419 has begun.
+ INFO sim_cli::events: Slot 1420 has begun.
+ INFO sim_cli::events: Pool node-60 produced a praos block in slot 1420 with 60 tx(s).
+ INFO sim_cli::events: Pool node-60 generated an EB with 0 IB(s) and 6638 TX(s) in slot 1420.
+ INFO sim_cli::events: Slot 1421 has begun.
+ INFO sim_cli::events: Slot 1422 has begun.
+ INFO sim_cli::events: Slot 1423 has begun.
+ INFO sim_cli::events: Slot 1424 has begun.
+ INFO sim_cli::events: Pool node-102 produced a praos block in slot 1424 with 60 tx(s).
+ INFO sim_cli::events: Pool node-102 generated an EB with 0 IB(s) and 6873 TX(s) in slot 1424.
+ INFO sim_cli::events: Slot 1425 has begun.
+ INFO sim_cli::events: Slot 1426 has begun.
+ INFO sim_cli::events: Pool node-130 produced a praos block in slot 1426 with 60 tx(s).
+ INFO sim_cli::events: Pool node-130 generated an EB with 0 IB(s) and 6949 TX(s) in slot 1426.
+ INFO sim_cli::events: Slot 1427 has begun.
+ INFO sim_cli::events: Slot 1428 has begun.
+ INFO sim_cli::events: Slot 1429 has begun.
+ INFO sim_cli::events: Slot 1430 has begun.
+ INFO sim_cli::events: Slot 1431 has begun.
+ INFO sim_cli::events: Slot 1432 has begun.
+ INFO sim_cli::events: Slot 1433 has begun.
+ INFO sim_cli::events: Slot 1434 has begun.
+ INFO sim_cli::events: Slot 1435 has begun.
+ INFO sim_cli::events: Slot 1436 has begun.
+ INFO sim_cli::events: Slot 1437 has begun.
+ INFO sim_cli::events: Slot 1438 has begun.
+ INFO sim_cli::events: Pool node-456 produced a praos block in slot 1438 with 60 tx(s).
+ INFO sim_cli::events: Pool node-456 generated an EB with 0 IB(s) and 7747 TX(s) in slot 1438.
+ INFO sim_cli::events: Slot 1439 has begun.
+ INFO sim_cli::events: Slot 1440 has begun.
+ INFO sim_cli::events: EventMonitor stats at slot 1440:
+  monitor.txs: 110400 entries
+  monitor.ibs: 0 entries
+  monitor.ebs: 60 entries
+  monitor.votes_per_bundle: 42116 entries
+  monitor.eb_votes: 60 entries
+  monitor.ibs_containing_tx: 0 entries
+  monitor.ebs_containing_ib: 0 entries
+  buffered output events: 0
+  liveness.txs: 11460 entries
+  liveness.ibs: 0 entries
+  liveness.ebs: 46 entries
+  liveness.queue: 858 entries
+ INFO leios: sim_cli::events: Protocol stats at slot 1440:
+  The average age of the pending transactions is 425.610s (stddev 429.538).
+  60 EB(s) were generated; on average there were 0.042 EB(s) per slot.
+  Each EB contained an average of 6340.200 transaction(s) (stddev 2593.851). 0 EB(s) were empty.
+  39 out of 60 EBs expired before an EB from their stage reached an RB.
+  99119 out of 110400 transaction(s) were included in at least one EB.
+  980270702967 total votes were generated.
+  Each stake pool produced an average of 365091509.485 vote(s) (stddev 834870778.553).
+  Each EB received an average of 16337845049.450 vote(s) (stddev 6377668591.987).
+  There were 42116 bundle(s) of votes. Each bundle contained 23275493.945 vote(s) (stddev 24017423.941).
+  1800 vote(s) were not generated due to validation failures:
+    WrongEB: 1800
+  23 out of 60 EB(s) did not reach the vote threshold (12690128428).
+  16 L1 block(s) had a Leios endorsement.
+  88560 tx(s) (132.84 MB) were referenced by a Leios endorsement.
+  2358 tx(s) (3.54 MB) were included directly in a Praos block.
+  Spatial efficiency: 132.84 MB/12.32 MB (1078.633%) of Leios bytes were unique transactions.
+  0 tx(s) (0.000%) referenced by a Leios endorsement were redundant.
+  Each transaction took an average of 172.211s (stddev 166.094) to be included in an EB.
+  Each transaction took an average of 338.048s (stddev 225.144) to be included in a block.
+ INFO network: sim_cli::events: Network stats at slot 1440:
+  260921386 TX message(s) were sent. 314923381 of them were received (120.697%).
+  130807 EB message(s) were sent. 130807 of them were received (100.000%).
+  100164539 Vote message(s) were sent. 100164539 of them were received (100.000%).
+ INFO sim_core::sim::linear_leios: Memory stats at slot 1440 (node 0, x2685 nodes):
+  txs:                 98909 entries  ~   13.5 MB  (received: 98909)
+  mempool:              7893 entries  ~   12.6 MB  (backlog: 0/0 local, 0/0 peer)
+  praos.blocks:           56 entries  ~    0.1 MB  (tx_refs: 2340)
+  ledger_states:           1 entries  ~    1.5 MB  (spent_inputs: 90844)
+  leios.ebs:               5 entries  ~    0.3 MB  (tx_refs: 34546)
+  leios.votes:          2708 entries  ~    0.2 MB
+  leios.votes_by_eb:       5 entries  ~    0.1 MB  (voters: 2708)
+  leios.eb_announce:       5 entries  ~    0.0 MB  (peers: 246)
+  leios.ebs_by_rb:         5 entries
+  leios.endorsed:          0 entries
+  leios.pruned:           48 entries
+  leios.missing_txs:       0 entries
+  ---
+  Estimated total: ~ 28.2 MB  (x 2685 = ~ 72268.6 MB)
+  Process RSS: 0 MB
+ INFO sim_core::sim::linear_leios: Network queue stats (all shards):
+  connections: 30414 total, 5700 active
+  queued messages: 54789
+  queued bytes: 0.0 MB
+ INFO sim_cli::events: Slot 1441 has begun.
+ INFO sim_cli::events: Slot 1442 has begun.
+ INFO sim_cli::events: Slot 1443 has begun.
+ INFO sim_cli::events: Slot 1444 has begun.
+ INFO sim_cli::events: Slot 1445 has begun.
+ INFO sim_cli::events: Slot 1446 has begun.
+ INFO sim_cli::events: Slot 1447 has begun.
+ INFO sim_cli::events: Slot 1448 has begun.
+ INFO sim_cli::events: Slot 1449 has begun.
+ INFO sim_cli::events: Slot 1450 has begun.
+ INFO sim_cli::events: Pool node-566 produced a praos block in slot 1450 with 60 tx(s).
+ INFO sim_cli::events: Pool node-566 generated an EB with 0 IB(s) and 8000 TX(s) in slot 1450.
+ INFO sim_cli::events: Slot 1451 has begun.
+ INFO sim_cli::events: Slot 1452 has begun.
+ INFO sim_cli::events: Slot 1453 has begun.
+ INFO sim_cli::events: Slot 1454 has begun.
+ INFO sim_cli::events: Slot 1455 has begun.
+ INFO sim_cli::events: Slot 1456 has begun.
+ INFO sim_cli::events: Pool node-397 produced a praos block in slot 1456 with 60 tx(s).
+ INFO sim_cli::events: Pool node-397 generated an EB with 0 IB(s) and 8000 TX(s) in slot 1456.
+ INFO sim_cli::events: Slot 1457 has begun.
+ INFO sim_cli::events: Slot 1458 has begun.
+ INFO sim_cli::events: Slot 1459 has begun.
+ INFO sim_cli::events: Slot 1460 has begun.
+ INFO sim_cli::events: Slot 1461 has begun.
+ INFO sim_cli::events: Slot 1462 has begun.
+ INFO sim_cli::events: Slot 1463 has begun.
+ INFO sim_cli::events: Slot 1464 has begun.
+ INFO sim_cli::events: Slot 1465 has begun.
+ INFO sim_cli::events: Slot 1466 has begun.
+ INFO sim_cli::events: Slot 1467 has begun.
+ INFO sim_cli::events: Pool node-123 produced a praos block in slot 1467 with 60 tx(s).
+ INFO sim_cli::events: Pool node-123 generated an EB with 0 IB(s) and 8000 TX(s) in slot 1467.
+ INFO sim_cli::events: Slot 1468 has begun.
+ INFO sim_cli::events: Slot 1469 has begun.
+ INFO sim_cli::events: Slot 1470 has begun.
+ INFO sim_cli::events: Slot 1471 has begun.
+ INFO sim_cli::events: Slot 1472 has begun.
+ INFO sim_cli::events: Slot 1473 has begun.
+ INFO sim_cli::events: Slot 1474 has begun.
+ INFO sim_cli::events: Slot 1475 has begun.
+ INFO sim_cli::events: Slot 1476 has begun.
+ INFO sim_cli::events: Slot 1477 has begun.
+ INFO sim_cli::events: Slot 1478 has begun.
+ INFO sim_cli::events: Slot 1479 has begun.
+ INFO sim_cli::events: Slot 1480 has begun.
+ INFO sim_cli::events: Slot 1481 has begun.
+ INFO sim_cli::events: Slot 1482 has begun.
+ INFO sim_cli::events: Slot 1483 has begun.
+ INFO sim_cli::events: Slot 1484 has begun.
+ INFO sim_cli::events: Slot 1485 has begun.
+ INFO sim_cli::events: Slot 1486 has begun.
+ INFO sim_cli::events: Slot 1487 has begun.
+ INFO sim_cli::events: Pool node-237 produced a praos block in slot 1487 with 0 tx(s).
+ INFO sim_cli::events: This block had an additional 8000 leios tx(s) (8000 unique).
+ INFO sim_cli::events: Pool node-237 generated an EB with 0 IB(s) and 3067 TX(s) in slot 1487.
+ INFO sim_cli::events: Slot 1488 has begun.
+ INFO sim_cli::events: Slot 1489 has begun.
+ INFO sim_cli::events: Slot 1490 has begun.
+ INFO sim_cli::events: Slot 1491 has begun.
+ INFO sim_cli::events: Slot 1492 has begun.
+ INFO sim_cli::events: Slot 1493 has begun.
+ INFO sim_cli::events: Slot 1494 has begun.
+ INFO sim_cli::events: Slot 1495 has begun.
+ INFO sim_cli::events: Slot 1496 has begun.
+ INFO sim_cli::events: Slot 1497 has begun.
+ INFO sim_cli::events: Slot 1498 has begun.
+ INFO sim_cli::events: Slot 1499 has begun.
+ INFO praos: sim_cli::events: 115200 transactions(s) were generated in total.
+ INFO praos: sim_cli::events: 66 naive praos block(s) were published.
+ INFO praos: sim_cli::events: 1434 slot(s) had no naive praos blocks.
+ INFO praos: sim_cli::events: 99098 transaction(s) (148.65 MB) finalized in a naive praos block.
+ INFO praos: sim_cli::events: 16102 transaction(s) (24.15 MB) did not reach a naive praos block.
+ INFO praos: sim_cli::events: Pool 0 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 14 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 25 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 58 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 147 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 169 published 2 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 191 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 236 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 258 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 324 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 336 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 369 published 0 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 369 failed to publish 1 naive praos block(s) due to slot battles.
+ INFO praos: sim_cli::events: Pool 372 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 402 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 702 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 735 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 780 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 791 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 824 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 968 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 1035 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 1068 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 1247 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 1358 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 1524 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 1558 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 1875 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 1877 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 1886 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 1899 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 1904 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 1906 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 1933 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 1940 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 1945 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 1987 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 1997 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 2000 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 2016 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 2022 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 2024 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 2031 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 2066 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 2082 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 2083 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 2110 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 2135 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 2142 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 2153 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 2155 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 2173 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 2204 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 2208 published 2 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 2234 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 2242 published 2 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 2256 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 2364 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 2386 published 2 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 2408 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 2508 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 2530 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 2608 published 1 naive praos block(s)
+ INFO praos: sim_cli::events: Pool 2674 published 1 naive praos block(s)
+ INFO leios: sim_cli::events: Final protocol stats:
+  The average age of the pending transactions is 539.216s (stddev 459.508).
+  64 EB(s) were generated; on average there were 0.043 EB(s) per slot.
+  Each EB contained an average of 6366.859 transaction(s) (stddev 2569.706). 0 EB(s) were empty.
+  41 out of 64 EBs expired before an EB from their stage reached an RB.
+  102620 out of 115200 transaction(s) were included in at least one EB.
+  1084953789663 total votes were generated.
+  Each stake pool produced an average of 404079623.711 vote(s) (stddev 922925291.167).
+  Each EB received an average of 16952402963.484 vote(s) (stddev 5936704607.027).
+  There were 46625 bundle(s) of votes. Each bundle contained 23269786.373 vote(s) (stddev 24005357.956).
+  1800 vote(s) were not generated due to validation failures:
+    WrongEB: 1800
+  22 out of 64 EB(s) did not reach the vote threshold (12690128428).
+  17 L1 block(s) had a Leios endorsement.
+  96560 tx(s) (144.84 MB) were referenced by a Leios endorsement.

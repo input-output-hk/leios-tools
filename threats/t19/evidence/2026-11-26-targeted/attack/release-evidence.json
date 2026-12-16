@@ -1,0 +1,16 @@
+{
+  "arm": "attack",
+  "V_txid": "ab9ac86690ecf1f19681a4e97ffaf27489eeb8c8f0da62121e50b738c9422ef0",
+  "target_EB_slot": 320,
+  "target_RB_slot": 371,
+  "EB_hash": "d5382424b0a679bf6a1c30a09b6631a6ad88278b1ef67aedab66d76974ea8924",
+  "EB_tx_count": 8,
+  "EB_observed_at": "2026-11-26T08:52:42.670021+00:00",
+  "parent_hash": "fb1d77740be0b8f1cc2fc2cc1138c332632999bcc3c6afaccaffd9d148f85e4d",
+  "certified_candidate_at": "2026-11-26T08:52:56.155976+00:00",
+  "V_unapplied_before_release": true,
+  "flood_stopped_at": "2026-11-26T08:52:56.156480+00:00",
+  "release_at": "2026-11-26T08:52:56.169448+00:00",
+  "release_http": 200,
+  "release_response": ""
+}

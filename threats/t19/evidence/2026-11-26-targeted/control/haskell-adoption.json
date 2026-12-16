@@ -1,0 +1,14 @@
+{
+  "node1": {
+    "tip_hash": "150fbb5eafb8f691553b1c44b1e418d46ff2aeb2d2cbc09de888aa3bdfb58277",
+    "raw_log_line": "{\"at\":\"2026-11-26T09:19:36.007702Z\",\"ns\":\"ChainDB.AddBlockEvent.AddedToCurrentChain\",\"data\":{\"kind\":\"AddedToCurrentChain\",\"newSuffixSelectView\":{\"blockNo\":32,\"issueNo\":0,\"issuerHash\":\"eb8865c72876f93e07d3db55c14c03a542afa1ab8ad83065723a3204\",\"kind\":\"PraosTiebreakerView\",\"slotNo\":662,\"tieBreakVRF\":\"fcaa627c91b7e7c9413962e35043457194424b4ee4e2a9d917424a0f7db4771b7924acb105e4f9ea4695591d16be0b1393604d174ca54683fe95bae9c57a31d0\",\"weightBoost\":0},\"newtip\":\"150fbb5eafb8f691553b1c44b1e418d46ff2aeb2d2cbc09de888aa3bdfb58277@662\"},\"sev\":\"Notice\",\"thread\":\"32\",\"host\":\"xs-MacBook-Pro\"}"
+  },
+  "node2": {
+    "tip_hash": "150fbb5eafb8f691553b1c44b1e418d46ff2aeb2d2cbc09de888aa3bdfb58277",
+    "raw_log_line": "{\"at\":\"2026-11-26T09:19:36.012611Z\",\"ns\":\"ChainDB.AddBlockEvent.AddedToCurrentChain\",\"data\":{\"kind\":\"AddedToCurrentChain\",\"newSuffixSelectView\":{\"blockNo\":32,\"issueNo\":0,\"issuerHash\":\"eb8865c72876f93e07d3db55c14c03a542afa1ab8ad83065723a3204\",\"kind\":\"PraosTiebreakerView\",\"slotNo\":662,\"tieBreakVRF\":\"fcaa627c91b7e7c9413962e35043457194424b4ee4e2a9d917424a0f7db4771b7924acb105e4f9ea4695591d16be0b1393604d174ca54683fe95bae9c57a31d0\",\"weightBoost\":0},\"newtip\":\"150fbb5eafb8f691553b1c44b1e418d46ff2aeb2d2cbc09de888aa3bdfb58277@662\"},\"sev\":\"Notice\",\"thread\":\"32\",\"host\":\"xs-MacBook-Pro\"}"
+  },
+  "node3": {
+    "tip_hash": "150fbb5eafb8f691553b1c44b1e418d46ff2aeb2d2cbc09de888aa3bdfb58277",
+    "raw_log_line": "{\"at\":\"2026-11-26T09:19:36.012612Z\",\"ns\":\"ChainDB.AddBlockEvent.AddedToCurrentChain\",\"data\":{\"kind\":\"AddedToCurrentChain\",\"newSuffixSelectView\":{\"blockNo\":32,\"issueNo\":0,\"issuerHash\":\"eb8865c72876f93e07d3db55c14c03a542afa1ab8ad83065723a3204\",\"kind\":\"PraosTiebreakerView\",\"slotNo\":662,\"tieBreakVRF\":\"fcaa627c91b7e7c9413962e35043457194424b4ee4e2a9d917424a0f7db4771b7924acb105e4f9ea4695591d16be0b1393604d174ca54683fe95bae9c57a31d0\",\"weightBoost\":0},\"newtip\":\"150fbb5eafb8f691553b1c44b1e418d46ff2aeb2d2cbc09de888aa3bdfb58277@662\"},\"sev\":\"Notice\",\"thread\":\"32\",\"host\":\"xs-MacBook-Pro\"}"
+  }
+}

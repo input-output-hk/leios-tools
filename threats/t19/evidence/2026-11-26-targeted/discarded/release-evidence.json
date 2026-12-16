@@ -1,0 +1,16 @@
+{
+  "arm": "baseline",
+  "V_txid": "4fc51527936ddddcdcec3af2098565c2f2cca77a8cebe04009a71a9a1a42116e",
+  "target_EB_slot": 582,
+  "target_RB_slot": 603,
+  "EB_hash": "dbe37c198d775c26ef51ec2fd9b8302a624f24321f4d1956c1631b73ac89cc58",
+  "EB_tx_count": 75,
+  "EB_observed_at": "2026-11-26T09:06:33.817726+00:00",
+  "parent_hash": "1e6071f62cd0fbf585ea57b9969919ba37ca09efaac295ebfaaac72e3a03345e",
+  "certified_candidate_at": "2026-11-26T09:06:47.293871+00:00",
+  "V_unapplied_before_release": true,
+  "flood_stopped_at": "2026-11-26T09:06:47.294862+00:00",
+  "release_at": "2026-11-26T09:06:47.308057+00:00",
+  "release_http": 200,
+  "release_response": ""
+}

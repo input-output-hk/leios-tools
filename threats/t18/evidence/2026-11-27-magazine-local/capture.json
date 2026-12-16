@@ -1,0 +1,45 @@
+{
+  "attempts": 21,
+  "block_scan": {
+    "byte_limit": 134217728,
+    "bytes_scanned": 21491,
+    "file_limit": 8,
+    "files": [
+      "db/volatile/blocks-0.dat",
+      "db/immutable/00000.chunk"
+    ]
+  },
+  "captured_at_utc": "2026-11-27T10:58:13.191704+00:00",
+  "collected_verdict": "PASS",
+  "inputs": {
+    "A.mag": {
+      "path": "/private/tmp/t18-magazine-acceptance-retry2-20261127/attempt2/A.mag",
+      "sha256": "8038aaf02665f43f796bd83842379452f519f75b787d0611b875d281702469bf"
+    },
+    "V.mag": {
+      "path": "/private/tmp/t18-magazine-acceptance-retry2-20261127/attempt2/V.mag",
+      "sha256": "0490e14cf918c56a4fad1071a0344609a2c0a584fe9a7d46ceaa47edd11f3342"
+    },
+    "insertion.json": {
+      "path": "/private/tmp/t18-magazine-acceptance-retry2-20261127/attempt2/producer/insertion.json",
+      "sha256": "d0fcddb81485b7b684229bbf16807b34396e7185885bb2e5eddb7359a40a2b9e"
+    }
+  },
+  "log_scan": {
+    "log_bytes": 8068629,
+    "tail_limit_bytes": 16777216,
+    "tail_offset": 0
+  },
+  "min_confirmations": 1,
+  "observer_node": "/private/tmp/t18-magazine-acceptance-retry2-20261127/devnet/node1",
+  "transactions": {
+    "A": {
+      "ledger_id": "0b894f1f3e52716a878319e57fb984a2b01b24e8a89af4ad5898514f760aecbf",
+      "wire_id": "bd4526573dcc419a2f54899f706f5e3c3fd6da6a67bd3e1cd70cf4d471170542"
+    },
+    "V": {
+      "ledger_id": "2a319176ae6e8e007e3d5d90c31642befb7353090bac5f70dcca11e8cbfdbd7d",
+      "wire_id": "5d0223e70039be9f702e5921df883bd4c1a3b6bc89e2f188e196005cfff6a3af"
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "node1": {
+    "snapshot": {
+      "tip_hash": "150fbb5eafb8f691553b1c44b1e418d46ff2aeb2d2cbc09de888aa3bdfb58277",
+      "tip_block": 32,
+      "complete_history": true,
+      "incomplete_append": false,
+      "tip_snapshot_lag": false
+    },
+    "positions": {
+      "V": {
+        "block_no": 12,
+        "slot": 365,
+        "block_hash": "02ee4ccfe719e6af6d3e076a0259cffa6a63479e0fd7f682c1fef4aec4cedf9f",
+        "parent_hash": "f0f90b931927e816444389c49b452b66f6a58a8cd2c933d01c9d013c094ee941",
+        "stage": "certified_EB",
+        "index": 7,
+        "EB_hash": "3c8422e095b84c5383379c9d7507041d28486ffba51432dea23c67750aa4548f"
+      },
+      "A": {
+        "block_no": 22,
+        "slot": 538,
+        "block_hash": "3836d0022e4e3dc8cd7ef6f1fde3e321b96b7c79ff2194c007b773e45693678f",
+        "parent_hash": "34ee9071766f9b77e123c24853d7d6df84ccb83b514f2e47539ad441a3a9d8d3",
+        "stage": "inline",
+        "index": 0
+      }
+    }
+  },
+  "node2": {
+    "snapshot": {
+      "tip_hash": "150fbb5eafb8f691553b1c44b1e418d46ff2aeb2d2cbc09de888aa3bdfb58277",
+      "tip_block": 32,
+      "complete_history": true,
+      "incomplete_append": false,
+      "tip_snapshot_lag": false
+    },
+    "positions": {
+      "V": {
+        "block_no": 12,
+        "slot": 365,
+        "block_hash": "02ee4ccfe719e6af6d3e076a0259cffa6a63479e0fd7f682c1fef4aec4cedf9f",
+        "parent_hash": "f0f90b931927e816444389c49b452b66f6a58a8cd2c933d01c9d013c094ee941",
+        "stage": "certified_EB",
+        "index": 7,
+        "EB_hash": "3c8422e095b84c5383379c9d7507041d28486ffba51432dea23c67750aa4548f"
+      },
+      "A": {
+        "block_no": 22,
+        "slot": 538,
+        "block_hash": "3836d0022e4e3dc8cd7ef6f1fde3e321b96b7c79ff2194c007b773e45693678f",
+        "parent_hash": "34ee9071766f9b77e123c24853d7d6df84ccb83b514f2e47539ad441a3a9d8d3",
+        "stage": "inline",
+        "index": 0
+      }
+    }
+  },
+  "node3": {
+    "snapshot": {
+      "tip_hash": "150fbb5eafb8f691553b1c44b1e418d46ff2aeb2d2cbc09de888aa3bdfb58277",
+      "tip_block": 32,
+      "complete_history": true,
+      "incomplete_append": false,
+      "tip_snapshot_lag": false
+    },
+    "positions": {
+      "V": {
+        "block_no": 12,
+        "slot": 365,
+        "block_hash": "02ee4ccfe719e6af6d3e076a0259cffa6a63479e0fd7f682c1fef4aec4cedf9f",
+        "parent_hash": "f0f90b931927e816444389c49b452b66f6a58a8cd2c933d01c9d013c094ee941",
+        "stage": "certified_EB",
+        "index": 7,
+        "EB_hash": "3c8422e095b84c5383379c9d7507041d28486ffba51432dea23c67750aa4548f"
+      },
+      "A": {
+        "block_no": 22,
+        "slot": 538,
+        "block_hash": "3836d0022e4e3dc8cd7ef6f1fde3e321b96b7c79ff2194c007b773e45693678f",
+        "parent_hash": "34ee9071766f9b77e123c24853d7d6df84ccb83b514f2e47539ad441a3a9d8d3",
+        "stage": "inline",
+        "index": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "target_slot": 566,
+  "submitted_at": "2026-11-26T09:06:17.094026+00:00",
+  "V_txid": "4fc51527936ddddcdcec3af2098565c2f2cca77a8cebe04009a71a9a1a42116e",
+  "tip_before": {
+    "block": 19,
+    "epoch": 0,
+    "era": "Dijkstra",
+    "hash": "4797e4cc152085fe469e0dd3d65184082a48b6fde3fd6f07e0187059dcc9b544",
+    "slot": 563,
+    "slotInEpoch": 563,
+    "slotsToEpochEnd": 3037,
+    "syncProgress": "100.00"
+  },
+  "mempool_before": {
+    "capacityInBytes": 25049024,
+    "numberOfTxs": 81,
+    "sizeInBytes": 982534,
+    "slot": 564
+  },
+  "submit_exit": 0,
+  "submit_stdout": "{\"txhash\":\"4fc51527936ddddcdcec3af2098565c2f2cca77a8cebe04009a71a9a1a42116e\"}\n",
+  "submit_stderr": "Transaction successfully submitted. Transaction hash is:\n"
+}

@@ -1,0 +1,116 @@
+{
+  "node1": {
+    "snapshot": {
+      "tip_hash": "4a52e8f136a18ac54610aa1a0bc4982ba03e5742fe837a8139b3283b5a31ea86",
+      "tip_block": 25,
+      "complete_history": true,
+      "incomplete_append": false,
+      "tip_snapshot_lag": false
+    },
+    "target": {
+      "block_no": 13,
+      "slot": 371,
+      "hash": "547e3a8691c72e6df0f026abd124890b1e963bca4c426cedcf455d829f4ea9ca",
+      "parent_hash": "fb1d77740be0b8f1cc2fc2cc1138c332632999bcc3c6afaccaffd9d148f85e4d",
+      "certificate_present": false,
+      "certificate_bytes": 0,
+      "parent_announcement": "d5382424b0a679bf6a1c30a09b6631a6ad88278b1ef67aedab66d76974ea8924"
+    },
+    "occurrences": {
+      "A": [
+        {
+          "block_no": 13,
+          "slot": 371,
+          "hash": "547e3a8691c72e6df0f026abd124890b1e963bca4c426cedcf455d829f4ea9ca",
+          "stage": "inline",
+          "index": 0
+        }
+      ],
+      "V": [
+        {
+          "block_no": 14,
+          "slot": 374,
+          "hash": "6b8893ed5858b8b9562616634974b139e8f19e5d8d0c8b3ce50eb7bd0cbd0692",
+          "stage": "inline",
+          "index": 7
+        }
+      ]
+    }
+  },
+  "node2": {
+    "snapshot": {
+      "tip_hash": "4a52e8f136a18ac54610aa1a0bc4982ba03e5742fe837a8139b3283b5a31ea86",
+      "tip_block": 25,
+      "complete_history": true,
+      "incomplete_append": false,
+      "tip_snapshot_lag": false
+    },
+    "target": {
+      "block_no": 13,
+      "slot": 371,
+      "hash": "547e3a8691c72e6df0f026abd124890b1e963bca4c426cedcf455d829f4ea9ca",
+      "parent_hash": "fb1d77740be0b8f1cc2fc2cc1138c332632999bcc3c6afaccaffd9d148f85e4d",
+      "certificate_present": false,
+      "certificate_bytes": 0,
+      "parent_announcement": "d5382424b0a679bf6a1c30a09b6631a6ad88278b1ef67aedab66d76974ea8924"
+    },
+    "occurrences": {
+      "A": [
+        {
+          "block_no": 13,
+          "slot": 371,
+          "hash": "547e3a8691c72e6df0f026abd124890b1e963bca4c426cedcf455d829f4ea9ca",
+          "stage": "inline",
+          "index": 0
+        }
+      ],
+      "V": [
+        {
+          "block_no": 14,
+          "slot": 374,
+          "hash": "6b8893ed5858b8b9562616634974b139e8f19e5d8d0c8b3ce50eb7bd0cbd0692",
+          "stage": "inline",
+          "index": 7
+        }
+      ]
+    }
+  },
+  "node3": {
+    "snapshot": {
+      "tip_hash": "4a52e8f136a18ac54610aa1a0bc4982ba03e5742fe837a8139b3283b5a31ea86",
+      "tip_block": 25,
+      "complete_history": true,
+      "incomplete_append": false,
+      "tip_snapshot_lag": false
+    },
+    "target": {
+      "block_no": 13,
+      "slot": 371,
+      "hash": "547e3a8691c72e6df0f026abd124890b1e963bca4c426cedcf455d829f4ea9ca",
+      "parent_hash": "fb1d77740be0b8f1cc2fc2cc1138c332632999bcc3c6afaccaffd9d148f85e4d",
+      "certificate_present": false,
+      "certificate_bytes": 0,
+      "parent_announcement": "d5382424b0a679bf6a1c30a09b6631a6ad88278b1ef67aedab66d76974ea8924"
+    },
+    "occurrences": {
+      "A": [
+        {
+          "block_no": 13,
+          "slot": 371,
+          "hash": "547e3a8691c72e6df0f026abd124890b1e963bca4c426cedcf455d829f4ea9ca",
+          "stage": "inline",
+          "index": 0
+        }
+      ],
+      "V": [
+        {
+          "block_no": 14,
+          "slot": 374,
+          "hash": "6b8893ed5858b8b9562616634974b139e8f19e5d8d0c8b3ce50eb7bd0cbd0692",
+          "stage": "inline",
+          "index": 7
+        }
+      ]
+    }
+  }
+}

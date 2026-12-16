@@ -1,0 +1,24 @@
+{
+  "platform": "Darwin-25.2.0-arm64-arm-64bit-Mach-O",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+  "repositories": {
+    "private": {
+      "commit": "63a8c9f2a8b208f168c141ae3163ac2390ccbb5c",
+      "branch": "main"
+    },
+    "public": {
+      "commit": "8ffd9861ddfe619719e694f98ff23748e75270d8",
+      "branch": "kp/issue-116-leios-notify-ordering"
+    },
+    "threat_model": {
+      "commit": "18249e72f76b576281f42439855cbb062a682546",
+      "branch": "kp/align-and-fix-MEV-threats"
+    },
+    "haskell_consensus": {
+      "commit": "4282e730e19f00ecf4d1d4f7ba44ddc2c83d4af6",
+      "branch": "leios-prototype"
+    }
+  },
+  "scope": "Offline existing unit tests; no live network or devnet"
+}

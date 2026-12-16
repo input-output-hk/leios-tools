@@ -1,0 +1,90 @@
+# net-rs 4th node on the proto-devnet.
+#   NETRS_FORGE=0 -> observer (stake 0, no keys)
+#   NETRS_FORGE=1 -> 4th staking pool (stake per HASKELL_POOL_LOVELACE/
+#                    NETRS_POOL_LOVELACE, default 80/20), forges RBs + votes on EBs
+node_id = "netrs"
+seed = 164
+network_magic = 164
+slot_duration_ms = 1000
+genesis_time_unix = 1795682842
+genesis_path = "/Users/x/Documents/Codex/2026-11-26/what/work/t19a/devnet/genesis/shelley-genesis.json"
+leios_enabled = true
+scheduler = "priority-wfq"
+security_param_k = 40
+sync_method = "tip"
+listen_address = "127.0.0.1:4010"
+# The telemetry aggregator net-cluster runs (net-ui reads it). REQUIRED since
+# leios-tools/net-rs #74: net-cluster's spawn path refuses to launch a node
+# whose NodeConfig has no aggregator_addr ("No aggregator address in config").
+# Every shipped base config (leios-dev.toml, mainnet.toml, ...) sets it; this
+# generated one must too. Matches AGGREGATOR_PORT / cluster.toml aggregator_addr.
+aggregator_addr = "127.0.0.1:9100"
+# Come up (listen + sync) alongside the Haskell nodes so their first dial to us
+# succeeds instead of hitting connection-refused and backing off for the whole
+# join window — but hold our own forging until the chain climbs past the genesis
+# fork window. Replaces the old external "wait for block N before launching net-
+# cluster" gate; see NodeConfig.forge_start_at_block.
+forge_start_at_block = 10
+
+[production]
+# Normal devnet traffic must include inline transactions and endorser blocks.
+honest_mode = "all-blocks"
+leios_delta_hdr_slots = 1
+leios_vote_window_slots = 4
+# Certification boundary matches w43 Haskell (inclusive).
+leios_diffuse_window_slots = 7
+stake = 18000000000000
+total_stake = 18000000000000
+# Normal valid peer traffic fills ranking blocks, then overflows into EBs.
+# Leave space below the protocol's 90112-byte body limit for certificates and
+# framing. The focused EB landing test explicitly overrides this to zero.
+rb_body_max_bytes = 65536
+# Self-cert gate (NETRS_CERTIFY_OWN_EBS, default 1=true): when false, net-rs
+# never certifies an EB it announced itself — a Haskell RB must carry the cert.
+# Certs net-rs attaches for Haskell EBs are unaffected.
+certify_own_ebs = false
+stake_registry = [
+  { node_id = "eaffce36a363947c36a687dc356383696d1d78b60dfbd39be60d626d", stake = 18000000000000 },
+]
+[production.committee_selection]
+type = "StakeCentile"
+top_centile_of_stake = 0.99
+
+[transactions]
+tx_rate = 0
+tx_source = "/Users/x/Documents/Codex/2026-11-26/what/work/t19a/fixtures/A.mag"
+provide_txs = false
+mempool_capacity = 1
+# Honest default: net-rs generates no txs of its own (tx_rate 0) and fills its
+# EBs from the flood txs that diffuse in over TxSubmission. The adversarial EB
+# path is env-gated and OFF by default:
+#   NETRS_TX_SOURCE=<magazine>  replay a pre-built magazine into net-rs's mempool
+#                               (see threats/tx-injection/tools/magazine.py). With
+#                               a GARBAGE magazine these are ledger-invalid txs
+#                               that overflow into net-rs's own EB — testing
+#                               whether the Haskell committee certifies an EB it
+#                               never tx-validated.
+#   NETRS_TX_RATE=<txs/sec>     injection rate for the magazine (default 8).
+#   NETRS_PROVIDE_TXS=0         do NOT offer these txs over TxSubmission, so the
+#                               invalid txs reach the chain ONLY inside the
+#                               certified EB (honest TxSubmission would reject
+#                               them at the Haskell node). Default 0 when a
+#                               tx_source is set, else 1.
+
+[telemetry]
+stats_interval_secs = 5
+[[telemetry.stats_sinks]]
+type = "log"
+
+[chain_data]
+source = "static"
+epoch = 0
+epoch_nonce = "1dd4d9f35caef7ea4221ca93cd27018a1f18d5dd33367f3d387c1fa858105a87"
+
+[keys]
+pool_id = "eaffce36a363947c36a687dc356383696d1d78b60dfbd39be60d626d"
+vrf_skey_path  = "/Users/x/Documents/Codex/2026-11-26/what/work/t19a/devnet/netrs-keys/vrf.skey"
+kes_skey_path  = "/Users/x/Documents/Codex/2026-11-26/what/work/t19a/devnet/netrs-keys/kes.skey"
+op_cert_path   = "/Users/x/Documents/Codex/2026-11-26/what/work/t19a/devnet/netrs-keys/opcert.cert"
+cold_vkey_path = "/Users/x/Documents/Codex/2026-11-26/what/work/t19a/devnet/netrs-keys/cold.vkey"
+bls_skey_path  = "/Users/x/Documents/Codex/2026-11-26/what/work/t19a/devnet/netrs-keys/bls.skey"

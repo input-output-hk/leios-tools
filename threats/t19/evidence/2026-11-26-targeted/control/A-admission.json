@@ -1,0 +1,8 @@
+{
+  "A_txid": "36406a394a9507041649865e0801151399769c098610cce341a09070d49f74cb",
+  "A_mag": "/Users/x/Documents/Codex/2026-11-26/what/work/t19c/fixtures/A-clean.mag",
+  "generated_line": "2026-11-26T09:14:23.394260Z  INFO net_node::mempool: generated transaction node_id=node-0 tx_count=1 size=290 slot=349",
+  "cursor_bytes": 293,
+  "magazine_bytes": 293,
+  "before_target_RB_slot": 365
+}

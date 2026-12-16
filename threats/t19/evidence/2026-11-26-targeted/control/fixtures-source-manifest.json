@@ -1,0 +1,15 @@
+{
+  "V": {
+    "txid": "bfa031e379316cfa09511417157daf65ceecf8720b2e51da66d95fde6d934e88",
+    "input": "1460b074939603e4cd0daec2f6daf129a144d993e97272447978c0049de58ab8#0",
+    "address": "addr_test1qpmfk5d5ln3k0dhrmny474e5uj25eu09eznsa3r6rmdjt2lcnq8czdrz8vren2khvctywj54wnh5v94ze9zaf65whu3srzjtgx",
+    "signed": "/Users/x/Documents/Codex/2026-11-26/what/work/t19c/fixtures/V.signed"
+  },
+  "A": {
+    "txid": "36406a394a9507041649865e0801151399769c098610cce341a09070d49f74cb",
+    "input": "88d828758bb8852e13dc69a3c185e0090b81a0100a73ee3e757118c0c322a731#0",
+    "address": "addr_test1qrawj7utwwlttfsat8d5xpmmtus2usyf4nnq77wxljlxgjamggdk25wqz97a9sg2l0xaum6uwgkue72vgdzkvrjm3ngsr7876v",
+    "signed": "/Users/x/Documents/Codex/2026-11-26/what/work/t19c/fixtures/A.signed"
+  },
+  "A_mag": "/Users/x/Documents/Codex/2026-11-26/what/work/t19c/fixtures/A-clean.mag"
+}

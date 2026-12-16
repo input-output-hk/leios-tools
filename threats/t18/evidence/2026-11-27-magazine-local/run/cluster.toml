@@ -1,0 +1,34 @@
+base_config = "/private/tmp/t18-magazine-acceptance-retry2-20261127/attempt2/forger.toml"
+behaviour_tree = "/private/tmp/t18-magazine-acceptance-retry2-20261127/attempt2/t18-run.toml"
+base_port = 4510
+seed = 164
+aggregator_addr = "127.0.0.1:9500"
+stats_interval_secs = 5
+
+[topology_random]
+num_nodes = 1
+degree = 0
+[[external_nodes]]
+id = "hs-node1"
+address = "127.0.0.1:4501"
+pool_id = "eb8865c72876f93e07d3db55c14c03a542afa1ab8ad83065723a3204"
+stake = 24000000000000
+[external_nodes.connect]
+kind = "all"
+[[external_nodes]]
+id = "hs-node2"
+address = "127.0.0.1:4502"
+pool_id = "169ff24fd5db8ccf3b2a97dfeb583fd1c5fcefba2389ce3a1a48ae82"
+stake = 24000000000000
+[external_nodes.connect]
+kind = "all"
+[[external_nodes]]
+id = "hs-node3"
+address = "127.0.0.1:4503"
+pool_id = "901059533982d22aab41d27686024dc0f0d156cfa32b409578b54087"
+stake = 24000000000000
+[external_nodes.connect]
+kind = "all"
+
+[behaviour_selection]
+kind = "all"

@@ -1,0 +1,31 @@
+[run]
+name = "t18"
+seed = 0
+root = "t18"
+
+[env]
+start_slot = 446
+end_slot = 446
+
+[behaviours.t18]
+type = "Selector"
+children = ["t18.0", "t18.1"]
+
+[behaviours."t18.0"]
+type = "Sequence"
+children = ["t18.0.0", "t18.0.1", "t18.0.2"]
+
+[behaviours."t18.0.0"]
+type = "Condition"
+expression = "cardano.current_slot >= env.start_slot"
+
+[behaviours."t18.0.1"]
+type = "Condition"
+expression = "cardano.current_slot <= env.end_slot"
+
+[behaviours."t18.0.2"]
+type = "Action"
+spec = { kind = "insert-eb-transaction-before", insert_mag = "/private/tmp/t18-magazine-acceptance-retry2-20261127/attempt2/A.mag", target_mag = "/private/tmp/t18-magazine-acceptance-retry2-20261127/attempt2/V.mag", evidence_dir = "/private/tmp/t18-magazine-acceptance-retry2-20261127/attempt2/producer" }
+
+[behaviours."t18.1"]
+type = "HonestAction"

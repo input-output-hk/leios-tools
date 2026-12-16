@@ -1,0 +1,19 @@
+{
+  "after_wire_ids": [
+    "bd4526573dcc419a2f54899f706f5e3c3fd6da6a67bd3e1cd70cf4d471170542",
+    "5d0223e70039be9f702e5921df883bd4c1a3b6bc89e2f188e196005cfff6a3af"
+  ],
+  "announcing_rb_hash": "04abc5092548b55f80ce92b133916b2c6572eccda492bc8308aaceb098cda6d0",
+  "before_wire_ids": [
+    "5d0223e70039be9f702e5921df883bd4c1a3b6bc89e2f188e196005cfff6a3af"
+  ],
+  "candidate_body_bytes": 300,
+  "constructed_body_bytes": 600,
+  "eb_hash": "b56c92bc8d5d81b40475ea537e40844263c3ae3e75d4b19ce9ba8177c8385e2d",
+  "evidence_stage": "local_block_construction",
+  "inserted_wire_id": "bd4526573dcc419a2f54899f706f5e3c3fd6da6a67bd3e1cd70cf4d471170542",
+  "parent_rb_hash": "33c54c878207556846aaf179132425b3ef06f4e51ccdf75dbed5d2fa52b99297",
+  "schema_version": 2,
+  "slot": 446,
+  "target_wire_id": "5d0223e70039be9f702e5921df883bd4c1a3b6bc89e2f188e196005cfff6a3af"
+}

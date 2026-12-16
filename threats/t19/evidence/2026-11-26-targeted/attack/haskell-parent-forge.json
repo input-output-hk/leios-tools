@@ -1,0 +1,4 @@
+{
+  "node": "node2",
+  "raw_log_line": "{\"at\":\"2026-11-26T08:52:42.003344Z\",\"ns\":\"Forge.Loop.ForgedBlock\",\"data\":{\"block\":\"fb1d77740be0b8f1cc2fc2cc1138c332632999bcc3c6afaccaffd9d148f85e4d\",\"blockNo\":12,\"blockPrev\":\"891585360fa7581f5b9eecc1b20148d53c3968729af66ebd2b8295f9fd3236c5\",\"kind\":\"TraceForgedBlock\",\"slot\":320},\"sev\":\"Info\",\"thread\":\"70\",\"host\":\"xs-MacBook-Pro\"}"
+}

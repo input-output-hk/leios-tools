@@ -1,0 +1,72 @@
+{
+  "announcing": {
+    "event": {
+      "at": "2026-11-27T10:58:19.024107Z",
+      "data": {
+        "kind": "AddedToCurrentChain",
+        "newSuffixSelectView": {
+          "blockNo": 20,
+          "issueNo": 0,
+          "issuerHash": "eaffce36a363947c36a687dc356383696d1d78b60dfbd39be60d626d",
+          "kind": "PraosTiebreakerView",
+          "slotNo": 446,
+          "tieBreakVRF": "ff076d8418accab2ba109a469ae2cda4a367eed5ef8caee83bac2e6e7c0ee3d72b2efa5dbd878de69b2a0a0f56091bfb2a66da4394c8124f9fc82400019869b2",
+          "weightBoost": 0
+        },
+        "newtip": "04abc5092548b55f80ce92b133916b2c6572eccda492bc8308aaceb098cda6d0@446"
+      },
+      "host": "xs-MacBook-Pro",
+      "ns": "ChainDB.AddBlockEvent.AddedToCurrentChain",
+      "sev": "Notice",
+      "thread": "32"
+    },
+    "ordinal": 28014
+  },
+  "child": {
+    "event": {
+      "at": "2026-11-27T10:58:40.015401Z",
+      "data": {
+        "kind": "AddedToCurrentChain",
+        "newSuffixSelectView": {
+          "blockNo": 21,
+          "issueNo": 0,
+          "issuerHash": "901059533982d22aab41d27686024dc0f0d156cfa32b409578b54087",
+          "kind": "PraosTiebreakerView",
+          "slotNo": 467,
+          "tieBreakVRF": "7d2b2cb35cdb3e265541a8f9f4c91d9e9dc99758c8f1c1b6071394932a5a55000ce0f070c76d79470379c329ff2e70d4276f70b6e56c029a0be234f1f6b87fa1",
+          "weightBoost": 0
+        },
+        "newtip": "e830911aaa06afe1528f44a8ca5e8b41bc37e1b4e7e3ee2ea3fdcb948c90de64@467"
+      },
+      "host": "xs-MacBook-Pro",
+      "ns": "ChainDB.AddBlockEvent.AddedToCurrentChain",
+      "sev": "Notice",
+      "thread": "32"
+    },
+    "ordinal": 29042
+  },
+  "latest": {
+    "event": {
+      "at": "2026-11-27T10:58:52.013944Z",
+      "data": {
+        "kind": "AddedToCurrentChain",
+        "newSuffixSelectView": {
+          "blockNo": 22,
+          "issueNo": 0,
+          "issuerHash": "169ff24fd5db8ccf3b2a97dfeb583fd1c5fcefba2389ce3a1a48ae82",
+          "kind": "PraosTiebreakerView",
+          "slotNo": 479,
+          "tieBreakVRF": "456ecb39ebf871145e0e3c7e34dac3547577c06b22d04fc8b28f568012755ff8cf7d7e9e121745fc92df84c6ab236874a4ecb315678e777228943a4c44e81c39",
+          "weightBoost": 0
+        },
+        "newtip": "fe6163cb3adf1dcaa2386a28ff5e9dbcb9f74e8e682e63444340a3fa044c6cd2@479"
+      },
+      "host": "xs-MacBook-Pro",
+      "ns": "ChainDB.AddBlockEvent.AddedToCurrentChain",
+      "sev": "Notice",
+      "thread": "32"
+    },
+    "ordinal": 29593
+  },
+  "min_confirmations": 1
+}

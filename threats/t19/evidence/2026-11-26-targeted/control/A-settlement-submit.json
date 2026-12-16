@@ -1,0 +1,20 @@
+{
+  "at": "2026-11-26T09:16:36.718159+00:00",
+  "A_txid": "36406a394a9507041649865e0801151399769c098610cce341a09070d49f74cb",
+  "tip_before": {
+    "block": 21,
+    "epoch": 0,
+    "era": "Dijkstra",
+    "hash": "34ee9071766f9b77e123c24853d7d6df84ccb83b514f2e47539ad441a3a9d8d3",
+    "slot": 479,
+    "slotInEpoch": 479,
+    "slotsToEpochEnd": 3121,
+    "syncProgress": "100.00"
+  },
+  "V_already_certified_block": 365,
+  "A_unapplied_before": true,
+  "submit_exit": 0,
+  "submit_stdout": "{\"txhash\":\"36406a394a9507041649865e0801151399769c098610cce341a09070d49f74cb\"}\n",
+  "submit_stderr": "Transaction successfully submitted. Transaction hash is:\n",
+  "reason": "settle the previously admitted A after the certificate child; Piranha one-entry mempool later lost it"
+}

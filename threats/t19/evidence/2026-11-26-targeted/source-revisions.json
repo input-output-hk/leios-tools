@@ -1,0 +1,6 @@
+{
+  "private_repo_HEAD": "f7a1ebceeca262d8473ce936d68723474ac6d5b4",
+  "public_leios_tools_HEAD": "e5ad1fe6404278b38ab0c9bc759bfb3236e52332",
+  "cardano_cli_version": "cardano-cli 11.3.1.0 - darwin-aarch64 - ghc-9.6\ngit rev 65dd69d103e41a749d428ffd05de153ef7c2ab45",
+  "cardano_node_version": "cardano-node 11.2.0.164 - darwin-aarch64 - ghc-9.6\ngit rev 65dd69d103e41a749d428ffd05de153ef7c2ab45"
+}

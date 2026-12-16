@@ -1,0 +1,28 @@
+warning: constant `EB_SLOT` is never used
+   --> consensus/src/aggregation.rs:119:11
+    |
+119 |     const EB_SLOT: u64 = 10;
+    |           ^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `CURRENT_SLOT` is never used
+   --> consensus/src/aggregation.rs:123:11
+    |
+123 |     const CURRENT_SLOT: u64 = 11;
+    |           ^^^^^^^^^^^^
+
+warning: function `test_pipeline` is never used
+   --> consensus/src/aggregation.rs:125:8
+    |
+125 |     fn test_pipeline() -> PipelineConfig {
+    |        ^^^^^^^^^^^^^
+
+warning: `shared-consensus` (lib test) generated 3 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.15s
+     Running unittests src/lib.rs (/Users/x/workspace/leios-adversarial-tools-mev/net-rs/target/t19-shared/debug/deps/shared_consensus-8a40ec2e0cb9588d)
+
+running 1 test
+test behaviour::actions::cert_suppressor::tests::sets_suppress_cert ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 468 filtered out; finished in 0.00s

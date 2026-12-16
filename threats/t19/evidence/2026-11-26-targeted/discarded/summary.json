@@ -1,0 +1,22 @@
+{
+  "first_window": {
+    "target_EB_slot": 309,
+    "target_RB_slot": 326,
+    "V_txid": "bfa031e379316cfa09511417157daf65ceecf8720b2e51da66d95fde6d934e88",
+    "A_txid": "36406a394a9507041649865e0801151399769c098610cce341a09070d49f74cb",
+    "EB_hash": "6a03e0779e3ab9867e06efacf11e6700ab3ff8aee9e538b54d5b5dd080d15408",
+    "parent_hash": "f18118627e44916d528ce669a602596f1a06f09713582897a9133a2816d291f4",
+    "exclusion": "Piranha forge_start_at_block=10 gate was closed; no RB326 produced"
+  },
+  "second_window": {
+    "target_EB_slot": 582,
+    "target_RB_slot": 603,
+    "V_txid": "4fc51527936ddddcdcec3af2098565c2f2cca77a8cebe04009a71a9a1a42116e",
+    "A_txid": "817c9a9cd6f61519cb996da7bec9b95e5cc4b9b2a4d91545e380a63592e84f13",
+    "EB_hash": "dbe37c198d775c26ef51ec2fd9b8302a624f24321f4d1956c1631b73ac89cc58",
+    "parent_hash": "1e6071f62cd0fbf585ea57b9969919ba37ca09efaac295ebfaaac72e3a03345e",
+    "A_magazine_cursor_bytes": 293,
+    "A_magazine_total_bytes": 293,
+    "exclusion": "Magazine cursor was already at EOF; no A generated before certificate-bearing RB603"
+  }
+}

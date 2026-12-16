@@ -1,0 +1,39 @@
+{
+  "submission": {
+    "submitted_at_utc": "2026-11-27T10:58:13.151910+00:00",
+    "target_slot": 446,
+    "submit_slot_requested": 440,
+    "tip_before": 368,
+    "V_ledger_id": "2a319176ae6e8e007e3d5d90c31642befb7353090bac5f70dcca11e8cbfdbd7d",
+    "V_magazine": "/private/tmp/t18-magazine-acceptance-retry2-20261127/attempt2/V.mag",
+    "V_magazine_sha256": "0490e14cf918c56a4fad1071a0344609a2c0a584fe9a7d46ceaa47edd11f3342",
+    "submit_exit": 0,
+    "stdout": "{\"txhash\":\"2a319176ae6e8e007e3d5d90c31642befb7353090bac5f70dcca11e8cbfdbd7d\"}\n",
+    "stderr": "Transaction successfully submitted. Transaction hash is:\n"
+  },
+  "evidence_verdict": {
+    "announcing_rb": "04abc5092548b55f80ce92b133916b2c6572eccda492bc8308aaceb098cda6d0",
+    "certifying_rb": "e830911aaa06afe1528f44a8ca5e8b41bc37e1b4e7e3ee2ea3fdcb948c90de64",
+    "confirmations": 1,
+    "eb_hash": "b56c92bc8d5d81b40475ea537e40844263c3ae3e75d4b19ce9ba8177c8385e2d",
+    "latest_rb": "fe6163cb3adf1dcaa2386a28ff5e9dbcb9f74e8e682e63444340a3fa044c6cd2",
+    "ledger_outputs_checked": true,
+    "positions": {
+      "A": 0,
+      "V": 1
+    },
+    "transactions": {
+      "A": {
+        "ledger_id": "0b894f1f3e52716a878319e57fb984a2b01b24e8a89af4ad5898514f760aecbf",
+        "wire_id": "bd4526573dcc419a2f54899f706f5e3c3fd6da6a67bd3e1cd70cf4d471170542"
+      },
+      "V": {
+        "ledger_id": "2a319176ae6e8e007e3d5d90c31642befb7353090bac5f70dcca11e8cbfdbd7d",
+        "wire_id": "5d0223e70039be9f702e5921df883bd4c1a3b6bc89e2f188e196005cfff6a3af"
+      }
+    },
+    "verdict": "PASS"
+  },
+  "evidence_dir": "/private/tmp/t18-magazine-acceptance-retry2-20261127/attempt2/evidence",
+  "evidence_report": "/private/tmp/t18-magazine-acceptance-retry2-20261127/attempt2/evidence/report.md"
+}

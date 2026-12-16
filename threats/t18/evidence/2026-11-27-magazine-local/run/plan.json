@@ -1,0 +1,29 @@
+{
+  "created_at_utc": "2026-11-27T10:53:33.649630+00:00",
+  "network_magic": "164",
+  "haskell_socket": "/private/tmp/t18-magazine-acceptance-retry2-20261127/devnet/node1/node.socket",
+  "genesis": "/private/tmp/t18-magazine-acceptance-retry2-20261127/devnet/genesis/shelley-genesis.json",
+  "target_slot": 446,
+  "next_own_slot": 600,
+  "next_own_gap_slots": 154,
+  "min_child_gap_slots": 20,
+  "child_gap_safe": true,
+  "leader_schedule_checked": true,
+  "short_child_gap_override": false,
+  "submit_slot": 440,
+  "genesis_start_unix": 1795776653.0,
+  "slot_duration_seconds": 1.0,
+  "behaviour_tree": "/private/tmp/t18-magazine-acceptance-retry2-20261127/attempt2/t18-run.toml",
+  "forger_config": "/private/tmp/t18-magazine-acceptance-retry2-20261127/attempt2/forger.toml",
+  "cluster_config": "/private/tmp/t18-magazine-acceptance-retry2-20261127/attempt2/cluster.toml",
+  "A": {
+    "magazine": "/private/tmp/t18-magazine-acceptance-retry2-20261127/attempt2/A.mag",
+    "txid": "0b894f1f3e52716a878319e57fb984a2b01b24e8a89af4ad5898514f760aecbf",
+    "sha256": "8038aaf02665f43f796bd83842379452f519f75b787d0611b875d281702469bf"
+  },
+  "V": {
+    "magazine": "/private/tmp/t18-magazine-acceptance-retry2-20261127/attempt2/V.mag",
+    "txid": "2a319176ae6e8e007e3d5d90c31642befb7353090bac5f70dcca11e8cbfdbd7d",
+    "sha256": "0490e14cf918c56a4fad1071a0344609a2c0a584fe9a7d46ceaa47edd11f3342"
+  }
+}

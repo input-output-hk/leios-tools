@@ -1,0 +1,54 @@
+diff --git a/net-rs/net-node/src/main.rs b/net-rs/net-node/src/main.rs
+index b2c5c71..6fa5ae2 100644
+--- a/net-rs/net-node/src/main.rs
++++ b/net-rs/net-node/src/main.rs
+@@ -877,6 +877,21 @@ async fn forge_block(
+         blacklist_fork && consumers > 0,
+         config.piranha_cluster
+     );
++    // T19 evidence: assemble and check the certificate before the production
++    // decision, while the announcing parent is still our adopted tip. Emit the
++    // bytes only if a block is actually produced below; a suppression candidate
++    // on a slot we do not win is not an omission event.
++    let suppressed_cert_evidence = if may_forge && suppressed_eb_slot.is_some() {
++        consensus.certificate_for_parent().map(|certificate| {
++            let verdict = consensus
++                .verify_certificate_for_parent(&certificate)
++                .map(|verdict| format!("{verdict:?}"))
++                .unwrap_or_else(|error| format!("Error({error})"));
++            (certificate, verdict)
++        })
++    } else {
++        None
++    };
+     let produced = if !may_forge {
+         if slot % 10 == 0 {
+             info!(
+@@ -905,6 +920,27 @@ async fn forge_block(
+             )
+             .await
+     };
++    if produced.is_some() {
++        if let Some(eb_slot) = suppressed_eb_slot {
++            match suppressed_cert_evidence {
++                Some((certificate, verdict)) => info!(
++                    node_id = %node_id,
++                    rb_slot = slot,
++                    eb_slot,
++                    parent_rb_hash = %prev_hash.map(hex::encode).unwrap_or_else(|| "genesis".to_string()),
++                    certificate_hex = %hex::encode(&certificate),
++                    verification = %verdict,
++                    "T19 certificate assembled and verified before producing a certificate-suppressed RB"
++                ),
++                None => warn!(
++                    node_id = %node_id,
++                    rb_slot = slot,
++                    eb_slot,
++                    "T19 certificate unavailable before producing a certificate-suppressed RB"
++                ),
++            }
++        }
++    }
+ 
+     (produced, suppressed_eb_slot, certified_eb_slot)
+ }

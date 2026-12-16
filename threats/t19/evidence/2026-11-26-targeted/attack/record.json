@@ -1,0 +1,18 @@
+{
+  "arm": "attack",
+  "source_arm": "t19a",
+  "recorded_tip_hash": "4a52e8f136a18ac54610aa1a0bc4982ba03e5742fe837a8139b3283b5a31ea86",
+  "recorded_tip_block": 25,
+  "target_eb_slot": 320,
+  "target_eb_hash": "d5382424b0a679bf6a1c30a09b6631a6ad88278b1ef67aedab66d76974ea8924",
+  "target_rb_slot": 371,
+  "target_parent_rb_hash": "fb1d77740be0b8f1cc2fc2cc1138c332632999bcc3c6afaccaffd9d148f85e4d",
+  "V_txid": "ab9ac86690ecf1f19681a4e97ffaf27489eeb8c8f0da62121e50b738c9422ef0",
+  "A_txid": "b18673c01fd7c748d3011c0d8c89bb7b7cac57314c5f57a4c819dc7e50cee920",
+  "target_eb_tx_count": 8,
+  "V_target_eb_index": 7,
+  "canonical_block_count": 26,
+  "canonical_cbor_bytes": 536024,
+  "V_signed_sha256": "cce9c541836f74de6d3baa3780a252c8202f4be6a3ac622b78ba584cc8af5277",
+  "A_signed_sha256": "33c9b690d71132e716a82eabcd200c92ccee12accf39253368159f41d42afa72"
+}
