@@ -713,6 +713,40 @@ impl MempoolState {
         result
     }
 
+    /// Drain a FIFO prefix of eligible transactions. Preserve the ordinary
+    /// first-oversize rule and stop at the first eligible entry that won't fit.
+    pub(crate) fn drain_eligible(
+        &mut self,
+        max_bytes: usize,
+        excluded: &BTreeSet<TxId>,
+    ) -> Vec<MempoolTx> {
+        if excluded.is_empty() {
+            return self.drain_up_to(max_bytes);
+        }
+        let mut selected = Vec::new();
+        let mut bytes = 0;
+        let mut full = false;
+        self.txs.retain(|tx| {
+            if full || excluded.contains(tx.id()) {
+                return true;
+            }
+            if !selected.is_empty() && tx.size() > max_bytes.saturating_sub(bytes) {
+                full = true;
+                return true;
+            }
+            selected.push(tx.clone());
+            bytes += tx.size();
+            full = bytes >= max_bytes;
+            false
+        });
+        self.total_bytes -= bytes;
+        for tx in &selected {
+            self.tx_index.remove(tx.id());
+            self.prune_from_peer_sets(tx.id());
+        }
+        selected
+    }
+
     /// Drain everything (for EB overflow path).
     pub fn drain_all(&mut self) -> Vec<MempoolTx> {
         self.total_bytes = 0;

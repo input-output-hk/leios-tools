@@ -121,13 +121,39 @@ impl BodyPath {
         endorsement_present: bool,
         excluded: &std::collections::BTreeSet<TxId>,
     ) -> Self {
+        let empty = std::collections::BTreeSet::new();
+        Self::decide_filtered(
+            mempool,
+            rb_body_max_bytes,
+            eb_body_max_bytes,
+            leios,
+            endorsement_present,
+            if endorsement_present {
+                excluded
+            } else {
+                &empty
+            },
+        )
+    }
+
+    /// Skip ineligible entries in both paths, even without an endorsement.
+    /// The caller includes any certificate exclusions in the same set.
+    /// Skipped entries keep their positions, accounting and peer state.
+    pub fn decide_filtered(
+        mempool: &mut MempoolState,
+        rb_body_max_bytes: usize,
+        eb_body_max_bytes: usize,
+        leios: &LeiosState,
+        endorsement_present: bool,
+        excluded: &std::collections::BTreeSet<TxId>,
+    ) -> Self {
         if leios.has_endorsed_unvalidated_eb() {
             return BodyPath::default();
         }
         if mempool
             .txs
             .iter()
-            .filter(|tx| !endorsement_present || !excluded.contains(tx.id()))
+            .filter(|tx| !excluded.contains(tx.id()))
             .map(|tx| tx.size())
             .sum::<usize>()
             > rb_body_max_bytes
@@ -145,15 +171,11 @@ impl BodyPath {
             let inline = if endorsement_present || rb_body_max_bytes == 0 {
                 Vec::new()
             } else {
-                mempool.drain_up_to(rb_body_max_bytes)
+                mempool.drain_eligible(rb_body_max_bytes, excluded)
             };
             let mut manifest: Vec<TxId> = Vec::new();
             let mut bytes = 0usize;
-            for tx in mempool
-                .txs
-                .iter()
-                .filter(|tx| !endorsement_present || !excluded.contains(tx.id()))
-            {
+            for tx in mempool.txs.iter().filter(|tx| !excluded.contains(tx.id())) {
                 let next = bytes + tx.size();
                 if next > eb_body_max_bytes && !manifest.is_empty() {
                     break;
@@ -170,7 +192,7 @@ impl BodyPath {
             BodyPath::default()
         } else {
             BodyPath {
-                inline: mempool.drain_up_to(rb_body_max_bytes),
+                inline: mempool.drain_eligible(rb_body_max_bytes, excluded),
                 manifest: Vec::new(),
             }
         }
@@ -212,6 +234,36 @@ mod tests {
             .manifest
             .iter()
             .all(|id| pool.get_body_by_id(id).is_some()));
+    }
+
+    #[test]
+    fn filtered_selection_skips_holes_in_both_paths_and_preserves_fifo() {
+        let mut pool = MempoolState::new(10);
+        populate(
+            &mut pool,
+            &[(1, 200), (2, 100), (3, 100), (4, 100), (5, 100)],
+        );
+        let id = |n| TxId::new_with_array([n; 32]);
+        let excluded = std::collections::BTreeSet::from([id(1), id(3)]);
+        let selected =
+            BodyPath::decide_filtered(&mut pool, 100, 100, &empty_leios(), false, &excluded);
+        assert_eq!(selected.inline, vec![pending(2, 100)]);
+        assert_eq!(selected.manifest, vec![id(4)]);
+        assert_eq!(pool.total_bytes(), 500);
+        pool.produce_selected_eb(EbKey::new(10, [9; 32]), &selected.manifest);
+        assert_eq!(pool.total_bytes(), 400);
+        assert_eq!(
+            pool.txs
+                .iter()
+                .map(|tx| tx.id().clone())
+                .collect::<Vec<_>>(),
+            [id(1), id(3), id(5)]
+        );
+        let selected =
+            BodyPath::decide_filtered(&mut pool, 100, 100, &empty_leios(), false, &excluded);
+        assert_eq!(selected.inline, vec![pending(5, 100)]);
+        assert!(selected.manifest.is_empty());
+        assert_eq!(pool.total_bytes(), 300);
     }
 
     fn pending(id: u8, size: u32) -> MempoolTx {
