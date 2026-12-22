@@ -38,14 +38,14 @@ pub fn validate_leios_header(raw: &[u8]) -> Result<HeaderInfo, Error> {
     let issuer_vkey = fixed_bytes::<32>(&mut d)?;
     fixed_bytes::<32>(&mut d)?; // VRF verification key
     let vrf = record(&mut d, 2)?;
-    fixed_bytes::<64>(&mut d)?; // VRF output
+    let vrf_output = fixed_bytes::<64>(&mut d)?; // VRF output
     fixed_bytes::<80>(&mut d)?; // VRF proof
     finish_record(&mut d, vrf)?;
     let body_size = d.u32()?;
     let block_body_hash = fixed_bytes::<32>(&mut d)?;
     let cert = record(&mut d, 4)?;
     fixed_bytes::<32>(&mut d)?; // KES verification key
-    d.u64()?; // operational certificate sequence number
+    let opcert_issue_no = d.u64()?; // operational certificate sequence number
     d.u64()?; // KES period
     fixed_bytes::<64>(&mut d)?; // operational certificate signature
     finish_record(&mut d, cert)?;
@@ -74,6 +74,8 @@ pub fn validate_leios_header(raw: &[u8]) -> Result<HeaderInfo, Error> {
         slot,
         prev_hash,
         issuer_vkey,
+        vrf_output: Some(vrf_output),
+        opcert_issue_no: Some(opcert_issue_no),
         body_size,
         block_body_hash,
         announced_eb,
@@ -183,9 +185,50 @@ mod tests {
         assert_eq!(info.block_number, 13);
         assert_eq!(info.slot, 270);
         assert!(info.announced_eb.is_some());
+        assert!(info.vrf_output.is_some());
+        assert!(info.opcert_issue_no.is_some());
         let header: WrappedHeader = minicbor::decode(&raw).unwrap();
         assert_eq!(header.parsed, Some(info));
         assert_eq!(minicbor::to_vec(&header).unwrap(), raw);
+    }
+
+    #[test]
+    fn tie_break_fields_come_from_the_wire_header() {
+        let header = fields(&inner(&captured()));
+        let mut body = fields(&header[0]);
+        let mut vrf = fields(&body[5]);
+        vrf[0] = {
+            let mut e = minicbor::Encoder::new(Vec::new());
+            e.bytes(&[0x42; 64]).unwrap();
+            e.into_writer()
+        };
+        body[5] = array(&vrf);
+        let mut cert = fields(&body[8]);
+        cert[1] = vec![7];
+        body[8] = array(&cert);
+        let raw = wrap_header(
+            &array(&[array(&body), header[1].clone()]),
+            DIJKSTRA_HEADER_ERA,
+        );
+        let strict = validate_leios_header(&raw).unwrap();
+        assert_eq!(strict.vrf_output, Some([0x42; 64]));
+        assert_eq!(strict.opcert_issue_no, Some(7));
+        let inspected = HeaderInfo::parse(&raw).unwrap();
+        assert_eq!(inspected.vrf_output, strict.vrf_output);
+        assert_eq!(inspected.opcert_issue_no, strict.opcert_issue_no);
+    }
+
+    #[test]
+    fn malformed_vrf_output_cannot_supply_tie_break_metadata() {
+        let header = fields(&inner(&captured()));
+        let body = fields(&header[0]);
+        let mut vrf = fields(&body[5]);
+        vrf[0] = bytes(32);
+        let raw = change_body(5, array(&vrf));
+        assert!(validate_leios_header(&raw).is_err());
+        let inspected = HeaderInfo::parse(&raw).unwrap();
+        assert_eq!(inspected.vrf_output, None);
+        assert!(inspected.opcert_issue_no.is_some());
     }
 
     #[test]
