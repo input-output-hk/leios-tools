@@ -2329,6 +2329,8 @@ fn parsed_header_from_rb(rb: &LinearRankingBlock) -> ParsedHeaderInfo {
         // different headers but the same producer NodeId look like
         // the same signer to PraosState's equivocation tracker.
         issuer: (h.id.producer.to_inner() as u64).to_le_bytes().to_vec(),
+        vrf_output: None,
+        opcert_issue_no: None,
     }
 }
 

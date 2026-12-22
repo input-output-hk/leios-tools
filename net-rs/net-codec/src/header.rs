@@ -14,8 +14,8 @@ const HEADER_BODY_BASE_FIELDS: u64 = 10;
 /// Parsed fields from a Shelley+ block header.
 ///
 /// Extracted from the header_body array inside the era-tagged, #6.24-wrapped
-/// header CBOR. Fields we don't need at the network layer (VRF proofs,
-/// operational cert, protocol version, body signature) are skipped.
+/// header CBOR. VRF proof, certificate signature, protocol version and body
+/// signature remain opaque.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct HeaderInfo {
     /// Era tag (2=Shelley, 3=Allegra, 4=Mary, 5=Alonzo, 6=Babbage, 7=Conway).
@@ -28,6 +28,10 @@ pub struct HeaderInfo {
     pub prev_hash: Option<[u8; 32]>,
     /// Issuer verification key hash (32 bytes).
     pub issuer_vkey: [u8; 32],
+    /// Certified unified VRF output used by Praos fork choice, when decoded.
+    pub vrf_output: Option<[u8; 64]>,
+    /// Operational certificate sequence number, when decoded.
+    pub opcert_issue_no: Option<u64>,
     /// Block body size in bytes.
     pub body_size: u32,
     /// Hash of the block body.
@@ -100,13 +104,21 @@ impl HeaderInfo {
         let issuer_vkey = parse_hash32(&mut d)?;
         // Field 4: vrf_vkey — skip
         d.skip()?;
-        // Field 5: vrf_result — skip
+        // Field 5: VRF output and proof. Keep the old best-effort parser
+        // compatible with synthetic and historical layouts lacking this
+        // metadata; such headers cannot supply a Praos tie-break view.
+        let vrf_start = d.position();
+        let vrf_output = parse_vrf_output(&mut d).ok();
+        d.set_position(vrf_start);
         d.skip()?;
         // Field 6: body_size
         let body_size = d.u32()?;
         // Field 7: block_body_hash
         let block_body_hash = parse_hash32(&mut d)?;
-        // Field 8: operational_cert — skip
+        // Field 8: operational certificate.
+        let cert_start = d.position();
+        let opcert_issue_no = parse_opcert_issue_no(&mut d).ok();
+        d.set_position(cert_start);
         d.skip()?;
         // Field 9: protocol_version — skip
         d.skip()?;
@@ -228,12 +240,39 @@ impl HeaderInfo {
             slot,
             prev_hash,
             issuer_vkey,
+            vrf_output,
+            opcert_issue_no,
             body_size,
             block_body_hash,
             announced_eb,
             certified_eb,
         })
     }
+}
+
+fn parse_vrf_output(d: &mut Decoder<'_>) -> Result<[u8; 64], DecodeError> {
+    if d.array()? != Some(2) {
+        return Err(DecodeError::message("expected VRF output and proof pair"));
+    }
+    let output: [u8; 64] = d
+        .bytes()?
+        .try_into()
+        .map_err(|_| DecodeError::message("expected 64-byte VRF output"))?;
+    d.skip()?; // Proof is validated by the consensus protocol.
+    Ok(output)
+}
+
+fn parse_opcert_issue_no(d: &mut Decoder<'_>) -> Result<u64, DecodeError> {
+    if d.array()? != Some(4) {
+        return Err(DecodeError::message(
+            "expected four-field operational certificate",
+        ));
+    }
+    d.skip()?; // Hot KES verification key.
+    let issue_no = d.u64()?;
+    d.skip()?; // KES period.
+    d.skip()?; // Cold-key signature.
+    Ok(issue_no)
 }
 
 /// Parse a 32-byte hash from the decoder.
@@ -1124,5 +1163,7 @@ mod tests {
         assert_eq!(info.body_size, 4);
         assert_eq!(info.certified_eb, Some(false));
         assert_eq!(info.announced_eb, None);
+        assert!(info.vrf_output.is_some());
+        assert!(info.opcert_issue_no.is_some());
     }
 }

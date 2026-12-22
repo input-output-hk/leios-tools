@@ -2022,10 +2022,16 @@ mod tests {
         changed.push(0xf6); // null in place of a required structure
         changed.extend_from_slice(&inner[d.position()..]);
         let malformed = WrappedHeader::new(net_codec::wrap_header(&changed, era));
-        assert_eq!(
-            malformed.parsed, header.parsed,
-            "best-effort extraction misses this defect"
-        );
+        let parsed = malformed.parsed.as_ref().expect("basic fields still parse");
+        let original = header.parsed.as_ref().unwrap();
+        assert_eq!(parsed.block_number, original.block_number);
+        assert_eq!(parsed.slot, original.slot);
+        if field == 5 {
+            assert_eq!(parsed.vrf_output, None);
+        }
+        if field == 8 {
+            assert_eq!(parsed.opcert_issue_no, None);
+        }
         malformed
     }
 
