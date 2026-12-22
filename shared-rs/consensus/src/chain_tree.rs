@@ -16,7 +16,7 @@
 //!   re-inserting an existing hash is a no-op.
 //! - **`best_tip` accuracy**: After every [`insert()`](ChainTree::insert),
 //!   `best_tip` reflects the block with the highest `block_number` among all
-//!   nodes (ties broken by lexicographically lower hash).
+//!   nodes (ties ordered by Praos metadata when available).
 //! - **`ancestors()` termination**: The walk follows a finite HashMap and
 //!   stops at the first missing parent or `None` prev_hash.
 //!
@@ -35,11 +35,13 @@
 //!     fallback `block_no` is 0).
 //!   - `prune_below()` removing deep history on long-running forks.
 
-use std::collections::{HashMap, HashSet};
-use serde::Serialize;
 use crate::mempool::EbKey;
+use crate::praos_tiebreak::{compare_candidates, PraosTiebreakerView};
 use crate::types;
 use crate::types::{hex_prefix, Point};
+use serde::Serialize;
+use std::cmp::Ordering;
+use std::collections::{HashMap, HashSet};
 
 /// A block entry in a chain tree snapshot, for UI display.
 #[derive(Debug, Clone, Serialize)]
@@ -57,21 +59,6 @@ pub struct ChainTreeEntry {
     /// `None` when the block does not announce an EB or the manifest
     /// hasn't been fetched yet.
     pub eb_tx_count: Option<u32>,
-}
-
-/// Returns true if tip A is better than tip B.
-/// Higher block_number wins; ties broken by lower hash (deterministic, prevents flapping).
-pub fn is_better_tip(
-    a_block_no: u64,
-    a_hash: &[u8; 32],
-    b_block_no: u64,
-    b_hash: &[u8; 32],
-) -> bool {
-    if a_block_no != b_block_no {
-        a_block_no > b_block_no
-    } else {
-        a_hash < b_hash
-    }
 }
 
 #[derive(Debug, Clone)]
@@ -109,6 +96,8 @@ struct ChainNode {
     cached_eb_tx_count: Option<u32>,
     /// True if the block's header has `certified_eb == Some(true)`.
     certified_eb: bool,
+    tiebreak: Option<PraosTiebreakerView>,
+    insertion_order: u64,
 }
 
 /// Tree of block headers for fork tracking and longest-chain selection.
@@ -123,6 +112,7 @@ pub struct ChainTree {
     nodes: HashMap<[u8; 32], ChainNode>,
     blacklist: HashSet<[u8; 32]>, // list of blocks, which cannot be in best chain
     best_tip: Option<(Point, u64)>, // (point, block_number)
+    next_insertion_order: u64,
 }
 
 impl Default for ChainTree {
@@ -136,6 +126,7 @@ impl ChainTree {
         Self {
             nodes: HashMap::new(),
             best_tip: None,
+            next_insertion_order: 0,
             blacklist: HashSet::new(),
         }
     }
@@ -196,7 +187,7 @@ impl ChainTree {
             None => true,
             Some((_, best_bn)) => {
                 let best_hash = self.best_tip_hash().unwrap_or([0xFF; 32]);
-                is_better_tip(block_number, &hash, *best_bn, &best_hash)
+                self.is_better_candidate(block_number, hash, *best_bn, &best_hash)
             }
         };
         if is_new_best {
@@ -204,6 +195,35 @@ impl ChainTree {
         }
 
         is_new_best
+    }
+
+    fn is_better_candidate(
+        &self,
+        a_bn: u64,
+        a_hash: &[u8; 32],
+        b_bn: u64,
+        b_hash: &[u8; 32],
+    ) -> bool {
+        if a_bn != b_bn {
+            return a_bn > b_bn;
+        }
+        match (self.tiebreak(a_hash), self.tiebreak(b_hash)) {
+            (Some(a), Some(b)) => compare_candidates(a, b) == Ordering::Greater,
+            // A missing or malformed view cannot justify replacing the incumbent.
+            _ => false,
+        }
+    }
+
+    pub fn tiebreak(&self, hash: &[u8; 32]) -> Option<&PraosTiebreakerView> {
+        self.nodes.get(hash)?.tiebreak.as_ref()
+    }
+
+    /// Attach metadata to a previously inserted sync anchor or header.
+    pub fn set_tiebreak(&mut self, hash: &[u8; 32], view: PraosTiebreakerView) {
+        if let Some(node) = self.nodes.get_mut(hash) {
+            node.tiebreak = Some(view);
+            self.recompute_best_tip();
+        }
     }
 
     /// Insert a sync-at-tip anchor as a bodyless `ChainStart` root.
@@ -238,8 +258,11 @@ impl ChainTree {
                 cached_eb_tx_count: None,
                 block_number,
                 certified_eb: false,
+                tiebreak: None,
+                insertion_order: self.next_insertion_order,
             },
         );
+        self.next_insertion_order += 1;
 
         self.update_best_tip(point, block_number, &hash)
     }
@@ -264,6 +287,32 @@ impl ChainTree {
         announced_eb_hash: Option<[u8; 32]>,
         certified_eb: bool,
     ) -> bool {
+        self.insert_with_tiebreak(
+            hash,
+            point,
+            block_number,
+            slot,
+            prev_hash,
+            tx_count,
+            announced_eb_hash,
+            certified_eb,
+            None,
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub fn insert_with_tiebreak(
+        &mut self,
+        hash: [u8; 32],
+        point: Point,
+        block_number: u64,
+        slot: u64,
+        prev_hash: Option<[u8; 32]>,
+        tx_count: u32,
+        announced_eb_hash: Option<[u8; 32]>,
+        certified_eb: bool,
+        tiebreak: Option<PraosTiebreakerView>,
+    ) -> bool {
         // Duplicate — no change.
         if self.nodes.contains_key(&hash) {
             return false;
@@ -281,8 +330,11 @@ impl ChainTree {
                 announced_eb_hash,
                 cached_eb_tx_count: None,
                 certified_eb,
+                tiebreak,
+                insertion_order: self.next_insertion_order,
             },
         );
+        self.next_insertion_order += 1;
 
         self.update_best_tip(point, block_number, &hash)
     }
@@ -440,12 +492,13 @@ impl ChainTree {
     }
 
     /// Recompute `best_tip` by scanning all nodes for the highest
-    /// `block_number` (ties broken by lower hash).  Deterministic despite
-    /// HashMap iteration: the result is the maximum under the total order
-    /// defined by [`is_better_tip`], independent of visit order.
+    /// `block_number`, using the unrestricted Praos candidate order at equal
+    /// height. Equal or unavailable metadata retains the earliest insertion.
     fn recompute_best_tip(&mut self) {
         self.best_tip = None;
-        for (hash, node) in &self.nodes {
+        let mut nodes: Vec<_> = self.nodes.iter().collect();
+        nodes.sort_by_key(|(_, node)| node.insertion_order);
+        for (hash, node) in nodes {
             if self.is_blacklisted(*hash) {
                 // Blacklisted or heir of blacklisted cannot be a best tip.
                 continue;
@@ -455,7 +508,7 @@ impl ChainTree {
                 None => true,
                 Some((_, best_bn)) => {
                     let best_hash = self.best_tip_hash().unwrap_or([0xFF; 32]);
-                    is_better_tip(node.block_number, hash, *best_bn, &best_hash)
+                    self.is_better_candidate(node.block_number, hash, *best_bn, &best_hash)
                 }
             };
             if is_new_best {
@@ -934,11 +987,16 @@ mod tests {
     }
 
     #[test]
-    fn tie_break_lower_hash_wins() {
+    fn tie_break_uses_vrf_without_hash_fallback() {
         let mut tree = ChainTree::new();
 
-        // Insert block with higher hash first.
-        tree.insert_simple(
+        let view = |vrf| PraosTiebreakerView {
+            slot: 1,
+            issuer: vec![vrf; 32],
+            issue_no: 0,
+            vrf_output: [vrf; 64],
+        };
+        tree.insert_with_tiebreak(
             [0xBB; 32],
             Point::Specific {
                 slot: 1,
@@ -946,12 +1004,26 @@ mod tests {
             },
             1,
             1,
-            None,
+            None, 0, None, false, Some(view(9)),
         );
         assert_eq!(tree.best_tip_hash(), Some([0xBB; 32]));
 
-        // Insert block with same block_number but lower hash — should become best.
-        let switched = tree.insert_simple(
+        // The higher hash has the lower VRF output and wins.
+        let switched = tree.insert_with_tiebreak(
+            [0xCC; 32],
+            Point::Specific {
+                slot: 1,
+                hash: [0xCC; 32],
+            },
+            1,
+            1,
+            None, 0, None, false, Some(view(3)),
+        );
+        assert!(switched);
+        assert_eq!(tree.best_tip_hash(), Some([0xCC; 32]));
+
+        // A lower hash without a view cannot displace the winner.
+        let not_switched = tree.insert_simple(
             [0xAA; 32],
             Point::Specific {
                 slot: 1,
@@ -961,22 +1033,8 @@ mod tests {
             1,
             None,
         );
-        assert!(switched, "lower hash should win tie");
-        assert_eq!(tree.best_tip_hash(), Some([0xAA; 32]));
-
-        // Insert block with same block_number but higher hash — should NOT switch.
-        let not_switched = tree.insert_simple(
-            [0xCC; 32],
-            Point::Specific {
-                slot: 1,
-                hash: [0xCC; 32],
-            },
-            1,
-            1,
-            None,
-        );
-        assert!(!not_switched, "higher hash should not win tie");
-        assert_eq!(tree.best_tip_hash(), Some([0xAA; 32]));
+        assert!(!not_switched);
+        assert_eq!(tree.best_tip_hash(), Some([0xCC; 32]));
     }
 
     #[test]
