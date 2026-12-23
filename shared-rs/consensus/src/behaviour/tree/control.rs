@@ -269,9 +269,11 @@ pub enum DoubleVoteTargets {
     /// Every variant: one valid vote per competing announcing block.
     #[default]
     All,
-    /// Only the variant on the node's own chain, as an honest voter would.
-    /// The control arm: equivocation without a double vote.
+    /// Add no forced vote; leave the decision to ordinary voting.
     Tip,
+    /// Force one vote for the primary variant, even if ordinary voting
+    /// abstains because the slot equivocates.
+    Primary,
 }
 
 impl DoubleVoteTargets {
@@ -280,6 +282,7 @@ impl DoubleVoteTargets {
         match s {
             "all" => Some(Self::All),
             "tip" => Some(Self::Tip),
+            "primary" => Some(Self::Primary),
             _ => None,
         }
     }
