@@ -385,6 +385,9 @@ pub struct LeiosControl {
     /// EB body / `MsgLeiosBlockOffer` is unaffected — censoring the fast
     /// discovery pulse. Default `false` keeps `ControlSignal::default()` honest.
     pub withhold_announce: bool,
+    /// `true` = **withhold** Txs offers. EB offers are processed as normal,
+    /// unless other switches are activated.
+    pub withhold_txs_offer: bool,
     /// Signed slot offset applied to a **fabricated** announcement's header slot
     /// (`> 0` future, `< 0` far past) — the `announce-slot-skew` action. Probes
     /// the not-from-future / far-past / age ≤ L timing checks the Haskell
@@ -553,6 +556,7 @@ pub enum TxWithholdingPolicy {
         /// specifies protocols to withhold
         withhold_tx_submission: bool,
 
+        /// Withhold offers (and fetches) of Txs
         withhold_leios_fetch: bool,
     }
 }
