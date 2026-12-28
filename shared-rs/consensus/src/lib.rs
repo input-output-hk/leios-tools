@@ -21,6 +21,7 @@ pub mod peer;
 pub mod peer_chain;
 pub mod pipeline;
 pub mod praos;
+pub mod praos_tiebreak;
 pub mod production;
 pub mod types;
 
