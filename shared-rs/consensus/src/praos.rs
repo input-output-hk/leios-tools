@@ -20,12 +20,14 @@ use std::time::{Duration, Instant};
 use serde::Serialize;
 use tracing::{debug, info, warn};
 
-use crate::chain_tree::{is_better_tip, ChainTree, ChainTreeEntry};
+use crate::chain_tree::{ChainTree, ChainTreeEntry};
 use crate::fetch::{BlockFetchPolicy, LowestRttFirst, PeerRtt, UniformRtt};
 use crate::mempool::EbKey;
 use crate::peer::PeerId;
 use crate::peer_chain::{PeerChain, PeerChainEntry};
+use crate::praos_tiebreak::{compare_candidates, prefer_candidate, PraosTiebreakerView};
 use crate::types::{hex_prefix, hex_prefix_option, short_hash, Point};
+use std::cmp::Ordering;
 
 /// How long an in-flight fetch entry remains "active" before being
 /// considered stale and eligible for retry.  The coordinator may
@@ -423,6 +425,10 @@ pub struct PraosState {
     /// CIP-0164 `LateRBHeader` voting predicate.  Pruned alongside
     /// `block_cache` on the k-prune path.
     pub header_first_seen: BTreeMap<[u8; 32], u64>,
+    /// Parsed views from ChainSync headers, available before body fetch.
+    pub header_tiebreak: BTreeMap<[u8; 32], PraosTiebreakerView>,
+    /// Active era's limit for incumbent replacement (Conway and later: 5).
+    pub max_tiebreak_slot_distance: Option<u64>,
 
     /// Authentic ChainSync-wire header bytes (with their block number),
     /// keyed by block hash, fed by the I/O wrapper via
@@ -523,6 +529,8 @@ impl PraosState {
             better_tip_since: None,
             last_gap_warning_at: BTreeMap::new(),
             header_first_seen: BTreeMap::new(),
+            header_tiebreak: BTreeMap::new(),
+            max_tiebreak_slot_distance: None,
             authentic_headers: BTreeMap::new(),
             header_hashes_by_slot_issuer: BTreeMap::new(),
             equivocating_rb_slots: BTreeSet::new(),
@@ -826,6 +834,50 @@ impl PraosState {
         self.header_first_seen
             .entry(header_hash)
             .or_insert(current_slot);
+    }
+
+    pub fn note_header_tiebreak(&mut self, header_hash: [u8; 32], header: &ParsedHeaderInfo) {
+        if let Some(view) = header.tiebreak_view() {
+            self.chain_tree.set_tiebreak(&header_hash, view.clone());
+            self.header_tiebreak.insert(header_hash, view);
+        }
+    }
+
+    fn tiebreak_view(&self, hash: &[u8; 32]) -> Option<&PraosTiebreakerView> {
+        self.header_tiebreak
+            .get(hash)
+            .or_else(|| self.chain_tree.tiebreak(hash))
+    }
+
+    fn candidate_is_better(
+        &self,
+        a_bn: u64,
+        a_hash: &[u8; 32],
+        b_bn: u64,
+        b_hash: &[u8; 32],
+    ) -> bool {
+        if a_bn != b_bn {
+            return a_bn > b_bn;
+        }
+        match (self.tiebreak_view(a_hash), self.tiebreak_view(b_hash)) {
+            (Some(a), Some(b)) => prefer_candidate(b, a, self.max_tiebreak_slot_distance),
+            _ => false,
+        }
+    }
+
+    fn compare_candidates(
+        &self,
+        a_bn: u64,
+        a_hash: &[u8; 32],
+        b_bn: u64,
+        b_hash: &[u8; 32],
+    ) -> Ordering {
+        a_bn.cmp(&b_bn).then_with(|| {
+            match (self.tiebreak_view(a_hash), self.tiebreak_view(b_hash)) {
+                (Some(a), Some(b)) => compare_candidates(a, b),
+                _ => Ordering::Equal,
+            }
+        })
     }
 
     /// Record the authentic ChainSync-wire header bytes for a block hash,
@@ -1158,6 +1210,8 @@ impl PraosState {
             announced_eb_size: None,
             certified_eb: false,
             issuer: Vec::new(),
+            vrf_output: None,
+            opcert_issue_no: None,
         });
 
         // CIP-0164 certification is signalled two ways: the RB header's
@@ -1181,7 +1235,8 @@ impl PraosState {
         // (parsed header) or, for opaque headers, when fallback metadata
         // is non-default.  Inserting block_number=0 confuses pruning.
         if header_was_parsed || header.block_number > 0 {
-            self.chain_tree.insert(
+            self.note_header_tiebreak(hash, &header);
+            self.chain_tree.insert_with_tiebreak(
                 hash,
                 point.clone(),
                 header.block_number,
@@ -1190,6 +1245,7 @@ impl PraosState {
                 parsed_body.tx_count,
                 header.announced_eb_hash,
                 certified_eb,
+                header.tiebreak_view(),
             );
         }
         let body_bytes_len = body_bytes.len();
@@ -1425,7 +1481,8 @@ impl PraosState {
                 // about that, so honest voters abstain even on
                 // their own conflicting EBs.
                 self.note_header_for_equivocation(info.slot, &info.issuer, hash);
-                self.chain_tree.insert(
+                self.note_header_tiebreak(hash, &info);
+                self.chain_tree.insert_with_tiebreak(
                     hash,
                     point.clone(),
                     info.block_number,
@@ -1434,6 +1491,7 @@ impl PraosState {
                     tx_count,
                     info.announced_eb_hash,
                     info.certified_eb,
+                    info.tiebreak_view(),
                 );
                 self.block_cache.entry(hash).or_insert(CachedBlock {
                     point: point.clone(),
@@ -1528,6 +1586,9 @@ impl PraosState {
                     // until consumed on cache; drop any whose block fell
                     // below the k window so they can't accumulate.
                     self.authentic_headers.retain(|_, (bn, _)| *bn >= min);
+                    self.header_tiebreak.retain(|h, _| {
+                        self.chain_tree.block_number(h).is_some() || self.authentic_headers.contains_key(h)
+                    });
                 }
                 // Bodies (and their `validated` / `header_first_seen`
                 // bookkeeping): pruned at the tighter tip-hot window when set,
@@ -2066,7 +2127,7 @@ impl PraosState {
                 }
                 let chain = chain.trim_by_blacklist(&tainted);
                 let tip = chain.tip()?.clone();
-                if !adopted_set || is_better_tip(tip.block_no, &tip.hash, adopted_bn, &adopted_hash)
+                if !adopted_set || self.candidate_is_better(tip.block_no, &tip.hash, adopted_bn, &adopted_hash)
                 {
                     Some((*peer_id, chain, tip))
                 } else {
@@ -2074,9 +2135,7 @@ impl PraosState {
                 }
             })
             .max_by(|a, b| {
-                a.2.block_no
-                    .cmp(&b.2.block_no)
-                    .then_with(|| b.2.hash.cmp(&a.2.hash))
+                self.compare_candidates(a.2.block_no, &a.2.hash, b.2.block_no, &b.2.hash)
             });
 
         let Some((peer_id, candidate, candidate_tip)) = best else {
@@ -2107,8 +2166,7 @@ impl PraosState {
                         // Without this, a fork that diverges all the way
                         // back at block 1 produces a permanent
                         // OrphanCandidate verdict and the two sides never
-                        // reconcile, even though `is_better_tip` would
-                        // otherwise have picked a winner.
+                    // reconcile when the Praos comparison picks a winner.
                         ancestor = Some([0u8; 32]);
                     }
                     Some(parent) => {
@@ -2315,7 +2373,7 @@ impl PraosState {
             .adopted_tip_hash
             .and_then(|h| self.chain_tree.block_number(&h))
             .unwrap_or(0);
-        if !is_better_tip(tip_bn, &tip_hash, adopted_bn, &adopted) {
+        if self.adopted_tip_hash.is_some() && !self.candidate_is_better(tip_bn, &tip_hash, adopted_bn, &adopted) {
             return Err(None);
         }
         let walk = self.chain_tree.ancestors(tip_hash);
@@ -2764,6 +2822,21 @@ pub struct ParsedHeaderInfo {
     /// that slot.  Empty bytes disable detection for this header
     /// (preserves behavior for callers that haven't populated it).
     pub issuer: Vec<u8>,
+    /// Certified, unified VRF output and operational certificate issue number.
+    /// Both must be present to compare equal-height chains.
+    pub vrf_output: Option<[u8; 64]>,
+    pub opcert_issue_no: Option<u64>,
+}
+
+impl ParsedHeaderInfo {
+    pub fn tiebreak_view(&self) -> Option<PraosTiebreakerView> {
+        Some(PraosTiebreakerView {
+            slot: self.slot,
+            issuer: (!self.issuer.is_empty()).then(|| self.issuer.clone())?,
+            issue_no: self.opcert_issue_no?,
+            vrf_output: self.vrf_output?,
+        })
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -2954,6 +3027,8 @@ mod tests {
             prev_hash: prev_seed.map(h),
             certified_eb: false,
             issuer: Vec::new(),
+            vrf_output: None,
+            opcert_issue_no: None,
         }
     }
 
@@ -3192,6 +3267,8 @@ mod tests {
             announced_eb_size: None,
             certified_eb: false,
             issuer: vec![issuer; 4],
+            vrf_output: None,
+            opcert_issue_no: None,
         }
     }
 
@@ -4130,16 +4207,21 @@ mod tests {
 
     #[test]
     fn select_chain_genesis_rooted_fork_is_not_orphan() {
-        // Local node has adopted block 1 with hash h(0xFF).  A peer
-        // announces a competing block 1 with hash h(1) and
-        // prev_hash=None (rooted at genesis).  The peer's tip wins the
-        // `is_better_tip` comparison (lower hash at the same height) and
+        // Local node has adopted block 1. A peer announces a competing
+        // block 1 with a lower VRF output and
+        // prev_hash=None (rooted at genesis). The peer's tip wins and
         // the fork's only entry roots at genesis — so we should treat
         // genesis as the common ancestor and request the peer's body,
         // not declare the chain an orphan.
         let mut s = fresh();
         install_validated_block(&mut s, 100, 0xFF, 1, None);
         s.adopted_tip_hash = Some(h(0xFF));
+        s.header_tiebreak.insert(h(0xFF), PraosTiebreakerView {
+            slot: 100, issuer: vec![1; 32], issue_no: 0, vrf_output: [9; 64],
+        });
+        s.header_tiebreak.insert(h(1), PraosTiebreakerView {
+            slot: 100, issuer: vec![2; 32], issue_no: 0, vrf_output: [1; 64],
+        });
 
         let pid = PeerId(7);
         s.record_peer_tip(pid, pt(100, 1), 1, 1, h(1), 100, None);
@@ -4159,6 +4241,56 @@ mod tests {
             }
             other => panic!("expected WaitingForBlocks, got {other:?}"),
         }
+    }
+
+    #[test]
+    fn cached_equal_height_switch_uses_vrf_in_both_arrival_orders() {
+        for (incumbent, candidate, should_switch) in [(1, 2, true), (2, 1, false)] {
+            let mut s = fresh();
+            s.max_tiebreak_slot_distance = Some(5);
+            install_validated_block(&mut s, 99, 0, 0, None);
+            install_validated_block(&mut s, 100, 1, 1, Some(0));
+            install_validated_block(&mut s, 100, 2, 1, Some(0));
+            s.adopted_tip_hash = Some(h(incumbent));
+            for (seed, vrf) in [(1, 9), (2, 1)] {
+                s.header_tiebreak.insert(h(seed), PraosTiebreakerView {
+                    slot: 100, issuer: vec![seed; 32], issue_no: 0, vrf_output: [vrf; 64],
+                });
+            }
+            assert_eq!(s.try_switch_to(h(candidate)).is_ok(), should_switch);
+        }
+    }
+
+    #[test]
+    fn equal_height_missing_metadata_retains_incumbent_but_longer_chain_wins() {
+        let mut s = fresh();
+        install_validated_block(&mut s, 99, 0, 0, None);
+        install_validated_block(&mut s, 100, 1, 1, Some(0));
+        install_validated_block(&mut s, 100, 2, 1, Some(0));
+        s.adopted_tip_hash = Some(h(1));
+        assert!(s.try_switch_to(h(2)).is_err());
+        install_validated_block(&mut s, 101, 3, 2, Some(2));
+        assert!(s.try_switch_to(h(3)).is_ok());
+    }
+
+    #[test]
+    fn local_incumbent_obeys_issue_number_and_slot_window() {
+        let mut s = fresh();
+        s.max_tiebreak_slot_distance = Some(5);
+        let local = PraosTiebreakerView {
+            slot: 100, issuer: vec![1; 32], issue_no: 2, vrf_output: [9; 64],
+        };
+        s.header_tiebreak.insert(h(1), local.clone());
+        s.header_tiebreak.insert(h(2), PraosTiebreakerView {
+            issue_no: 3, vrf_output: [10; 64], ..local.clone()
+        });
+        assert!(s.candidate_is_better(1, &h(2), 1, &h(1)));
+        s.header_tiebreak.insert(h(3), PraosTiebreakerView {
+            slot: 106, issuer: vec![2; 32], issue_no: 0, vrf_output: [1; 64],
+        });
+        assert!(!s.candidate_is_better(1, &h(3), 1, &h(1)));
+        s.header_tiebreak.get_mut(&h(3)).unwrap().slot = 105;
+        assert!(s.candidate_is_better(1, &h(3), 1, &h(1)));
     }
 
     #[test]
