@@ -446,6 +446,19 @@ delay_slots = 5"#,
                 delay_slots: 5,
             }
         );
+        let active: ActionSpec = toml::from_str(
+            r#"kind = "double-vote"
+targets = "primary"
+delay_slots = 3"#,
+        )
+        .unwrap();
+        assert_eq!(
+            active,
+            ActionSpec::DoubleVote {
+                targets: DoubleVoteTargets::Primary,
+                delay_slots: 3,
+            }
+        );
         // Defaults: vote for every variant, 3 slots after the announcing slot.
         let bare: ActionSpec = toml::from_str(r#"kind = "double-vote""#).unwrap();
         assert_eq!(
