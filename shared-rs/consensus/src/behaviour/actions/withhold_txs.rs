@@ -51,6 +51,7 @@ impl LeafAction<ConsensusCtx, ControlSignal> for WithholdTxs {
             withhold_tx_submission: self.withhold_tx_submission,
             withhold_leios_fetch: self.withhold_leios_fetch,
         };
+        out.leios.withhold_txs_offer = self.withhold_leios_fetch;
         Status::Running
     }
 

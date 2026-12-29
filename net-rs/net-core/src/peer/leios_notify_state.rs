@@ -206,6 +206,10 @@ impl NotifyState {
                     return Ok(Some(Message::MsgLeiosBlockAnnouncement { header }));
                 }
                 let point = Point::Specific { slot, hash };
+                if txs && control.withhold_txs_offer {
+                    continue;
+                }
+
                 return Ok(Some(if txs {
                     Message::MsgLeiosBlockTxsOffer { point }
                 } else {
