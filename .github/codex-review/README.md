@@ -1,10 +1,11 @@
 # Codex pull request reviews
 
-This implementation is inactive: Claude reviews have been restored and the
-`codex-review` workflow removed. The code and tests remain for a future rollback.
-See [Claude review setup](../claude-review.md) for the active configuration.
+The Codex workflow is inactive. The [Claude reviewer](../claude-review.md)
+uses the shared controller, schema, exclusions and tests here with
+`REVIEWER=claude`. The remaining Codex instructions describe the historical
+workflow only.
 
-The historical `codex-review` workflow It posts
+The historical `codex-review` workflow posts
 suggestions only: one GitHub review with concise inline **high** and **medium**
 findings. It never edits code, pushes commits, approves, or requests changes.
 `REVIEW.md` contains the repository-specific review criteria.

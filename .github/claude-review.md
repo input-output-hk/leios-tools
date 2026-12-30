@@ -1,33 +1,64 @@
 # Claude pull request reviews
 
-The restored workflow uses `anthropics/claude-code-action` and the Actions secret
-`ANTHROPIC_API_KEY`. The current Anthropic Console key is named **RedTeam-CI**;
-that display name does not change the GitHub secret name. Update the secret in
-both repositories through Settings → Secrets and variables → Actions, or use
-`gh secret set ANTHROPIC_API_KEY --repo OWNER/REPO` and enter it at the hidden
-prompt. Never put the key in source, command arguments, or comments.
+## Running a review
 
-Non-draft same-repository PRs run automatically. Subsequent pushes review changes
-since the last completed Claude review. A maintainer can request a full review
-with `@claude review` or Actions → claude-review → Run workflow → PR number.
-Comment and manual triggers require the workflow on the default branch.
+Opening, reopening, updating or marking a non-draft pull request ready for
+review starts `claude-review-request` for human contributors on branches in
+this repository. GitHub only starts a `pull_request` workflow when the pull
+request has no merge conflicts. Check the `claude-review` commit status for
+the actual review result. A successful request alone only signals the reviewer.
 
-The previous model is `claude-opus-5`; the Actions variable `CLAUDE_REVIEW_MODEL`
-can override it. A preflight checks API authentication and model access before
-starting Claude. The review itself verifies generation and publication access.
-API billing and usage limits belong to the Anthropic organization.
+For a full review, a maintainer with write access can post `@claude review` as
+a new top-level pull request comment, or choose **Actions → claude-review →
+Run workflow**, select the default branch and enter the PR number. Explicit
+requests can include forks and drafts. The commenter, original actor and
+anyone rerunning a job must have write access. Bot requests are skipped.
 
-Reviews post concise **high** and **medium** inline findings and one summary.
-They read source without executing builds, tests, or edits. `REVIEW.md` defines
-the criteria. The workflow pins the previous action version and checks out the
-resolved head commit and loads review criteria from the trusted workflow commit.
-`pull_request_target` keeps the workflow itself on the base branch, with an
-explicit same-repository gate for automatic runs. Explicit settings disable automatic agent
-instructions, skills, hooks, and project servers while retaining Read/Grep/Glob; the prompt explicitly names the trusted
-review criteria. Diffs above 2 MB fail before analysis; smaller diffs must be
-read in chunks when needed. PR content is review data. A failed review must not
-be interpreted as a clean correctness review. A successful run is not merge
-approval; findings are suggestions for the author to assess.
+Claude posts one GitHub review with a summary and up to ten verified high
+or medium inline findings. Subsequent automatic runs review changes since
+the last completed review on the same base. A changed base or missing
+ancestor starts a full review. The first run after migration uses a full
+review because the old summary comments did not record the base commit.
+An empty or already reviewed diff is skipped. The selected patch is limited
+to 2 MB. This is a static review. It does not run tests or grant approval.
 
-Codex automatic reviews are disabled; its implementation and tests remain under
-`.github/codex-review/` for rollback. Normal project CI remains enabled.
+## Trust boundaries
+
+The request workflow has no checkout, token permissions, or secret references.
+The `workflow_run` listener must be on the default branch before it can run.
+It uses only GitHub event and API data from the request. It never uses the
+earlier run's files, caches, artifacts or outputs.
+
+1. The gate checks the initiating workflow path, event, result, actors and head
+   repository. It requires a unique PR association or resolves the exact source
+   branch, then checks the open PR's repository, branch and head commit.
+2. The analysis job checks out trusted scripts and `REVIEW.md` at
+   `github.workflow_sha`. Only this job receives the Anthropic key. The GitHub
+   token has read permissions only. Claude inspects `source/` as untrusted data
+   with read-only tools. It returns structured findings.
+3. On a fresh runner, the publisher checks the result against the live diff
+   and verifies the base and head again before posting one `COMMENT` review.
+   It has no Anthropic key or PR checkout. Missing or invalid output fails
+   the run. Duplicate runs and superseded results are discarded.
+
+The controller, output schema and exclusions in `codex-review/` are shared.
+Claude uses `REVIEWER=claude`. The Codex review workflow remains disabled.
+
+## Configuration
+
+Set the Actions secret `ANTHROPIC_API_KEY` to an organization-owned Anthropic
+Console key. The existing key is named **RedTeam-CI**. Never put its value in
+source, comments or command arguments. Set `CLAUDE_REVIEW_MODEL` to override
+`claude-opus-5`. The analysis job checks API authentication and model access.
+
+The default-branch check applies to this workflow. Repository secrets remain
+available to other eligible workflows. To restrict the key independently,
+configure a GitHub environment limited to the default branch, reference it
+only from the analysis job and move the key there. Protect changes to the
+workflow and controller with required reviews.
+
+Run the Claude controller tests locally without credentials or network access.
+
+```sh
+python3 -B -m unittest discover -s .github/codex-review -p 'test_claude.py'
+```
