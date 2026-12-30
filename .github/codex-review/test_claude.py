@@ -36,6 +36,7 @@ class ClaudeTests(unittest.TestCase):
         self.pr = {'number': 12, 'state': 'open', 'draft': False, 'base': {'sha': BASE},
                    'head': {'ref': 'topic', 'sha': HEAD, 'repo': {'full_name': 'owner/repo'}}}
         self.matches = [self.pr]
+        self.files = FILES
         self.reviews = []
         self.posts = []
 
@@ -50,7 +51,7 @@ class ClaudeTests(unittest.TestCase):
         if endpoint.endswith('/pulls/12'):
             return self.pr
         if '/files?' in endpoint:
-            return FILES
+            return self.files
         if '/reviews?' in endpoint:
             return self.reviews
         if '/comments?' in endpoint:
@@ -132,7 +133,48 @@ class ClaudeTests(unittest.TestCase):
         self.assertEqual(posted[0]['event'], 'COMMENT')
         self.assertEqual(posted[0]['commit_id'], HEAD)
         self.assertEqual(posted[0]['comments'][0]['line'], 9)
+        self.assertIn(RESULT['summary'], posted[0]['body'])
         self.assertIn(f'<!-- claude-review head={HEAD} base={BASE} -->', posted[0]['body'])
+
+    def test_partial_review_posts_only_valid_findings(self):
+        valid = RESULT['findings'][0]
+        self.files = FILES + [{'filename': 'large.rs'}]
+        result = {'summary': 'Five problems including a rejected claim.', 'findings': [
+            dict(valid, body='word ' * 91), valid, dict(valid, path='large.rs'),
+            dict(valid, line=999), dict(valid, side='LEFT', severity='high'),
+        ]}
+        with patch.dict(os.environ, REVIEW_JSON=json.dumps(result)), self.assertRaises(review.IncompleteReview):
+            review.publish()
+        posted = [payload for route, payload in self.posts if route.endswith('/reviews')]
+        self.assertEqual(len(posted), 1)
+        self.assertEqual([c['side'] for c in posted[0]['comments']], ['RIGHT', 'LEFT'])
+        self.assertIn('Skipped 3 of 5 findings', posted[0]['body'])
+        self.assertNotIn(result['summary'], posted[0]['body'])
+        self.assertNotIn('large.rs', json.dumps(posted))
+        self.assertEqual(self.posts[-1][1]['state'], 'failure')
+        self.assertIn('Incomplete review', self.posts[-1][1]['description'])
+
+    def test_partial_review_allows_a_new_run_without_reposting_on_replay(self):
+        valid = RESULT['findings'][0]
+        result = dict(RESULT, findings=[valid, dict(valid, line=999)])
+        with patch.dict(os.environ, REVIEW_JSON=json.dumps(result)), self.assertRaises(review.IncompleteReview):
+            review.publish()
+        body = next(p['body'] for route, p in self.posts if route.endswith('/reviews'))
+        self.reviews = [
+            {'user': {'login': review.BOT}, 'body': f'<!-- claude-review head={LAST} base={BASE} -->'},
+            {'user': {'login': review.BOT}, 'body': body},
+        ]
+        self.assertEqual(review.previous_head(self.reviews, BASE), LAST)
+        self.posts.clear()
+        with patch.dict(os.environ, GITHUB_RUN_ATTEMPT='2'), self.assertRaises(review.IncompleteReview):
+            review.publish()
+        self.assertEqual([p['state'] for _, p in self.posts], ['failure'])
+        with patch.dict(os.environ, GITHUB_RUN_ID='43'):
+            review.publish()
+        posted = [p for route, p in self.posts if route.endswith('/reviews')]
+        self.assertEqual(len(posted), 1)
+        self.assertIn(f'<!-- claude-review head={HEAD} base={BASE} -->', posted[0]['body'])
+        self.assertEqual(self.posts[-1][1]['state'], 'success')
 
     def test_no_publication_after_push(self):
         self.pr['head']['sha'] = LAST

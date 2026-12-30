@@ -43,6 +43,20 @@ class ValidationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             review.validate(RESULT, [{'filename': 'src/main.rs'}])
 
+    def test_bad_field_types_do_not_discard_valid_comments(self):
+        valid = RESULT['findings'][0]
+        mixed = dict(RESULT, findings=[
+            None, {}, dict(valid, path=[]), dict(valid, severity={}), dict(valid, side=[]),
+            dict(valid, title='<!-- codex-review -->'), valid,
+        ])
+        self.assertEqual(review.validate(mixed, FILES), review.validate(RESULT, FILES))
+
+    def test_invalid_review_envelope_still_fails_with_valid_findings(self):
+        for result in [dict(RESULT, summary=''), dict(RESULT, extra='unknown'),
+                       dict(RESULT, findings=RESULT['findings'] * 11)]:
+            with self.assertRaises(ValueError):
+                review.validate(result, FILES)
+
     def test_only_bot_markers_for_matching_base_count(self):
         def row(user, head, base):
             return {'user': {'login': user}, 'body': f'<!-- codex-review head={head} base={base} -->'}

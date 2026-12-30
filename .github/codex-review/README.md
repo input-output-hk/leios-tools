@@ -60,8 +60,10 @@ intentionally skipped, and successful execution is not a correctness approval.
   request intentionally allows another review of the same head.
 - A changed or closed PR is checked before analysis and publication. Stale results
   are discarded. Inline locations must refer to changed lines at the reviewed
-  commit. Missing/truncated GitHub patches or malformed model output fail
-  validation instead of silently dropping findings.
+  commit. If only some findings pass validation, the publisher posts those
+  comments and reports the skipped count. The run fails and the last completed
+  review stays unchanged. Malformed results and nonempty lists with no valid
+  findings fail without posting.
 - No builds or tests run during review. The summary says it is a static review;
   normal build/test workflows remain responsible for execution. Diffs above 2 MB
   require manual review or splitting the PR.
@@ -84,8 +86,8 @@ key or a checkout of the PR. Both jobs use fresh GitHub-hosted runners.
 The schema, prompt, and publisher enforce high/medium labels and short comments.
 A retry checks a marker in the posted review, preventing duplicate comments even
 when GitHub accepted a request but its response was lost. Do not automatically
-retry review POST requests. Failed runs can be rerun from Actions or retriggered
-with a new `@codex review` comment.
+retry review POST requests. If a partial review was posted, start a new run
+with `@codex review`. Replaying the same run preserves the incomplete status.
 
 Run the local checks without credentials or API spend:
 

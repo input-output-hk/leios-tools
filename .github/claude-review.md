@@ -22,6 +22,13 @@ review because the old summary comments did not record the base commit.
 An empty or already reviewed diff is skipped. The selected patch is limited
 to 2 MB. This is a static review. It does not run tests or grant approval.
 
+If only some findings pass validation, Claude posts those comments and
+reports how many it skipped. The workflow and commit status show a failure
+to flag the incomplete review. The Actions log explains each rejection.
+The next automatic review still starts from the last completed review.
+To retry, start a new run with `@claude review` or **Run workflow**.
+Replaying the same run preserves the failure without duplicating comments.
+
 ## Trust boundaries
 
 The request workflow has no checkout, token permissions, or secret references.
@@ -38,8 +45,9 @@ earlier run's files, caches, artifacts or outputs.
    with read-only tools. It returns structured findings.
 3. On a fresh runner, the publisher checks the result against the live diff
    and verifies the base and head again before posting one `COMMENT` review.
-   It has no Anthropic key or PR checkout. Missing or invalid output fails
-   the run. Duplicate runs and superseded results are discarded.
+   It has no Anthropic key or PR checkout. Missing or malformed output and
+   nonempty lists with no valid findings fail without posting a review.
+   Duplicate runs and superseded results are discarded.
 
 The controller, output schema and exclusions in `codex-review/` are shared.
 Claude uses `REVIEWER=claude`. The Codex review workflow remains disabled.

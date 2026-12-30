@@ -229,32 +229,50 @@ def changed_lines(patch):
     return allowed
 
 
+def validate_prose(value, limit):
+    if not isinstance(value, str) or not value.strip() or len(value.split()) > limit:
+        raise ValueError("Review text is empty or too long")
+    if re.search(r"\bP[0-3]\b", value, re.I) or "<!--" in value:
+        raise ValueError("Use high/medium labels and no hidden markers")
+
+
+def inline_comment(item, allowed):
+    if not isinstance(item, dict) or set(item) != {"severity", "path", "line", "side", "title", "body"}:
+        raise ValueError("Invalid finding fields")
+    if item["severity"] not in ("high", "medium"):
+        raise ValueError("Only high and medium findings are accepted")
+    path, side, line = item["path"], item["side"], item["line"]
+    if not isinstance(path, str) or not isinstance(side, str) or type(line) is not int:
+        raise ValueError("Invalid finding location")
+    if (side, line) not in allowed.get(path, ()):
+        raise ValueError("Finding must target a changed line in the current PR")
+    validate_prose(item["title"], 15)
+    validate_prose(item["body"], 90)
+    return {"path": path, "line": line, "side": side,
+            "body": f"**{item['severity']} — {item['title']}**\n\n{item['body']}"}
+
+
 def validate(result, files):
     if not isinstance(result, dict) or set(result) != {"summary", "findings"}:
         raise ValueError("Review must contain summary and findings")
-    def prose(value, limit):
-        if not isinstance(value, str) or not value.strip() or len(value.split()) > limit:
-            raise ValueError("Review text is empty or too long")
-        if re.search(r"\bP[0-3]\b", value, re.I) or "<!--" in value:
-            raise ValueError("Use high/medium labels and no hidden markers")
-    prose(result["summary"], 100)
+    validate_prose(result["summary"], 100)
     findings = result["findings"]
     if not isinstance(findings, list) or len(findings) > 10:
         raise ValueError("Expected at most ten findings")
-    allowed = {f["filename"]: changed_lines(f.get("patch", "")) for f in files}
+    allowed = {f["filename"]: changed_lines(f.get("patch") or "") for f in files}
     comments = []
-    for item in findings:
-        if not isinstance(item, dict) or set(item) != {"severity", "path", "line", "side", "title", "body"}:
-            raise ValueError("Invalid finding fields")
-        if item["severity"] not in {"high", "medium"}:
-            raise ValueError("Only high and medium findings are accepted")
-        if type(item["line"]) is not int or (item["side"], item["line"]) not in allowed.get(item["path"], set()):
-            raise ValueError("Finding must target a changed line in the current PR")
-        prose(item["title"], 15)
-        prose(item["body"], 90)
-        comments.append({"path": item["path"], "line": item["line"], "side": item["side"],
-                         "body": f"**{item['severity']} — {item['title']}**\n\n{item['body']}"})
+    for index, item in enumerate(findings, 1):
+        try:
+            comments.append(inline_comment(item, allowed))
+        except ValueError as exc:
+            print(f"::warning::Skipped finding {index}. {exc}")
+    if findings and not comments:
+        raise ValueError("No submitted finding passed validation")
     return comments
+
+
+class IncompleteReview(RuntimeError):
+    """Some findings were published, but the reviewed head must remain retryable."""
 
 
 def publish():
@@ -273,11 +291,19 @@ def publish():
             return
         if state != "review":
             raise RuntimeError("Review preparation did not complete")
-        run_marker = f"<!-- {REVIEWER}-review run={os.environ['GITHUB_RUN_ID']} -->"
+        run_id = os.environ["GITHUB_RUN_ID"]
+        run_marker = f"<!-- {REVIEWER}-review run={run_id} -->"
+        partial_marker = f"<!-- {REVIEWER}-review partial-run={run_id} -->"
         reviews = api(endpoint(f"pulls/{number}/reviews?per_page=100"), pages=True)
-        if any(r.get("user", {}).get("login") == BOT and run_marker in (r.get("body") or "") for r in reviews):
-            status(head, "success", "Review already posted by this run")
-            return
+        for review in reviews:
+            if review.get("user", {}).get("login") != BOT:
+                continue
+            body = review.get("body") or ""
+            if partial_marker in body:
+                raise IncompleteReview("Incomplete review already posted by this run")
+            if run_marker in body:
+                status(head, "success", "Review already posted by this run")
+                return
         if os.environ["REQUESTED"] != "true" and previous_head(reviews, base) == head:
             status(head, "success", "This head was already reviewed")
             return
@@ -287,11 +313,20 @@ def publish():
         result = json.loads(raw)
         files = api(endpoint(f"pulls/{number}/files?per_page=100"), pages=True)
         comments = validate(result, files)
+        total = len(result["findings"])
+        skipped = total - len(comments)
+        if skipped:
+            # The model summary may repeat rejected claims. Only complete reviews advance previous_head.
+            summary = (f"**Incomplete review.** Skipped {skipped} of {total} findings because they failed validation. "
+                       f"Request a new review with `@{REVIEWER} review`.")
+            markers = partial_marker
+        else:
+            summary = result["summary"]
+            markers = f"<!-- {REVIEWER}-review head={head} base={base} -->\n{run_marker}"
         # One atomic review contains the summary, inline comments, and retry marker.
         # No automatic POST retry: a rerun checks the marker after an uncertain response.
         body = (f"{REVIEWER.capitalize()} {os.environ['REVIEW_MODE']} review: {len(comments)} high/medium finding(s).\n\n"
-                f"{result['summary']}\n\nStatic review; tests were not executed.\n\n"
-                f"<!-- {REVIEWER}-review head={head} base={base} -->\n{run_marker}")
+                f"{summary}\n\nStatic review; tests were not executed.\n\n{markers}")
         current = api(endpoint(f"pulls/{number}"))
         if not current_pr(current, head, base):
             status(head, "success", "Review superseded by a PR update")
@@ -299,7 +334,12 @@ def publish():
         api(endpoint(f"pulls/{number}/reviews"), {
             "commit_id": head, "event": "COMMENT", "body": body, "comments": comments,
         })
+        if skipped:
+            raise IncompleteReview(f"Incomplete review posted. Skipped {skipped} of {total} findings.")
         status(head, "success", "Review posted; see PR comments")
+    except IncompleteReview:
+        status(head, "failure", f"Incomplete review. Request a new review with @{REVIEWER} review.")
+        raise
     except Exception:
         status(head, "failure", "Review failed; inspect the Actions log")
         raise
