@@ -26,7 +26,7 @@ and `net-rs` crates through path dependencies.
 
 ## Check the PR's claims
 
-`.claude-review/pr-claims.md` holds the PR title, description and commit
+`review-input/pr-claims.md` holds the PR title, description and commit
 messages. For each concrete claim ("fixes X", "adds a test for Y", "no
 behaviour change", "matches the Haskell node"), confirm the diff supports it,
 and flag one it contradicts or doesn't support, quoting it. You can't see
@@ -79,9 +79,9 @@ priority labels. Skip low-severity issues, nits, and speculative concerns.
 
 Keep each finding succinct and actionable: identify the trigger, impact, and
 specific correction in roughly 40–80 words. Suggest changes only; do not edit
-code or push commits. Do not duplicate existing findings. Static review cannot
-verify claimed test results; do not present missing execution evidence alone
-as a defect.
+code or push commits. Check `review-input/previous-comments.json` to avoid
+repeating existing findings. Static review cannot verify claimed test results.
+Do not present missing execution evidence alone as a defect.
 
 ## Do not report
 

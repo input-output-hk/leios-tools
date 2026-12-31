@@ -4,11 +4,13 @@ on:
     paths:
       - '.github/codex-review/**'
       - '.github/workflows/codex-review*.yaml'
+      - '.github/workflows/claude-review*.yaml'
   push:
     branches: [main]
     paths:
       - '.github/codex-review/**'
       - '.github/workflows/codex-review*.yaml'
+      - '.github/workflows/claude-review*.yaml'
 permissions:
   contents: read
 jobs:

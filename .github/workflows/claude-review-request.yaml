@@ -1,0 +1,20 @@
+name: claude-review-request
+
+# Signal only. The reviewer on the default branch independently validates
+# GitHub's run metadata. It consumes no files, caches or outputs from here.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions: {}
+
+jobs:
+  request:
+    if: >-
+      github.event.sender.type == 'User' &&
+      !github.event.pull_request.draft &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "Requested a Claude review"
